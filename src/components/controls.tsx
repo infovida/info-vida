@@ -36,7 +36,7 @@ export function IconButton({ label, icon, onPress, disabled = false }: {
 
 export function CategoryChip({ label, selected, onPress, icon }: { label: string; selected: boolean; onPress: () => void; icon?: IconName }) {
   const [focused, setFocused] = useState(false);
-  return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected }} onPress={onPress}
+  return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected }} aria-pressed={selected} onPress={onPress}
     onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} style={({ pressed }) => [styles.chip, selected && styles.selectedChip, pressed && styles.pressed, focused && styles.focus]}>
     <GradientSurface tone="action" readable style={[StyleSheet.absoluteFill, { borderRadius: 99, overflow: 'hidden', opacity: selected ? 1 : 0 }]} />
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>

@@ -1,0 +1,36 @@
+name: Notícias — coleta diária para revisão
+
+on:
+  schedule:
+    # 09:17 UTC = 06:17 em Brasília. GitHub pode atrasar a execução.
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: news-daily
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test discovery rules
+        run: python3 -m unittest discover -s tests/news_importer -p 'test_*.py'
+      - name: Collect candidates without publishing
+        run: python3 scripts/news/collect.py --output /tmp/infovida-news/candidates.json
+      - name: Save review report (including partial source failures)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: news-review-${{ github.run_id }}
+          path: /tmp/infovida-news/candidates.json
+          if-no-files-found: error
+          retention-days: 30

@@ -15,23 +15,28 @@
     "test:coverage": "jest --coverage --runInBand",
     "test:changed": "jest --onlyChanged --watch=false",
     "test:e2e:android": "maestro test .maestro",
-    "validate": "npm run lint && npm run typecheck && npm run test:coverage",
+    "validate": "npm run news:validate && npm run news:test-importer && npm run lint && npm run typecheck && npm run test:coverage",
     "doctor": "npx expo-doctor",
     "eas:build": "eas build",
-    "eas:update": "eas update"
+    "eas:update": "eas update",
+    "news:validate": "node --experimental-strip-types scripts/validate-news-catalogue.mjs",
+    "news:collect": "python3 scripts/news/collect.py",
+    "news:test-importer": "python3 -m unittest discover -s tests/news_importer -p 'test_*.py'"
   },
   "dependencies": {
-    "expo": "~58.0.20",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo": "~58.1.0",
     "expo-constants": "~58.0.13",
-    "expo-dev-client": "~58.0.16",
-    "expo-linking": "~58.0.14",
-    "expo-router": "~58.0.27",
-    "expo-status-bar": "~58.0.4",
+    "expo-dev-client": "~58.0.22",
+    "expo-linking": "~58.0.17",
+    "expo-notifications": "~58.1.10",
+    "expo-router": "~58.0.33",
+    "expo-status-bar": "~58.0.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-native": "0.88.0",
-    "react-native-safe-area-context": "~5.10.1",
-    "react-native-screens": "~4.30.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1",
     "react-native-web": "~0.21.0"
   },
   "devDependencies": {
@@ -42,7 +47,7 @@
     "eslint": "^9.0.0",
     "eslint-config-expo": "~58.0.4",
     "jest": "^30.0.0",
-    "jest-expo": "~58.0.7",
+    "jest-expo": "~58.0.16",
     "typescript": "~6.0.3"
   },
   "engines": {

@@ -120,3 +120,7 @@ pode ser alterado sem redefinir arquitetura da tela.
 
 Validação: [registro dos PRDs 005/006](../../validation/PRD-005-006-validacao.md).
 Próxima etapa: categorias do Quiz (PRD-007). Nenhum commit/PR.
+
+## Evolução — 26/11/2026
+
+O [PRD-016](../parcialmente-implementados/PRD-016-noticias-reais-curadoria.md) passou a fornecer o fluxo padrão real de notícias (referências, leitura na fonte, catálogo remoto e cache). A entrega demo descrita neste documento é histórica e permanece coberta por testes com injeção explícita do adapter fictício. Não usar seus avisos/metadados fictícios no fluxo real. Ver [validação atual](../../validation/PRD-016-incremento-2.md).

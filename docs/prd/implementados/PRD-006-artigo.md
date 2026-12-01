@@ -90,3 +90,7 @@ Router real testa card → detalhe → voltar, Back, categoria preservada, acess
 direto, ID inválido e erro/repetição. Ver [validação](../../validation/PRD-005-006-validacao.md).
 A comparação com screenshot, TalkBack, fontes ampliadas e medidas físicas ainda
 precisa ocorrer no aparelho; exportação Metro não comprova esses critérios.
+
+## Evolução — 26/11/2026
+
+O [PRD-016](../parcialmente-implementados/PRD-016-noticias-reais-curadoria.md) passou a fornecer o fluxo padrão real de notícias (referências, leitura na fonte, catálogo remoto e cache). A entrega demo descrita neste documento é histórica e permanece coberta por testes com injeção explícita do adapter fictício. Não usar seus avisos/metadados fictícios no fluxo real. Ver [validação atual](../../validation/PRD-016-incremento-2.md).

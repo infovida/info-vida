@@ -14,16 +14,19 @@ As orientações para agentes estão em [AGENTS.md](AGENTS.md).
 | Área | Estado atual |
 | --- | --- |
 | Entrada e navegação | Acesso como visitante, identidade visual compartilhada e cinco abas |
-| Notícias | Seis exemplos fictícios, filtros e leitura dos artigos; sem API |
+| Notícias | 12 referências reais, filtros, detalhe, leitura na fonte, atualização remota gratuita e cache local |
 | Quiz | Seis categorias, três perguntas demo por categoria, aleatório com até cinco, explicações e resultado |
-| Lembretes | Aba provisória; regras de domínio já portadas e testadas |
+| Lembretes | CRUD de lembretes de medicamentos, contadores (`Total`, `Ativos`, `Tomados hoje`), marcação diária, persistência local e alertas (30 min antes e na hora) |
 | Emergência e Perfil | Apresentações provisórias, sem os fluxos completos |
-| Recompensas e notificações | Especificadas em PRDs, ainda sem telas funcionais |
+| Recompensas e central de notificações | Especificadas em PRDs, ainda sem telas funcionais |
 
 O quiz usa exemplos sobre uso do app e leitura de informações; suas sessões ficam
 somente em memória e são perdidas ao reiniciar. Não há XP, conquistas, sequência
-ou tentativas persistidas. Notícias fictícias também não geram progresso.
-Persistência, notificações nativas, autenticação e backend ainda não estão integrados.
+ou tentativas persistidas. Aberturas de notícias reais também não geram XP nem progresso.
+Os lembretes são salvos localmente no aparelho (`AsyncStorage`, não criptografado) e agendam
+notificações locais 30 minutos antes e no horário configurado quando ativadas; a entrega em
+background com app fechado exige comprovação em build nativa Android/iOS. Autenticação e backend
+ainda não estão integrados.
 
 ## Instalar e testar a branch baixada
 
@@ -36,8 +39,7 @@ npm ci
 ```
 
 Não é necessário configurar API, copiar `.env` ou criar conta Expo para testar a
-demonstração. [.env.example](.env.example) é apenas uma referência para integração
-futura; seu endereço não é um serviço ativo do aplicativo.
+aplicação. Notícias usam um JSON público com seleção inicial embarcada e cache; o texto integral abre na fonte e exige conexão. [.env.example](.env.example) documenta a URL pública opcional, sem segredo.
 
 ### No navegador
 
@@ -88,16 +90,17 @@ safe area, teclado, navegação e acessibilidade no Android.
 O [índice de PRDs](docs/prd/README.md) separa os documentos em:
 
 - **Implementados:** análise inicial e entregas 003–006, no escopo descrito.
-- **Parcialmente implementados:** estabilização (002) e quiz demo (007–009).
-- **Não implementados:** fluxos 010–015, mesmo quando já há domínio ou aba provisória.
+- **Parcialmente implementados:** estabilização (002), quiz demo (007–009), lembretes/formulário (010–011) e notícias reais (016, pendente revisão editorial humana e validação nativa).
+- **Não implementados:** fluxos 012–015, mesmo quando já há domínio ou aba provisória.
 
 Cada PRD registra o que existe, critérios de aceite e pendências. “Implementado”
 não significa produto completo ou aprovação visual final. Persistência de
-progresso, catálogo de saúde revisado e API continuam como trabalhos futuros.
+progresso e catálogo clínico revisado continuam como trabalhos futuros. Notícias reais usam referências externas, sem API comercial.
 
-A próxima área planejada é Lembretes, com
-[PRD-010](docs/prd/nao-implementados/PRD-010-lembretes.md) e
-[PRD-011](docs/prd/nao-implementados/PRD-011-lembrete-formulario.md) lidos juntos.
+Lembretes foi implementado com
+[PRD-010](docs/prd/parcialmente-implementados/PRD-010-lembretes.md) e
+[PRD-011](docs/prd/parcialmente-implementados/PRD-011-lembrete-formulario.md), restando
+comprovação de alarmes em background em build nativa/aparelho e revisão visual/Maestro.
 O pedido atual da equipe define a prioridade; o guia de continuidade orienta
 como retomar também quiz, notícias e os demais fluxos.
 
@@ -109,7 +112,7 @@ npm run validate
 ```
 
 **São comandos diferentes:** Doctor verifica compatibilidade Expo e pode precisar
-de rede; `validate` executa lint, TypeScript e testes com cobertura mínima global
+de rede; `validate` executa validação do catálogo editorial, lint, TypeScript e testes com cobertura mínima global
 de 70%. O CI exige ambos. Use `npm ci` para instalar o lockfile; ao mudar pacotes,
 atualize `package.json` e `package-lock.json` juntos. Consulte
 `npx expo install --check` antes de ajustar dependências do Expo e revise o diff.
@@ -131,8 +134,10 @@ o identificador configurado; não é um teste executado dentro do Expo Go.
 Registros das entregas:
 
 - [Fundação visual](docs/validation/PRD-003-validacao.md) e [entrada](docs/validation/PRD-004-validacao.md).
-- [Notícias e artigos fictícios](docs/validation/PRD-005-006-validacao.md).
+- [Notícias e artigos fictícios — histórico](docs/validation/PRD-005-006-validacao.md).
+- [Notícias reais — implementação e validação](docs/validation/PRD-016-incremento-2.md).
 - [Quiz de demonstração](docs/validation/PRD-007-009-demo-validacao.md).
+- [Lembretes e formulário CRUD](docs/validation/PRD-010-011-validacao.md).
 - [Diagnóstico do CI do PR #8](docs/validation/PR-008-ci-diagnostico.md).
 
 A entrega demo documentou 58 testes e exportações Android/web aprovados. Depois,
@@ -170,3 +175,13 @@ deste Git. O app instala, roda e testa sem ela. Assets utilizados, licenças e
 rascunhos extraídos em [docs/reference/figma-make/](docs/reference/figma-make/README.md)
 acompanham o projeto. Rascunhos de notícias/perguntas não são conteúdo editorial
 aprovado. Não copiar dependências HTML/CSS, Radix ou shadcn para o runtime nativo.
+
+## Notícias reais
+
+O [PRD-016](docs/prd/parcialmente-implementados/PRD-016-noticias-reais-curadoria.md) evolui o fluxo demo para 12 referências de Agência Brasil e Ministério da Saúde. Feed com filtros, cache AsyncStorage próprio, atualização manual/ao retornar ao app, detalhe com crédito/data e abertura explícita no navegador. Não há reprodução do corpo integral, imagens de terceiros ou geração de progresso.
+
+O [JSON público](https://raw.githubusercontent.com/infovida/info-vida/news-catalogue/catalogue.json) é servido pela branch exclusiva `news-catalogue`; não exige API paga, login ou configuração local. A seleção inicial está embarcada para o primeiro acesso offline. A atualização é editorial, sem promessa de tempo real. Veja [como manter o catálogo](content/news/README.md), [o histórico inicial](docs/validation/PRD-016-incremento-1.md) e [a validação do fluxo real](docs/validation/PRD-016-incremento-2.md).
+
+A revisão humana da seleção está explicitamente pendente; conferência de origem não é validação clínica. A revisão em Android/TalkBack/fontScale nativo e o E2E também permanecem pendentes. Lint, TypeScript, 92 testes, Doctor 20/20 e bundles Android/web passaram em 26/11/2026; há capturas e jornada web documentadas.
+
+A descoberta de notícias agora tem [rotina diária para revisão](content/news/README.md#coleta-diária-para-revisão--30112026), preparada para 06h17 de Brasília. Gera candidatas de RSS e não publica sem revisão. Exige Python 3.12+ apenas nas ferramentas de coleta/testes (`npm run news:test-importer`, incluído em validate); o app Android não ganha essa dependência. Ativação do agendamento aguarda envio autorizado do workflow à branch padrão. Veja o [roteiro Android](docs/validation/PRD-016-android-checklist.md).

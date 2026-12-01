@@ -12,7 +12,9 @@ export const newsCategories = [
   { id: 'childhood', label: 'Infância', icon: 'childhood' },
 ] as const satisfies readonly { id: string; label: string; icon: IconName }[];
 
+export const realNewsCategoryOptions = [...newsCategories, { id: 'general-health', label: 'Saúde geral', icon: 'health' }] as const;
+
 export type NewsCategoryId = typeof newsCategories[number]['id'];
 export function categoryLabel(id: string): string {
-  return newsCategories.find(category => category.id === id)?.label ?? 'Informação';
+  return realNewsCategoryOptions.find(category => category.id === id)?.label ?? 'Informação';
 }

@@ -80,7 +80,7 @@ describe('categorias e rodada de demonstração', () => {
     await fireEvent.press(screen.getByRole('tab', { name: 'Início' }));
     await screen.findByText('Sair do quiz?');
     await fireEvent.press(screen.getByRole('button', { name: 'Sair' }));
-    await screen.findByText('Notícias de exemplo');
+    await screen.findByText('Notícias de saúde');
     expect(screen.getAllByRole('tab')).toHaveLength(5);
   });
   it('aleatório abre cinco perguntas e links sem rodada ou resultado oferecem recuperação', async () => {
