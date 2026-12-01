@@ -1,5 +1,36 @@
 appId: com.example.infovida
 ---
+- stopApp
 - launchApp
 - assertVisible: "InfoVida"
-- assertVisible: "Your Expo development environment is ready."
+- assertVisible: "Sua saúde, nossa prioridade"
+- tapOn: "Começar"
+- assertVisible: "Notícias de saúde"
+- scrollUntilVisible:
+    element:
+      text: "Ver notícia:.*"
+    direction: DOWN
+- tapOn:
+    text: "Ver notícia:.*"
+    index: 0
+- assertVisible: "SOBRE ESTA NOTÍCIA"
+- back
+- assertVisible: "Ver notícia:.*"
+- tapOn: "Quiz"
+- assertVisible: "Quiz InfoVida"
+- tapOn: "Quiz de Vacinação"
+- assertVisible: "Questão 1 de 3"
+- tapOn: "Sair do quiz"
+- assertVisible: "Quiz InfoVida"
+- tapOn: "Lembretes"
+- assertVisible: "Lembretes de Medicamentos"
+- tapOn: "Adicionar lembrete"
+- assertVisible: "Novo lembrete"
+- tapOn: "Fechar formulário"
+- assertVisible: "Lembretes de Medicamentos"
+- tapOn: "Emergência"
+- assertVisible: "Contatos e orientações"
+- tapOn: "Perfil"
+- assertVisible: "Bem-vindo, visitante"
+- tapOn: "Início"
+- assertVisible: "InfoVida"
