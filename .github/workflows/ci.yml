@@ -24,10 +24,17 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install locked dependencies
         run: npm ci
       - name: Check Expo compatibility
         run: npm run doctor
+      - name: Validate news catalogue
+        run: npm run news:validate
+      - name: Test daily news discovery
+        run: npm run news:test-importer
       - name: Lint
         run: npm run lint
       - name: Check TypeScript

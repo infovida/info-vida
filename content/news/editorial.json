@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "abr-202611-01",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/tupancireta-governo-envia-equipe-e-kits-emergenciais-para-atendimento",
+      "checkedAt": "2026-11-26T12:00:00Z",
+      "checkedBy": "Codex — conferência de origem e metadados",
+      "humanReview": "pending",
+      "descriptionType": "neutral-reference",
+      "termsUrl": "https://www.ebc.com.br/termos-de-uso-e-condicoes-gerais-do-portal-da-ebc",
+      "usage": "Referência curta atribuída com link; sem corpo, fotografia ou orientação clínica reproduzida."
+    },
+    {
+      "id": "abr-202611-02",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/anvisa-determina-apreensao-de-suplementos-alimentares-0",
+      "checkedAt": "2026-11-26T12:00:00Z",
+      "checkedBy": "Codex — conferência de origem e metadados",
+      "humanReview": "pending",
+      "descriptionType": "neutral-reference",
+      "termsUrl": "https://www.ebc.com.br/termos-de-uso-e-condicoes-gerais-do-portal-da-ebc",
+      "usage": "Referência curta atribuída com link; sem corpo, fotografia ou orientação clínica reproduzida."
+    },
+    {
+      "id": "abr-202611-03",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/anvisa-manda-apreender-medicamentos-falsificados-para-tratar-cancer",
+      "checkedAt": "2026-11-26T12:00:00Z",
+      "checkedBy": "Codex — conferência de origem e metadados",
+      "humanReview": "pending",
+      "descriptionType": "neutral-reference",
+      "termsUrl": "https://www.ebc.com.br/termos-de-uso-e-condicoes-gerais-do-portal-da-ebc",
+      "usage": "Referência curta atribuída com link; sem corpo, fotografia ou orientação clínica reproduzida."
+    },
+    {
+      "id": "abr-202611-04",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/rio-recebe-nesta-semana-novas-doses-de-vacina-contra-mpox",
+      "checkedAt": "2026-11-26T12:00:00Z",
+      "checkedBy": "Codex — conferência de origem e metadados",
+      "humanReview": "pending",
+      "descriptionType": "neutral-reference",
+      "termsUrl": "https://www.ebc.com.br/termos-de-uso-e-condicoes-gerais-do-portal-da-ebc",
+      "usage": "Referência curta atribuída com link; sem corpo, fotografia ou orientação clínica reproduzida."
+    },
+    {
+      "id": "abr-202611-05",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/estoque-do-hemorio-atende-emergencia-em-mais-de-100-hospitais-publicos",
+      "checkedAt": "2026-11-26T12:00:00Z",
+      "checkedBy": "Codex — conferência de origem e metadados",
+      "humanReview": "pending",
+      "descriptionType": "neutral-reference",
+      "termsUrl": "https://www.ebc.com.br/termos-de-uso-e-condicoes-gerais-do-portal-da-ebc",
+      "usage": "Referência curta atribuída com link; sem corpo, fotografia ou orientação clínica reproduzida."
+    },
+    {
+      "id": "abr-202611-06",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/cidade-de-sao-paulo-encerra-transmissao-de-casos-importados-de-sarampo",
+      "checkedAt": "2026-11-26T12:00:00Z",
+      "checkedBy": "Codex — conferência de origem e metadados",
+      "humanReview": "pending",
+      "descriptionType": "neutral-reference",
+      "termsUrl": "https://www.ebc.com.br/termos-de-uso-e-condicoes-gerais-do-portal-da-ebc",
+      "usage": "Referência curta atribuída com link; sem corpo, fotografia ou orientação clínica reproduzida."
+    },
+    {
+      "id": "abr-202611-07",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/anvisa-determina-apreensao-de-agua-mineral-por-falhas-na-fabricacao",
+      "checkedAt": "2026-11-26T12:00:00Z",
+      "checkedBy": "Codex — conferência de origem e metadados",
+      "humanReview": "pending",
+      "descriptionType": "neutral-reference",
+      "termsUrl": "https://www.ebc.com.br/termos-de-uso-e-condicoes-gerais-do-portal-da-ebc",
+      "usage": "Referência curta atribuída com link; sem corpo, fotografia ou orientação clínica reproduzida."
+    },
+    {
+      "id": "abr-202611-09",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/saude-repassa-r-200-milhoes-para-maternidades-filantropicas",
+      "checkedAt": "2026-11-26T12:00:00Z",
+      "checkedBy": "Codex — conferência de origem e metadados",
+      "humanReview": "pending",
+      "descriptionType": "neutral-reference",
+      "termsUrl": "https://www.ebc.com.br/termos-de-uso-e-condicoes-gerais-do-portal-da-ebc",
+      "usage": "Referência curta atribuída com link; sem corpo, fotografia ou orientação clínica reproduzida."
+    },
+    {
+      "id": "ms-202611-pesquisas-sus",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/governo-do-brasil-anuncia-r-120-milhoes-para-ampliar-pesquisas-clinicas-e-acelerar-o-desenvolvimento-de-novos-tratamentos-para-o-sus",
+      "checkedAt": "2026-11-26T12:00:00Z",
+      "checkedBy": "Codex — conferência de origem e metadados",
+      "humanReview": "pending",
+      "descriptionType": "neutral-reference",
+      "termsUrl": "https://www.gov.br/saude/pt-br",
+      "usage": "Referência curta atribuída com link; sem corpo, fotografia ou orientação clínica reproduzida."
+    },
+    {
+      "id": "ms-202611-base-ms",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/moradores-de-mato-grosso-do-sul-passam-a-contar-com-base-da-forca-nacional-do-sus-para-atendimentos-de-emergencias",
+      "checkedAt": "2026-11-26T12:00:00Z",
+      "checkedBy": "Codex — conferência de origem e metadados",
+      "humanReview": "pending",
+      "descriptionType": "neutral-reference",
+      "termsUrl": "https://www.gov.br/saude/pt-br",
+      "usage": "Referência curta atribuída com link; sem corpo, fotografia ou orientação clínica reproduzida."
+    },
+    {
+      "id": "ms-202611-corneas",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/ministerio-da-saude-promove-encontro-tecnico-nacional-para-reduzir-a-espera-por-transplantes-de-cornea",
+      "checkedAt": "2026-11-26T12:00:00Z",
+      "checkedBy": "Codex — conferência de origem e metadados",
+      "humanReview": "pending",
+      "descriptionType": "neutral-reference",
+      "termsUrl": "https://www.gov.br/saude/pt-br",
+      "usage": "Referência curta atribuída com link; sem corpo, fotografia ou orientação clínica reproduzida."
+    },
+    {
+      "id": "ms-202611-colo-utero-df",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/ministerio-da-saude-assina-compromisso-cidadao-para-enfrentar-o-cancer-do-colo-do-utero-no-distrito-federal",
+      "checkedAt": "2026-11-26T12:00:00Z",
+      "checkedBy": "Codex — conferência de origem e metadados",
+      "humanReview": "pending",
+      "descriptionType": "neutral-reference",
+      "termsUrl": "https://www.gov.br/saude/pt-br",
+      "usage": "Referência curta atribuída com link; sem corpo, fotografia ou orientação clínica reproduzida."
+    }
+  ]
+}

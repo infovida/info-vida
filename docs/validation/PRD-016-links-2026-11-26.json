@@ -1,0 +1,62 @@
+[
+  {
+    "id": "abr-202611-01",
+    "status": 200,
+    "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/tupancireta-governo-envia-equipe-e-kits-emergenciais-para-atendimento"
+  },
+  {
+    "id": "abr-202611-02",
+    "status": 200,
+    "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/anvisa-determina-apreensao-de-suplementos-alimentares-0"
+  },
+  {
+    "id": "abr-202611-03",
+    "status": 200,
+    "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/anvisa-manda-apreender-medicamentos-falsificados-para-tratar-cancer"
+  },
+  {
+    "id": "abr-202611-04",
+    "status": 200,
+    "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/rio-recebe-nesta-semana-novas-doses-de-vacina-contra-mpox"
+  },
+  {
+    "id": "abr-202611-05",
+    "status": 200,
+    "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/estoque-do-hemorio-atende-emergencia-em-mais-de-100-hospitais-publicos"
+  },
+  {
+    "id": "abr-202611-06",
+    "status": 200,
+    "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/cidade-de-sao-paulo-encerra-transmissao-de-casos-importados-de-sarampo"
+  },
+  {
+    "id": "abr-202611-07",
+    "status": 200,
+    "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/anvisa-determina-apreensao-de-agua-mineral-por-falhas-na-fabricacao"
+  },
+  {
+    "id": "abr-202611-09",
+    "status": 200,
+    "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/saude-repassa-r-200-milhoes-para-maternidades-filantropicas"
+  },
+  {
+    "id": "ms-202611-pesquisas-sus",
+    "status": 200,
+    "url": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/governo-do-brasil-anuncia-r-120-milhoes-para-ampliar-pesquisas-clinicas-e-acelerar-o-desenvolvimento-de-novos-tratamentos-para-o-sus"
+  },
+  {
+    "id": "ms-202611-base-ms",
+    "status": 200,
+    "url": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/moradores-de-mato-grosso-do-sul-passam-a-contar-com-base-da-forca-nacional-do-sus-para-atendimentos-de-emergencias"
+  },
+  {
+    "id": "ms-202611-corneas",
+    "status": 200,
+    "url": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/ministerio-da-saude-promove-encontro-tecnico-nacional-para-reduzir-a-espera-por-transplantes-de-cornea"
+  },
+  {
+    "id": "ms-202611-colo-utero-df",
+    "status": 200,
+    "url": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/ministerio-da-saude-assina-compromisso-cidadao-para-enfrentar-o-cancer-do-colo-do-utero-no-distrito-federal"
+  }
+]
