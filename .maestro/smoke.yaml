@@ -5,15 +5,17 @@ appId: com.example.infovida
 - assertVisible: "InfoVida"
 - assertVisible: "Sua saúde, nossa prioridade"
 - tapOn: "Começar"
-- assertVisible: "Demonstração — notícias fictícias"
+- assertVisible: "Notícias de saúde"
 - scrollUntilVisible:
     element:
-      text: "Ler artigo: Exemplo: encontro de educação em saúde"
+      text: "Ver notícia:.*"
     direction: DOWN
-- tapOn: "Ler artigo: Exemplo: encontro de educação em saúde"
-- assertVisible: "Conteúdo fictício para demonstração"
+- tapOn:
+    text: "Ver notícia:.*"
+    index: 0
+- assertVisible: "SOBRE ESTA NOTÍCIA"
 - back
-- assertVisible: "Ler artigo: Exemplo: encontro de educação em saúde"
+- assertVisible: "Ver notícia:.*"
 - tapOn: "Quiz"
 - assertVisible: "Quiz InfoVida"
 - tapOn: "Quiz de Vacinação"

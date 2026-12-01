@@ -30,8 +30,7 @@ conclusões antigas sobre PRs/checks como consulta atual ao GitHub.
 
 - Manter o projeto e o histórico Expo/React Native da equipe. O protótipo correto
   é **Figma Make**, não Prisma. Não substituir a base pelo projeto React/Vite web.
-- App informativo; notícias por API em etapa futura. Por enquanto, exemplos locais
-  explicitamente fictícios, sem credencial, backend ou promessa de notícia atual.
+- App informativo. Notícias reais do PRD-016 usam catálogo público curado, snapshot/cache e leitura externa; sem API comercial ou promessa de tempo real. Fixtures antigas são somente regressão demo.
 - Preservar cores, hierarquia, gradientes, cards e formatação do Figma Make,
   ajustando responsividade, safe area, navegação, teclado e acessibilidade nativos.
 - Entrada como visitante já funciona. Não acrescentar autenticação obrigatória,
@@ -51,7 +50,7 @@ conclusões antigas sobre PRs/checks como consulta atual ao GitHub.
 | --- | --- | --- | --- |
 | Fundação | Tema, componentes e cinco abas | `src/theme/tokens.ts`, `src/components/`, `src/navigation/`, `app/_layout.tsx`, `app/(tabs)/_layout.tsx` | Revisão visual/TalkBack/fonte ampliada em aparelho; adapters de serviços |
 | Entrada | Marca e acesso às abas como visitante | `src/features/onboarding/WelcomeScreen.tsx`, `app/index.tsx` | Revisão visual/acessibilidade; autenticação fora do escopo atual |
-| Notícias | Seis artigos fictícios, filtros, detalhe e recuperação | `src/features/news/`, `app/articles/[id].tsx` | API, conteúdo editorial real e integração de leituras reais ao histórico |
+| Notícias | 12 referências reais, filtros, detalhe, navegador da fonte, JSON remoto e cache | `src/features/news/NewsProvider.tsx`, `RealNewsScreen.tsx`, `RealArticleScreen.tsx`, `src/services/news/`, `content/news/` | Revisão editorial humana, Android/TalkBack/fontScale e Maestro; leituras/XP fora do escopo |
 | Quiz | Seis categorias, 18 perguntas demo, sorteio até cinco, resposta única, explicação, resultado e confirmação de saída | `src/features/quiz/`, `src/domain/quiz.ts`, `src/domain/quizSession.ts`, `app/quiz/` | Conteúdo de saúde revisado, tentativa real persistida e progresso unificado |
 | Lembretes | CRUD completo, formulário modal, contadores, marcação/desfazer do dia, persistência local (`AsyncStorage`) e agendamento local (30 min antes e na hora) | `src/features/reminders/`, `src/domain/reminders.ts`, `app/(tabs)/reminders.tsx`, `app/reminders/editor.tsx`, PRDs 010/011 | Comprovação de alarmes em background em build nativa/aparelho Android, Maestro e revisão visual/TalkBack |
 | Emergência | Aba provisória | `src/features/foundation/FoundationScreen.tsx`, PRD-012 | Contatos, discador e revisão editorial das orientações |
@@ -162,7 +161,7 @@ npm run doctor
 npm run validate
 ```
 
-`validate` = lint + TypeScript + Jest/cobertura; **não inclui Doctor**. Doctor pode
+`validate` = validação do catálogo de notícias + lint + TypeScript + Jest/cobertura; **não inclui Doctor**. Doctor pode
 precisar de rede para consultar compatibilidade. Cobertura global mínima de 70%.
 Testes em `tests/`, nunca em `app/`; Router real em `tests/helpers/appRoutes.tsx`.
 Regras puras usam Jest, telas/interações usam RNTL, jornadas nativas usam Maestro.
@@ -197,3 +196,31 @@ TalkBack, fonte 200% e E2E em aparelho/build continuam sujeitos a validação.
 - Informar claramente o que ficou fora do incremento. Uma tela com dados fictícios,
   um contrato TypeScript ou uma aba navegável não concluem persistência/integração.
 - Entregar resumo revisável; só criar commit/push/PR quando autorizado.
+
+## 8. Planejamento de notícias reais — 26/11/2026
+
+A prioridade indicada por Ana é evoluir notícias para fluxo real, com entrega em 15/12/2026 e PRD antes da implementação. O [PRD-016](prd/parcialmente-implementados/PRD-016-noticias-reais-curadoria.md) propõe catálogo JSON remoto com curadoria, cache/snapshot reais e leitura integral no site da fonte. RSS foi pesquisado como auxílio/evolução, sem automação obrigatória para a entrega. O app permanece demo; hospedagem, catálogo real e integração não foram implementados ou publicados. Consulte [evidências e limites da pesquisa](validation/PRD-016-pesquisa-planejamento.md).
+
+Implementação iniciada na branch `feature/noticias-reais`: `src/domain/news.ts` e `src/services/news/` definem contrato real, validação, transporte e store injetável; `tests/news-real.test.ts` cobre os comportamentos. A UI continua demo; o store não está ligado à produção e exige snapshot revisado, storage e endpoint. Não apontar as telas para esses serviços sem concluir catálogo, provider, leitura externa e testes de integração.
+
+Validação do incremento 1: lint/TypeScript/86 testes passaram. Doctor executado com rede: 19/20, com nove pacotes da base abaixo da compatibilidade consultada em 26/11/2026; não foi alterado package.json/lockfile. Conferir [registro](validation/PRD-016-incremento-1.md) antes de afirmar que Doctor está verde.
+
+## 9. Notícias reais — incremento 2, 26/11/2026
+
+O fluxo real está ligado nas rotas existentes por `NewsProvider` no layout raiz. Feed e detalhe compartilham um store; dados demo continuam somente por injeção explícita nos testes históricos. O transporte padrão é GitHub Raw na branch remota `news-catalogue`, com JSON r1 publicado no commit `3afaa91`. O conector GitHub recusou criação por 403; o acesso Git/SSH existente publicou exclusivamente o catálogo em branch isolada, sem mudar main ou publicar o app.
+
+Atualizar conteúdo: consultar `content/news/README.md`, editar JSON e registro editorial, elevar revisão, executar `npm run news:validate`/`npm run validate`, revisar e publicar apenas o JSON. A UI não chama RSS, não copia textos integrais/fotos nem cria eventos de leitura. Descrições iniciais são referências neutras; revisão humana está pendente e não deve ser marcada como concluída pelo agente.
+
+O cache inválido é mantido na carga automática. Em atualização manual com rede válida, é reparado somente depois de salvar os bytes antigos em chave `.invalid.<timestamp>`. Falha no backup mantém aviso e uso em memória. Nunca limpar dados de lembretes para recuperar notícias.
+
+Dependências foram alinhadas pelo `expo install --check` e `--fix` dentro do SDK 58, atualizando package.json/lockfile juntos. Doctor passou 20/20; validate passou com 92 testes/16 suítes e cobertura acima de 70%. Capturas/jornada web e bundles Android/web passaram; não são APK nem Android físico. ADB não listou dispositivos e Maestro não está instalado. Consulte o [registro completo](validation/PRD-016-incremento-2.md).
+
+## 10. Coleta diária — 30/11/2026
+
+Ana solicitou rotina uma vez por dia e implementação do que não depende de revisão humana. `scripts/news/collect.py` descobre metadados RSS/RDF/Atom e gera relatório de candidatas; `.github/workflows/news-daily.yml` prepara execução às 06h17 de Brasília, com artefato de revisão e permissão somente de leitura. Não confundir descoberta com publicação: catálogo/registro editorial e app continuam separados. Não houve ativação remota. RSS geral do Ministério retornou pastas; foram comprovados feeds mensais do mês atual/anterior, com janela limitada, sem garantia de todas as matérias/correções.
+
+Python 3.12+ é ferramenta de desenvolvimento/CI, sem dependência Python no app. `npm run news:test-importer` está em validate e CI. Dependências Expo foram alinhadas novamente dentro do SDK 58 (package.json/lockfile juntos). Evidências deste incremento e limitações: [coleta diária](validation/PRD-016-coleta-diaria.md). Ana fará validação em Android pelo [roteiro](validation/PRD-016-android-checklist.md). Revisão humana e publicação continuam pendentes.
+
+## 11. Entrega ao GitHub — 01/12/2026
+
+Ana autorizou commit e envio da branch `feature/noticias-reais`, com descrição detalhada em [entrega de notícias](validation/PRD-016-entrega-github.md). Validate (92 testes Jest + oito testes do coletor) e Doctor 20/20 passaram novamente. Usuária relatou abertura pelo QR code e avaliação inicial positiva; aceite editorial e roteiro Android completo continuam pendentes. Enviar a branch não ativa o cron diário: o workflow ainda precisa chegar à branch padrão pelo processo de revisão/merge autorizado.

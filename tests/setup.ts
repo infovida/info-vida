@@ -39,3 +39,11 @@ beforeEach(() => {
   mockMemoryStorage.clear();
   mockScheduledNotificationSeq = 0;
 });
+
+// All catalogue network calls in tests are controlled. No public internet dependency.
+beforeEach(() => {
+  jest.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Network disabled in tests'));
+});
+afterEach(() => {
+  jest.restoreAllMocks();
+});
