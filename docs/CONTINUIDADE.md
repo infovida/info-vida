@@ -224,3 +224,7 @@ Python 3.12+ é ferramenta de desenvolvimento/CI, sem dependência Python no app
 ## 11. Entrega ao GitHub — 01/12/2026
 
 Ana autorizou commit e envio da branch `feature/noticias-reais`, com descrição detalhada em [entrega de notícias](validation/PRD-016-entrega-github.md). Validate (92 testes Jest + oito testes do coletor) e Doctor 20/20 passaram novamente. Usuária relatou abertura pelo QR code e avaliação inicial positiva; aceite editorial e roteiro Android completo continuam pendentes. Enviar a branch não ativa o cron diário: o workflow ainda precisa chegar à branch padrão pelo processo de revisão/merge autorizado.
+
+## Resolução do conflito de Actions — 01/12/2026
+
+Main 470bff0 já integra notícias, checkout v7 e upload-artifact v7. Nova branch integra setup-node v7 da PR #1 preservando essas atualizações. Validate (92 testes Jest e oito Python), Doctor 20/20 e comparação dos quatro workflows passaram; E2E/APK não executados localmente. [Evidências e limites](validation/PR-001-conflito-2026-12-01.md).
