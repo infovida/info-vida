@@ -11,7 +11,7 @@ describe('fundação e navegação InfoVida', () => {
     expect(screen.queryByRole('tab')).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: 'Começar' }));
     expect(testRouter.canGoBack()).toBe(false);
-    expect(screen.getByText('Demonstração — notícias fictícias')).toBeTruthy();
+    expect(await screen.findByText('Notícias de saúde')).toBeTruthy();
     expect(screen.getAllByRole('tab')).toHaveLength(5);
     expect(screen.getByRole('tab', { name: 'Início' })).toBeSelected();
     for (const [tab, heading] of [['Quiz', 'Quiz InfoVida'], ['Lembretes', 'Lembretes de Medicamentos'],

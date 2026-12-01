@@ -19,8 +19,8 @@ export function TabButton({ label, icon, isFocused = false, ref, ...props }: Omi
   </Pressable>;
 }
 const styles = StyleSheet.create({
-  tab: { flex: 1, minHeight: layout.minTouch, borderRadius: radii.field, paddingVertical: spacing.sm,
+  tab: { flex: 1, minWidth: 0, minHeight: layout.minTouch, borderRadius: radii.field, paddingVertical: spacing.sm,
     paddingHorizontal: 2, gap: spacing.xs, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: 'transparent' },
   active: { backgroundColor: colors.activeTab, borderColor: 'rgba(21,101,192,0.2)' },
-  label: { ...type.caption, fontWeight: '600', textAlign: 'center' }, indicator: { width: 4, height: 4, borderRadius: 2 },
+  label: { ...type.caption, width: '100%', flexShrink: 1, fontWeight: '600', textAlign: 'center' }, indicator: { width: 4, height: 4, borderRadius: 2 },
 });

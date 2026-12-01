@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-30T14:50:37.077839+00:00",
+  "baseRevision": 1,
+  "publicationAllowed": false,
+  "sources": [
+    {
+      "sourceId": "agencia-brasil",
+      "feedUrl": "https://agenciabrasil.ebc.com.br/rss/saude/feed.xml",
+      "status": "ok",
+      "validItems": 10,
+      "rejectedItems": 0
+    },
+    {
+      "sourceId": "ministerio-saude",
+      "feedUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/RSS",
+      "status": "ok",
+      "validItems": 15,
+      "rejectedItems": 0
+    },
+    {
+      "sourceId": "ministerio-saude",
+      "feedUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/RSS",
+      "status": "ok",
+      "validItems": 15,
+      "rejectedItems": 0
+    }
+  ],
+  "candidates": [
+    {
+      "id": "rss-bac228bfed5d34217667450a",
+      "sourceId": "agencia-brasil",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/anvisa-aprova-primeira-caneta-de-semaglutida-sintetica-para-emagrecer",
+      "title": "Anvisa aprova primeira caneta de semaglutida sintética para emagrecer",
+      "publishedDate": "2026-11-30",
+      "sourcePublishedAt": "2026-11-30T14:44:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-ca989c3156d42f5a49fc5e24",
+      "sourceId": "agencia-brasil",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/rio-de-janeiro-registra-mais-de-20-mil-casos-de-covid-19-em-2026",
+      "title": "Rio de Janeiro registra mais de 20 mil casos de covid-19 em 2026",
+      "publishedDate": "2026-11-29",
+      "sourcePublishedAt": "2026-11-29T15:07:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-8909cb4fa9126a173c651bfa",
+      "sourceId": "agencia-brasil",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/estados-fazem-dia-d-contra-dengue-zika-e-chikungunya",
+      "title": "Estados fazem Dia D contra dengue, zika e chikungunya",
+      "publishedDate": "2026-11-28",
+      "sourcePublishedAt": "2026-11-28T16:07:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-9cd97cc7263ce5b427de6cec",
+      "sourceId": "agencia-brasil",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/aumento-de-casos-de-covid-19-pode-estar-relacionado-nova-variante",
+      "title": "Aumento de casos de covid-19 pode estar relacionado a nova variante",
+      "publishedDate": "2026-11-27",
+      "sourcePublishedAt": "2026-11-27T19:12:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-f478a13f62a65e4a1d649828",
+      "sourceId": "agencia-brasil",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/inca-lanca-atlas-sobre-caracteristicas-do-cancer-em-brasileiros",
+      "title": "Inca lança atlas sobre características do câncer em brasileiros",
+      "publishedDate": "2026-11-26",
+      "sourcePublishedAt": "2026-11-26T22:44:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-d9d0ead4b15ecc1d4e34f7e7",
+      "sourceId": "agencia-brasil",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/sedentarismo-e-sintomas-depressivos-elevam-risco-cardiometabolico",
+      "title": "Sedentarismo e sintomas depressivos elevam risco cardiometabólico",
+      "publishedDate": "2026-11-26",
+      "sourcePublishedAt": "2026-11-26T19:03:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-b384a86851eafc3c117293f8",
+      "sourceId": "agencia-brasil",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/ergonomia-home-office-estudos-mostram-que-o-problema-e-ficar-parado",
+      "title": "Ergonomia e home office: estudos mostram que o problema é ficar parado",
+      "publishedDate": "2026-11-26",
+      "sourcePublishedAt": "2026-11-26T20:36:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-aaccaecbf2d73973f08b5704",
+      "sourceId": "agencia-brasil",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/anvisa-proibe-tirzepatida-e-retatrutida-sem-registro",
+      "title": "Anvisa proíbe tirzepatida e retatrutida sem registro",
+      "publishedDate": "2026-11-26",
+      "sourcePublishedAt": "2026-11-26T15:13:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-832880059ce8bb5f04739d72",
+      "sourceId": "agencia-brasil",
+      "sourceUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/apos-24-anos-politica-de-saude-de-povos-indigenas-e-atualizada",
+      "title": "Após 24 anos, política de saúde de povos indígenas é atualizada",
+      "publishedDate": "2026-11-26",
+      "sourcePublishedAt": "2026-11-26T13:32:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-e77688d9abd0892b49e5be13",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/ministerio-da-saude-entrega-unidade-movel-do-consultorio-na-rua-a-foz-do-iguacu",
+      "title": "Ministério da Saúde entrega unidade móvel do Consultório na Rua a Foz do Iguaçu",
+      "publishedDate": "2026-11-19",
+      "sourcePublishedAt": "2026-11-19T18:46:57+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-af40e5ca2cb3fce86367112e",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/ministerio-da-saude-lanca-guia-para-avaliacao-de-dispositivos-medicos-implantaveis-no-sus",
+      "title": "Ministério da Saúde lança guia para avaliação de dispositivos médicos implantáveis no SUS",
+      "publishedDate": "2026-11-19",
+      "sourcePublishedAt": "2026-11-19T14:55:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-2c3f9000e1c62a081fc2dafd",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/em-foz-do-iguacu-ministerio-da-saude-debate-fortalecimento-do-sus-com-estados-e-municipios",
+      "title": "Em Foz do Iguaçu, Ministério da Saúde debate fortalecimento do SUS com estados e municípios",
+      "publishedDate": "2026-11-19",
+      "sourcePublishedAt": "2026-11-19T13:10:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-dfbb8bfcbee919e240f3aa9c",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/forca-nacional-do-sus-completa-15-anos-com-mais-de-10-milhoes-de-pessoas-beneficiadas-em-todo-o-brasil",
+      "title": "Força Nacional do SUS completa 15 anos com mais de 10 milhões de pessoas beneficiadas em todo o Brasil",
+      "publishedDate": "2026-11-17",
+      "sourcePublishedAt": "2026-11-17T22:50:13+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-b6178b3c236aebf9fc58aa2b",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/ministerio-da-saude-disponibiliza-questionario-para-monitorar-impactos-das-emergencias-climaticas-na-amazonia-legal",
+      "title": "Ministério da Saúde disponibiliza questionário para monitorar impactos das emergências climáticas na Amazônia Legal",
+      "publishedDate": "2026-11-17",
+      "sourcePublishedAt": "2026-11-17T14:04:33+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-9688b570b682c72485a4a941",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/revista-saude-e-sociedade-recebe-artigos-que-relacionam-saude-bucal-sociedade-e-politicas-publicas-ate-31-de-dezembro",
+      "title": "Revista Saúde e Sociedade recebe artigos que relacionam saúde bucal, sociedade e políticas públicas até 31 de dezembro",
+      "publishedDate": "2026-11-17",
+      "sourcePublishedAt": "2026-11-17T14:12:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-2e2dcbfec64c4ae36140cbbc",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/ministerio-da-saude-apresenta-quatro-projetos-para-acelerar-o-desenvolvimento-de-novos-tratamentos-e-tecnologias-para-o-sus",
+      "title": "Ministério da Saúde apresenta quatro projetos para acelerar o desenvolvimento de novos tratamentos e tecnologias para o SUS",
+      "publishedDate": "2026-11-17",
+      "sourcePublishedAt": "2026-11-17T18:42:08+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-f79a8f583e469f105bb77431",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/casos-e-obitos-por-mpox-no-brasil-estao-cerca-de-90-abaixo-dos-registrados-em-2022",
+      "title": "Casos e óbitos por mpox no Brasil estão cerca de 90% abaixo dos registrados em 2022",
+      "publishedDate": "2026-11-16",
+      "sourcePublishedAt": "2026-11-16T21:51:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-eb5b6b52220831f94746dd29",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/novas-tecnologias-no-sus-fortalecem-autonomia-sanitaria-do-brasil-reitera-padilha-durante-congresso-da-rebrats",
+      "title": "Novas tecnologias no SUS fortalecem autonomia sanitária do Brasil, reitera Padilha durante Congresso da Rebrats",
+      "publishedDate": "2026-11-16",
+      "sourcePublishedAt": "2026-11-16T22:07:29+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-123ec7c0b57c85faf653b8c0",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/ministerio-da-saude-enviara-doses-adicionais-de-vacinas-contra-a-covid-19-aos-estados",
+      "title": "Ministério da Saúde enviará doses adicionais de vacinas contra a Covid-19 aos estados",
+      "publishedDate": "2026-11-16",
+      "sourcePublishedAt": "2026-11-16T20:38:47+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-84cb2f1f3474d9c7d0cdbd72",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/ministerio-da-saude-facilita-acesso-a-teleatendimento-de-saude-mental-no-meu-sus-digital",
+      "title": "Ministério da Saúde facilita acesso a teleatendimento de Saúde Mental no Meu SUS Digital",
+      "publishedDate": "2026-11-13",
+      "sourcePublishedAt": "2026-11-13T19:00:11+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-f04bb38ee0d6a161e4db07e9",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/instituto-evandro-chagas-celebra-90-anos-de-contribuicao-a-ciencia-e-a-saude-publica",
+      "title": "Instituto Evandro Chagas celebra 90 anos de contribuição à ciência e à saúde pública",
+      "publishedDate": "2026-11-11",
+      "sourcePublishedAt": "2026-11-11T18:25:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-c61ca42858d92c1edf2a95d4",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/ministerio-da-saude-autoriza-aquisicao-de-20-mil-doses-da-vacina-contra-mpox-por-meio-da-opas",
+      "title": "Ministério da Saúde autoriza aquisição de 20 mil doses da vacina contra mpox por meio da Opas",
+      "publishedDate": "2026-11-05",
+      "sourcePublishedAt": "2026-11-05T13:25:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-5a3360cdbf36c3b4b07c9a57",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/ministerio-da-saude-promove-1o-encontro-intercultural-entre-parteiras-parteiros-liderancas-e-profissionais-de-saude-indigena-do-ceara-e-do-piaui",
+      "title": "Ministério da Saúde promove 1º encontro intercultural entre parteiras, parteiros, lideranças e profissionais de saúde indígena do Ceará e do Piauí",
+      "publishedDate": "2026-11-04",
+      "sourcePublishedAt": "2026-11-04T22:11:31+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-3cb313490e856e4f37db4c92",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/ministerio-da-saude-divulga-edital-que-cria-cadastro-nacional-de-centros-de-pesquisa-clinica",
+      "title": "Ministério da Saúde divulga edital que cria Cadastro Nacional de Centros de Pesquisa Clínica",
+      "publishedDate": "2026-11-03",
+      "sourcePublishedAt": "2026-11-03T21:43:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-9ca116bf07d76e83c5a58970",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/discriminacao-politica-no-atendimento-em-saude-pode-ser-denunciada-pelo-136-da-ouvidoria-do-sus",
+      "title": "Discriminação política no atendimento em saúde pode ser denunciada pelo 136 da Ouvidoria do SUS",
+      "publishedDate": "2026-10-28",
+      "sourcePublishedAt": "2026-10-29T00:29:59+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-6b3139eda9e1033d7d7e7550",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/no-dia-nacional-de-mobilizacao-pro-saude-da-populacao-negra-ministerio-da-saude-reforca-combate-ao-racismo-na-saude-digital",
+      "title": "No Dia Nacional de Mobilização Pró-Saúde da População Negra, Ministério da Saúde reforça combate ao racismo na saúde digital",
+      "publishedDate": "2026-10-27",
+      "sourcePublishedAt": "2026-10-27T14:57:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-142031d2cc1395364842b4ac",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/ministerio-da-saude-economiza-mais-de-r-1-bilhao-na-compra-de-produtos-para-o-sus",
+      "title": "Ministério da Saúde economiza mais de R$ 1 bilhão na compra de produtos para o SUS",
+      "publishedDate": "2026-10-27",
+      "sourcePublishedAt": "2026-10-27T21:08:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-6c6aa3e56984019d342c658c",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/abertas-inscricoes-para-o-episus-intermediario-na-regiao-sudeste",
+      "title": "Abertas inscrições para o EpiSUS Intermediário na Região Sudeste",
+      "publishedDate": "2026-10-22",
+      "sourcePublishedAt": "2026-10-22T20:31:41+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-d0fa94d2d1a2e886f31cebe0",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/ministerio-da-saude-abre-inscricoes-para-nova-chamada-do-projeto-mais-medicos-especialistas",
+      "title": "Ministério da Saúde abre inscrições para nova chamada do Projeto Mais Médicos Especialistas",
+      "publishedDate": "2026-10-21",
+      "sourcePublishedAt": "2026-10-21T16:26:37+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-cfb8178ca1c2b1a8641c770c",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/sesai-completa-16-anos-de-atuacao-na-atencao-a-saude-dos-povos-indigenas-no-sus",
+      "title": "Sesai completa 16 anos de atuação na atenção à saúde dos povos indígenas no SUS",
+      "publishedDate": "2026-10-19",
+      "sourcePublishedAt": "2026-10-19T16:08:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-4f4ebf5da3f7896bb372f704",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/ministerio-da-saude-estados-e-municipios-promovem-circuito-de-cuidado-da-mulher-neste-sabado",
+      "title": "Ministério da Saúde, estados e municípios promovem Circuito de Cuidado da Mulher neste sábado",
+      "publishedDate": "2026-10-16",
+      "sourcePublishedAt": "2026-10-16T17:51:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-bbcff806317f7d1b9a924a41",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/carreta-do-agora-tem-especialistas-oferece-consultas-e-exames-de-cardiologia-no-bairro-da-penha-rj",
+      "title": "Carreta do Agora Tem Especialistas oferece consultas e exames de cardiologia no bairro da Penha (RJ)",
+      "publishedDate": "2026-10-14",
+      "sourcePublishedAt": "2026-10-14T19:59:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-f9454900cda2a2414de7388e",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/registro-profissional-de-sanitaristas-avanca-e-ministerio-da-saude-inicia-emissao-das-carteiras",
+      "title": "Registro profissional de sanitaristas avança e Ministério da Saúde inicia emissão das carteiras",
+      "publishedDate": "2026-10-13",
+      "sourcePublishedAt": "2026-10-13T14:04:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-c28b59d14232415b6a582d04",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/ministerio-da-saude-mobiliza-forca-nacional-do-sus-para-apoiar-servicos-de-saude-no-amazonas",
+      "title": "Ministério da Saúde mobiliza Força Nacional do SUS para apoiar serviços de saúde no Amazonas",
+      "publishedDate": "2026-10-13",
+      "sourcePublishedAt": "2026-10-13T16:05:09+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-7b1d4ca31704e91b81fac6d2",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/sus-sangue-raro-cruza-o-pais-em-voo-comercial-para-atender-paciente-em-estado-grave",
+      "title": "SUS: Sangue raro cruza o país em voo comercial para atender paciente em estado grave",
+      "publishedDate": "2026-10-09",
+      "sourcePublishedAt": "2026-10-09T13:05:00+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-20c9a18145a92c5c7aa1339a",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/novas-ubss-vao-ampliar-atendimento-a-populacao-de-divinopolis-monte-alegre-e-cavalcante-em-goias",
+      "title": "Novas UBSs vão ampliar atendimento à população de Divinópolis, Monte Alegre e Cavalcante, em Goiás",
+      "publishedDate": "2026-10-09",
+      "sourcePublishedAt": "2026-10-09T22:04:15+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-752253f0fbd03ec7558af73b",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/aedes-aegypti-49-dos-municipios-avaliados-estao-em-situacao-de-alerta-ou-risco",
+      "title": "Aedes aegypti: 49% dos municípios avaliados estão em situação de alerta ou risco",
+      "publishedDate": "2026-10-07",
+      "sourcePublishedAt": "2026-10-07T20:38:18+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-a6e847c18ceadbf5bde3f06c",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/imagens",
+      "title": "Imagens",
+      "publishedDate": "2026-10-01",
+      "sourcePublishedAt": "2026-10-01T19:10:01+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    },
+    {
+      "id": "rss-040614ecd6fe89a92bdf1df0",
+      "sourceId": "ministerio-saude",
+      "sourceUrl": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/outubro/veiculos-do-sus-serao-destinados-a-116-municipios-paulistas",
+      "title": "Veículos do SUS serão destinados a 116 municípios paulistas",
+      "publishedDate": "2026-10-01",
+      "sourcePublishedAt": "2026-10-01T21:28:10+00:00",
+      "humanReview": "pending",
+      "change": "new"
+    }
+  ]
+}

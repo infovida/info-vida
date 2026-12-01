@@ -6,7 +6,16 @@ import { demoArticles } from '../src/features/news/data/demoArticles';
 import { demoArticlesRepository } from '../src/features/news/demoArticlesRepository';
 import { NewsScreen } from '../src/features/news/NewsScreen';
 import type { Article, ArticlesRepository } from '../src/services/contracts';
-import { appRoutes } from './helpers/appRoutes';
+import { appRoutes as productionRoutes } from './helpers/appRoutes';
+import { useLocalSearchParams } from 'expo-router';
+function DemoArticleRoute() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  return <ArticleScreen id={id} repository={demoArticlesRepository} />;
+}
+const appRoutes = { ...productionRoutes,
+  '(tabs)/home': () => <NewsScreen repository={demoArticlesRepository} />,
+  'articles/[id]': DemoArticleRoute,
+};
 
 describe('feed fictício e leitura com navegação real', () => {
   it('filtra, abre artigo e retorna à mesma categoria sem transformar leitura demo em progresso', async () => {
