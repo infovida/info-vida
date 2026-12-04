@@ -45,7 +45,7 @@ A conferência de origem/metadados foi feita por Codex; `humanReview: pending` r
 
 ## Coleta diária para revisão — 30/11/2026
 
-A rotina `.github/workflows/news-daily.yml` está preparada para uma execução diária às **06h17 de Brasília** (09h17 UTC) e execução manual por `workflow_dispatch`. Não está ativa enquanto este código não estiver na branch padrão do GitHub com Actions habilitado. Não foi feito commit, push ou ativação remota neste incremento. Agendamentos do GitHub podem atrasar; não há promessa de horário exato. [Regras oficiais de schedule](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+A rotina `.github/workflows/news-daily.yml` está preparada para uma execução diária às **06h17 de Brasília** (09h17 UTC) e execução manual por `workflow_dispatch`. O workflow já está integrado à `main`, conforme sincronização de 01/12/2026 (`f0c9b51`). A execução efetiva do cron e o estado administrativo de Actions não foram conferidos nesta revisão; verificar o primeiro relatório antes de considerar a rotina operacional. Agendamentos do GitHub podem atrasar; não há promessa de horário exato. [Regras oficiais de schedule](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 
 O resultado é um artefato `news-review-<run_id>`, disponível por 30 dias na execução do Actions, contendo `candidates.json`. A rotina tem somente permissão de leitura do repositório: **não publica catálogo, não aprova conteúdo nem altera main/news-catalogue**. Pode ser executada localmente com Python 3.12+ (sem instalar pacotes Python):
 

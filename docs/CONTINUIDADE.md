@@ -60,8 +60,9 @@ conclusões antigas sobre PRs/checks como consulta atual ao GitHub.
 As rotas devem continuar pequenas. `FoundationScreen` atende somente as áreas
 provisórias; substituir cada entrada pelo fluxo próprio ao implementá-lo, sem
 reescrever as áreas que já funcionam. `useAsyncResource` compartilha carregamento,
-erro e repetição; os repositórios demo atuais são concretos, os de progresso,
-lembretes e notificações são apenas interfaces.
+erro e repetição; há adapters concretos para notícias e lembretes (AsyncStorage), além de
+agendamento local por `expo-notifications`. Progresso e central interna de
+notificações continuam sem persistência implementada.
 
 ### Cuidados técnicos já encontrados
 
@@ -91,9 +92,8 @@ formulário modal, repositório local versionado (`AsyncStorage`) e serviço de 
 (`expo-notifications`, 30 min antes e na hora). Para evoluir ou validar em aparelho, consulte
 `src/domain/reminders.ts`, `src/features/reminders/` e `docs/validation/PRD-010-011-validacao.md`.
 
-Priorizar cadastro/edição/ações locais com persistência versionada e erros
-recuperáveis. A escolha de storage é pendente; não presumir que AsyncStorage é
-criptografado. Não apagar dados inválidos nem tratar falha de leitura como vazio.
+Preservar cadastro/edição/ações locais com persistência versionada e erros
+recuperáveis. O storage implementado é AsyncStorage, sem criptografia. Não apagar dados inválidos nem tratar falha de leitura como vazio.
 Reutilizar o domínio para dias civis, recorrência, marcação/desfazer e serialização;
 manter alterações concorrentes consistentes e bloquear salvamento duplicado.
 
@@ -108,9 +108,9 @@ Para retomar outra área:
 - **Quiz real:** PRDs 007, 008 e 009, `quizSession.ts`, provider/repositório e testes
   `quiz-catalogue-session`/`quiz-flow`. Planejar persistência idempotente e conteúdo
   revisado; não gravar retroativamente as sessões demo como tentativas reais.
-- **API de notícias:** PRDs 005/006, `ArticlesRepository`, repositório demo e
-  `tests/news-*`. Definir provedor/contrato com o usuário e preservar estados de
-  erro/vazio/filtros/retorno e distinção entre exemplo e conteúdo real.
+- **Notícias reais:** PRD-016, `NewsProvider`, `src/services/news/`, `content/news/`
+  e `tests/news-*`. Preservar cache, leitura externa e revisão editorial; os
+  PRDs 005/006 e repositórios demo documentam a entrega histórica.
 - **Emergência:** PRD-012 e componente original; orientações exigem revisão editorial.
 - **Perfil/recompensas:** PRDs 013/014, regras de atividade e histórico comum ao quiz;
   sem números fixos do protótipo nem XP inventado.
@@ -228,3 +228,19 @@ Ana autorizou commit e envio da branch `feature/noticias-reais`, com descrição
 ## Resolução do conflito de Actions — 01/12/2026
 
 Main 470bff0 já integra notícias, checkout v7 e upload-artifact v7. A própria PR #1 recebe a resolução com setup-node v7, preservando essas atualizações, conforme orientação de Ana. Validate (92 testes Jest e oito Python), Doctor 20/20 e comparação dos quatro workflows passaram; E2E/APK não executados localmente. [Evidências e limites](validation/PR-001-conflito-2026-12-01.md).
+
+## 12. Revisão do Dependabot — 01/12/2026
+
+Ana solicitou avaliação segundo o estado atual. A [revisão das oito PRs](validation/DEPENDABOT-2026-12-01-revisao.md) distingue incompatibilidades de SDK (12/9), redundâncias depois da integração de notícias (13/14/15) e manutenção útil de Actions (1/2/3). A nova coleta diária também precisa acompanhar checkout/upload ao atualizar Actions. Relatório consultivo: sem fechamento, review remoto, merge ou mudança de configuração. Não reutilizar a lista antiga de sete PRs do PRD-001 como estado atual; os heads/checks estão nas evidências datadas do relatório.
+
+## 13. Atualização das PRs de Actions — 01/12/2026
+
+Com autorização posterior de Ana, PRs 1/2/3 receberam a base de notícias e os ajustes de Actions, incluindo checkout/upload no workflow diário. Pushes foram feitos em clone isolado sem force push ou merge na main. Operações de fechamento/comentário retornaram 403 no conector; Ana pediu lista para encaminhar ao responsável. Naquela consulta, foi recomendado fechar 12/9 e aguardar a integração de notícias para encerrar 13/14/15; a integração já ocorreu pela PR #16. O estado atual desses fechamentos não foi consultado. [Execução e novos checks](validation/DEPENDABOT-2026-12-01-execucao.md). O CI das PRs 2/3 passou na primeira consulta após envio; os E2Es e CI da 1 ainda estavam executando. Conferir resultados finais antes de qualquer merge.
+
+## Alinhamento da main — 01/12/2026
+
+Main local atualizada de `470bff0` para `f0c9b51` por fast-forward, com alterações locais anteriores preservadas. Notícias, lembretes, coleta diária e Actions checkout/setup-node/upload-artifact v7 já estão integrados. As seções anteriores são evidências históricas: envio do workflow à branch padrão deixou de ser pendência; execução efetiva do cron ainda não foi comprovada. Validate passou (92 Jest + oito Python), Doctor com rede passou 20/20. Resumos de persistência, notícias e notificações foram alinhados ao código. [Resultados e limites](validation/MAIN-2026-12-01-alinhamento.md).
+
+## Revisão documental — 04/12/2026
+
+Notícias e Actions já integradas; registros Dependabot identificados como históricos. Validate passou (92 Jest + oito Python). Doctor atual: 19/20, com três patches Expo pendentes na base; o resultado 20/20 de 01/12 é histórico. Nenhuma dependência ou check alterado. [Escopo, resultados e limites](validation/DOCS-2026-12-04-alinhamento.md).

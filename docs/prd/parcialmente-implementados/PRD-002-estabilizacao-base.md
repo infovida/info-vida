@@ -2,7 +2,7 @@
 
 **Estado atual:** Parcialmente implementado — estabilização local entregue; validação completa pendente.
 
-Configuração, dependências diretas, domínio e ajustes de CI preparados. Lint, TypeScript, 58 testes e exportações Metro passaram na entrega mais recente. Ainda faltam instalação limpa/Doctor e auditoria com rede, CI remoto e smoke Android; não considerar a falha original do E2E resolvida.
+Configuração, dependências, domínio e ajustes de CI entregues na main f0c9b51. Em 01/12/2026, catálogo, oito testes Python, lint, TypeScript e 92 testes Jest passaram. Instalação limpa, auditoria, CI remoto do head e smoke Android não foram reexecutados nesta revisão. Ver [alinhamento atual](../../validation/MAIN-2026-12-01-alinhamento.md) para Doctor e limites.
 
 Os registros datados abaixo preservam o contexto de cada etapa. O [índice de PRDs](../README.md) consolida o estado atual.
 
@@ -109,3 +109,15 @@ levantamento original acima; não comprova teste visual ou E2E Android em aparel
 ## Resolução do conflito de Actions — 01/12/2026
 
 Main 470bff0 já integra notícias, checkout v7 e upload-artifact v7. A própria PR #1 recebe a resolução com setup-node v7, preservando essas atualizações, conforme orientação de Ana. Validate (92 testes Jest e oito Python), Doctor 20/20 e comparação dos quatro workflows passaram; E2E/APK não executados localmente. [Evidências e limites](../../validation/PR-001-conflito-2026-12-01.md).
+
+## Revisão atual do Dependabot — 01/12/2026
+
+Oito PRs abertas foram reavaliadas por diff, check-runs, logs e compatibilidade com o SDK 58 da branch de notícias. Recomendação consultiva: rejeitar AsyncStorage 3.1.1 isolado (PR 12), adiar/rejeitar React/react-dom 19.3.1 fora da matriz atual (PR 9), encerrar Expo/Constants/safe area (13/14/15) como substituídas após integrar notícias e manter Actions (1/2/3) para rebase e novos checks, incluindo o workflow diário. Nenhuma ação remota foi executada. [Relatório e limites](../../validation/DEPENDABOT-2026-12-01-revisao.md) e [heads/checks consultados](../../validation/DEPENDABOT-2026-12-01-evidencias.json). Os diagnósticos antigos acima permanecem históricos.
+
+### Execução posterior das recomendações
+
+Ana autorizou a execução. PRs 1/2/3 atualizadas/enviadas por SSH; fechamento/comentário pelo conector negado com 403, sem fechamento remoto. Fechamentos 12/9 foram encaminhados ao responsável; Naquele momento, 13/14/15 aguardavam integração de notícias; essa integração já ocorreu pela PR #16. Actions também já integradas até f0c9b51; o estado atual dos fechamentos não foi consultado. [Registro de execução e checks dos novos heads](../../validation/DEPENDABOT-2026-12-01-execucao.md). Sem merge na main ou mudanças na política de dependências.
+
+## Conferência documental — 04/12/2026
+
+Validate aprovado (92 Jest + oito Python); Doctor com rede 19/20, por patches de Expo, Notifications e Router pendentes na base. Sem ajuste de dependências ou desativação de checks nesta entrega documental. O resultado 20/20 anterior é histórico. [Evidências e limites](../../validation/DOCS-2026-12-04-alinhamento.md).

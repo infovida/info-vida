@@ -1,6 +1,6 @@
 # PRDs do InfoVida — estado de implementação
 
-Versão 1.2 — 26/11/2026. PRDs 003–006 (fundação, entrada, feed e leitura) implementados
+Estado revisado em 01/12/2026. PRDs 003–006 (fundação, entrada, feed e leitura) implementados
 localmente; PRDs 007–009 parcialmente implementados em demonstração; PRDs 010–011 (lembretes e formulário CRUD com persistência local e agendamento de alertas) parcialmente implementados. Conferência visual no aparelho pendente.
 Base executável: `InfoVida/`, Expo SDK 58, React Native, TypeScript e Expo Router.
 Referência visual: `InfoVida_FigmaMake/`, exportação recebida pela equipe.
@@ -11,7 +11,7 @@ mapa do código, decisões e evidências de validação.
 ## Decisões confirmadas e propostas
 
 **Confirmado por Ana:** app informativo; preservar identidade visual do Figma Make;
-manter a base do time; notícias fictícias nesta etapa e API posteriormente;
+manter a base do time; notícias reais por catálogo JSON gratuito e leitura na fonte (PRD-016);
 sem commit, PR ou publicação sem autorização.
 
 **Proposta de implementação destes PRDs:** visitante local sem login obrigatório;
@@ -32,7 +32,7 @@ descrevem os limites; a existência de uma aba provisória não significa que se
 | Pasta / PRD | Entrega disponível | Trabalho restante |
 | --- | --- | --- |
 | [PRD-001 — Consolidação do InfoVida e avaliação de dependências](implementados/PRD-001-consolidacao-infovida.md) — implementados | Levantamento inicial das duas bases e dos PRs de dependências registrado. | As recomendações são históricas; aprovações, merges e atualizações dependem de nova revisão dos heads/checks. |
-| [PRD-002 — Estabilização da base e extração do Figma Make](parcialmente-implementados/PRD-002-estabilizacao-base.md) — parcialmente-implementados | Configuração, dependências diretas, domínio e ajustes de CI preparados. | Lint, TypeScript, 58 testes e exportações Metro passaram na entrega mais recente. Instalação limpa passou no CI inicial do PR #8; Doctor apontou patches, alinhados no commit de9ab62. Ainda faltam confirmar os checks após esse ajuste, auditoria com rede e smoke Android; não considerar a falha original do E2E resolvida. |
+| [PRD-002 — Estabilização da base e extração do Figma Make](parcialmente-implementados/PRD-002-estabilizacao-base.md) — parcialmente-implementados | Configuração, dependências diretas, domínio e ajustes de CI preparados. | Main sincronizada em f0c9b51; catálogo, oito testes Python, lint, TypeScript e 92 testes Jest passaram em 01/12/2026. Instalação limpa, auditoria, checks remotos do head e smoke Android não foram reexecutados nesta revisão; consultar o novo registro de alinhamento. |
 | [PRD-003 — Sistema visual, navegação e contratos compartilhados](implementados/PRD-003-sistema-visual.md) — implementados | Tema, componentes e navegação entregues. | Contratos de persistência são interfaces, sem adapters prontos. Permanecem revisão visual, TalkBack, fonte ampliada e integração de histórico nas próximas funcionalidades. |
 | [PRD-004 — Entrada e apresentação](implementados/PRD-004-entrada.md) — implementados | Entrada e acesso às abas entregues. | Revisão visual/acessibilidade em aparelho pendente; autenticação real não integra esta entrega. |
 | [PRD-005 — Início e notícias de demonstração](implementados/PRD-005-inicio.md) — implementados | Feed, filtros, estados e navegação para leitura entregues. | API, fontes editoriais reais e revisão visual/acessibilidade permanecem pendentes; notícias reais não integram esta entrega. |
@@ -45,11 +45,11 @@ descrevem os limites; a existência de uma aba provisória não significa que se
 | [PRD-012 — Emergência e acesso a contatos](nao-implementados/PRD-012-emergencia.md) — nao-implementados | A aba possui somente apresentação provisória. | Contatos, discador e orientações com revisão editorial ainda precisam ser implementados. |
 | [PRD-013 — Perfil, atividade e informações do projeto](nao-implementados/PRD-013-perfil.md) — nao-implementados | Existe apresentação de visitante, sem histórico real conectado. | Estatísticas, edição e informações previstas no PRD continuam pendentes. |
 | [PRD-014 — Recompensas, nível e conquistas](nao-implementados/PRD-014-recompensas.md) — nao-implementados | Tela, catálogo e integração com histórico ainda pendentes. | Regras de XP, nível e conquistas são propostas a confirmar. |
-| [PRD-015 — Central de notificações dentro do app](nao-implementados/PRD-015-notificacoes.md) — nao-implementados | Central interna, armazenamento e integração com notificações ainda pendentes; não há serviço de notificações nativas implementado. | Consulte os limites do documento. |
+| [PRD-015 — Central de notificações dentro do app](nao-implementados/PRD-015-notificacoes.md) — nao-implementados | Central interna, armazenamento e integração próprios ainda pendentes; lembretes já possuem serviço de agendamento local separado. | Consulte os limites do documento. |
 | [PRD-016 — Notícias reais gratuitas](parcialmente-implementados/PRD-016-noticias-reais-curadoria.md) — parcialmente-implementados | Feed, detalhe, leitura externa, 12 referências, catálogo remoto, cache e processo de atualização implementados. | Revisão editorial humana e validação Android/TalkBack/fontScale/Maestro pendentes. |
 
 A pasta `implementados/` contém a análise e as entregas 003–006 no escopo atual.
-`parcialmente-implementados/` contém estabilização, quiz e lembretes (002, 007–011).
+`parcialmente-implementados/` contém estabilização, quiz, lembretes e notícias reais (002, 007–011, 016).
 `nao-implementados/` contém os fluxos 012–015; alguns já têm domínio ou apresentação provisória.
 
 ## Índice e rastreabilidade
@@ -127,6 +127,6 @@ PRDs 012–015: especificados, ainda não implementados como fluxos completos.
 
 [PRD-016 — Notícias reais gratuitas, curadoria e leitura na fonte](parcialmente-implementados/PRD-016-noticias-reais-curadoria.md), atualizado em 26/11/2026: fluxo real implementado em `feature/noticias-reais`, catálogo público publicado separadamente em `news-catalogue`. As entregas demo dos PRDs 005/006 permanecem registradas como históricas. Revisão editorial humana e nativa ainda pendentes. Ver [pesquisa](../validation/PRD-016-pesquisa-planejamento.md), [incremento 1](../validation/PRD-016-incremento-1.md) e [incremento 2](../validation/PRD-016-incremento-2.md).
 
-Em 30/11/2026, o PRD-016 recebeu coletor diário de candidatas RSS, workflow sem publicação automática, testes do coletor e roteiro Android. O agendamento aguarda envio autorizado à branch padrão. Revisão editorial e aceite nativo continuam pendentes; veja [validação do incremento](../validation/PRD-016-coleta-diaria.md).
+Em 30/11/2026, o PRD-016 recebeu coletor diário de candidatas RSS, workflow sem publicação automática, testes do coletor e roteiro Android. O workflow já está na main; execução efetiva do cron ainda precisa ser comprovada. Revisão editorial e aceite nativo continuam pendentes; veja [validação do incremento](../validation/PRD-016-coleta-diaria.md).
 
-Entrega de código autorizada em 01/12/2026 na branch `feature/noticias-reais`, com [descrição detalhada](../validation/PRD-016-entrega-github.md). Avaliação inicial positiva pelo QR code, mantendo pendências editoriais/nativas do PRD-016 e ativação do cron após integração à branch padrão.
+Entrega de código autorizada em 01/12/2026 na branch `feature/noticias-reais`, com [descrição detalhada](../validation/PRD-016-entrega-github.md). Avaliação inicial positiva pelo QR code, mantendo pendências editoriais/nativas do PRD-016 e comprovação de execução do cron já integrado à branch padrão.

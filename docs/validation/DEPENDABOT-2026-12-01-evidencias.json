@@ -1,0 +1,344 @@
+{
+  "reviewDate": "2026-12-01",
+  "applicationCommit": "33db3581b6c992943a251fd559d3fbcaab521bb9",
+  "mainCommit": "4efae9751404b9e6450261c36445efaec1f2d40c",
+  "lockedVersions": {
+    "expo": "58.1.0",
+    "expo-constants": "58.0.16",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native-safe-area-context": "5.11.1"
+  },
+  "sdk58Expected": {
+    "expo-constants": "~58.0.16",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native-safe-area-context": "~5.11.1"
+  },
+  "pullRequests": [
+    {
+      "number": 15,
+      "title": "build(deps): bump react-native-safe-area-context from 5.10.1 to 5.11.1",
+      "url": "https://github.com/infovida/info-vida/pull/15",
+      "author": "dependabot[bot]",
+      "head": "97d68693a0d76487c69873ca1bd06706472e283e",
+      "baseAtRead": "4efae9751404b9e6450261c36445efaec1f2d40c",
+      "updatedAt": "2026-11-08T12:53:59Z",
+      "files": [
+        {
+          "path": "package-lock.json",
+          "additions": 4,
+          "deletions": 45
+        },
+        {
+          "path": "package.json",
+          "additions": 1,
+          "deletions": 1
+        }
+      ],
+      "checks": [
+        {
+          "name": "maestro",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-08T12:54:03Z",
+          "completedAt": "2026-11-08T13:20:29Z",
+          "detailsUrl": "https://github.com/infovida/info-vida/actions/runs/42482377594/job/128736910287"
+        },
+        {
+          "name": "Quality, types, and tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-11-08T12:54:04Z",
+          "completedAt": "2026-11-08T12:55:00Z",
+          "detailsUrl": "https://github.com/infovida/info-vida/actions/runs/42482377593/job/128736910065"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "title": "build(deps): bump expo-constants from 58.0.14 to 58.0.15",
+      "url": "https://github.com/infovida/info-vida/pull/14",
+      "author": "dependabot[bot]",
+      "head": "1acfc7c0410311832c901b7f80ccc091b636de2f",
+      "baseAtRead": "4efae9751404b9e6450261c36445efaec1f2d40c",
+      "updatedAt": "2026-11-08T12:53:39Z",
+      "files": [
+        {
+          "path": "package-lock.json",
+          "additions": 8,
+          "deletions": 49
+        },
+        {
+          "path": "package.json",
+          "additions": 1,
+          "deletions": 1
+        }
+      ],
+      "checks": [
+        {
+          "name": "maestro",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-08T12:53:44Z",
+          "completedAt": "2026-11-08T13:19:29Z",
+          "detailsUrl": "https://github.com/infovida/info-vida/actions/runs/42482353525/job/128736834992"
+        },
+        {
+          "name": "Quality, types, and tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-11-08T12:53:44Z",
+          "completedAt": "2026-11-08T12:54:38Z",
+          "detailsUrl": "https://github.com/infovida/info-vida/actions/runs/42482353530/job/128736834913"
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "build(deps): bump expo from 58.0.22 to 58.0.23",
+      "url": "https://github.com/infovida/info-vida/pull/13",
+      "author": "dependabot[bot]",
+      "head": "b470e4fb08a615842acf9adc02821c78be768580",
+      "baseAtRead": "4efae9751404b9e6450261c36445efaec1f2d40c",
+      "updatedAt": "2026-11-08T12:53:28Z",
+      "files": [
+        {
+          "path": "package-lock.json",
+          "additions": 391,
+          "deletions": 359
+        },
+        {
+          "path": "package.json",
+          "additions": 1,
+          "deletions": 1
+        }
+      ],
+      "checks": [
+        {
+          "name": "maestro",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-08T12:53:32Z",
+          "completedAt": "2026-11-08T13:10:48Z",
+          "detailsUrl": "https://github.com/infovida/info-vida/actions/runs/42482339838/job/128736791410"
+        },
+        {
+          "name": "Quality, types, and tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-11-08T12:53:32Z",
+          "completedAt": "2026-11-08T12:54:39Z",
+          "detailsUrl": "https://github.com/infovida/info-vida/actions/runs/42482339845/job/128736791359"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "build(deps): bump @react-native-async-storage/async-storage from 2.2.0 to 3.1.1",
+      "url": "https://github.com/infovida/info-vida/pull/12",
+      "author": "dependabot[bot]",
+      "head": "60ab0cba44344bcd98fd788029f5cb1bdcf01b17",
+      "baseAtRead": "4efae9751404b9e6450261c36445efaec1f2d40c",
+      "updatedAt": "2026-11-01T12:59:14Z",
+      "files": [
+        {
+          "path": "package-lock.json",
+          "additions": 13,
+          "deletions": 68
+        },
+        {
+          "path": "package.json",
+          "additions": 1,
+          "deletions": 1
+        }
+      ],
+      "checks": [
+        {
+          "name": "Quality, types, and tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-11-01T12:59:18Z",
+          "completedAt": "2026-11-01T13:00:00Z",
+          "detailsUrl": "https://github.com/infovida/info-vida/actions/runs/41309045580/job/124855396838"
+        },
+        {
+          "name": "maestro",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-01T12:59:17Z",
+          "completedAt": "2026-11-01T13:26:50Z",
+          "detailsUrl": "https://github.com/infovida/info-vida/actions/runs/41309045582/job/124855396770"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "build(deps): bump the react-runtime group across 1 directory with 2 updates",
+      "url": "https://github.com/infovida/info-vida/pull/9",
+      "author": "dependabot[bot]",
+      "head": "32895cf9972b5be5bd70a11fa1042ee7efa1513a",
+      "baseAtRead": "4efae9751404b9e6450261c36445efaec1f2d40c",
+      "updatedAt": "2026-11-29T12:53:19Z",
+      "files": [
+        {
+          "path": "package-lock.json",
+          "additions": 9,
+          "deletions": 50
+        },
+        {
+          "path": "package.json",
+          "additions": 2,
+          "deletions": 2
+        }
+      ],
+      "checks": [
+        {
+          "name": "Quality, types, and tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-10-31T18:52:42Z",
+          "completedAt": "2026-10-31T18:53:50Z",
+          "detailsUrl": "https://github.com/infovida/info-vida/actions/runs/41231520278/job/124626544493"
+        },
+        {
+          "name": "maestro",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-10-31T18:52:42Z",
+          "completedAt": "2026-10-31T19:18:00Z",
+          "detailsUrl": "https://github.com/infovida/info-vida/actions/runs/41231520203/job/124626544198"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "build(deps): bump actions/upload-artifact from 4 to 7",
+      "url": "https://github.com/infovida/info-vida/pull/3",
+      "author": "dependabot[bot]",
+      "head": "a9b2f761637ae78ae7dee9508b102563c5206dce",
+      "baseAtRead": "9d3b944a36c9b947f3238c9068e470596a460245",
+      "updatedAt": "2026-10-29T10:59:18Z",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "path": ".github/workflows/e2e-android.yml",
+          "additions": 1,
+          "deletions": 1
+        }
+      ],
+      "checks": [
+        {
+          "name": "Quality, types, and tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-10-29T10:59:28Z",
+          "completedAt": "2026-10-29T11:00:06Z",
+          "detailsUrl": "https://github.com/infovida/info-vida/actions/runs/40861846490/job/123406800684"
+        },
+        {
+          "name": "maestro",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-10-29T10:59:27Z",
+          "completedAt": "2026-10-29T11:16:21Z",
+          "detailsUrl": "https://github.com/infovida/info-vida/actions/runs/40861846418/job/123406799934"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "build(deps): bump actions/checkout from 5 to 7",
+      "url": "https://github.com/infovida/info-vida/pull/2",
+      "author": "dependabot[bot]",
+      "head": "8bb2d646df4454915bd39c5c8f2e467e109436ac",
+      "baseAtRead": "d99a128d8d6542a5fbe26faacb2b70c0e8b00255",
+      "updatedAt": "2026-10-25T23:55:53Z",
+      "files": [
+        {
+          "path": ".github/workflows/build.yml",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "path": ".github/workflows/e2e-android.yml",
+          "additions": 1,
+          "deletions": 1
+        }
+      ],
+      "checks": [
+        {
+          "name": "Quality, types, and tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-10-25T23:55:58Z",
+          "completedAt": "2026-10-25T23:56:31Z",
+          "detailsUrl": "https://github.com/infovida/info-vida/actions/runs/40246935322/job/121330371656"
+        },
+        {
+          "name": "maestro",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-10-25T23:55:58Z",
+          "completedAt": "2026-10-26T00:19:02Z",
+          "detailsUrl": "https://github.com/infovida/info-vida/actions/runs/40246935320/job/121330371562"
+        }
+      ]
+    },
+    {
+      "number": 1,
+      "title": "build(deps): bump actions/setup-node from 5 to 7",
+      "url": "https://github.com/infovida/info-vida/pull/1",
+      "author": "dependabot[bot]",
+      "head": "083b3856d45988490a25eb080026a1c3fb679236",
+      "baseAtRead": "d99a128d8d6542a5fbe26faacb2b70c0e8b00255",
+      "updatedAt": "2026-10-25T23:55:47Z",
+      "files": [
+        {
+          "path": ".github/workflows/build.yml",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "path": ".github/workflows/e2e-android.yml",
+          "additions": 1,
+          "deletions": 1
+        }
+      ],
+      "checks": [
+        {
+          "name": "maestro",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-10-25T23:55:50Z",
+          "completedAt": "2026-10-26T00:38:13Z",
+          "detailsUrl": "https://github.com/infovida/info-vida/actions/runs/40246926823/job/121330345551"
+        },
+        {
+          "name": "Quality, types, and tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "startedAt": "2026-10-25T23:55:51Z",
+          "completedAt": "2026-10-25T23:56:33Z",
+          "detailsUrl": "https://github.com/infovida/info-vida/actions/runs/40246926808/job/121330345478"
+        }
+      ]
+    }
+  ]
+}
