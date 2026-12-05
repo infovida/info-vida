@@ -8,7 +8,7 @@ import { ConfirmDialog, EmptyState, InlineNotice } from '../../components/feedba
 import { GradientSurface, SurfaceCard } from '../../components/layout';
 import { appTabs } from '../../navigation/tabs';
 import { colors, radii, spacing, type } from '../../theme/tokens';
-import { QuizDemoNotice, QuizFrame, QuizHeading } from './QuizComponents';
+import { QuizDemoNotice, QuizFrame, QuizHeading, QuizLiteracyNotice } from './QuizComponents';
 import { useQuizSessions } from './QuizSessionProvider';
 
 export function QuizSessionScreen({ sessionId }: { sessionId: string }) {
@@ -49,7 +49,7 @@ export function QuizSessionScreen({ sessionId }: { sessionId: string }) {
     </QuizHeading>}
       footer={answered ? <GradientButton label={session.index < session.questions.length - 1 ? 'Próxima pergunta' : 'Ver resultado'}
         icon="forward" gradientColors={session.category.gradientColors} onPress={() => update(session.id, { type: 'advance', questionId: question.id })} /> : undefined}>
-      <QuizDemoNotice />
+      {session.isDemo ? <QuizDemoNotice /> : <QuizLiteracyNotice />}
       <SurfaceCard>
         <Text accessible={false} style={styles.emoji}>{question.emoji}</Text>
         <Text accessibilityRole="header" style={styles.question}>{question.question}</Text>

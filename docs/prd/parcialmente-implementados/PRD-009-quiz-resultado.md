@@ -1,8 +1,8 @@
 # PRD-009 — Quiz: resultado
 
-**Estado atual:** Parcialmente implementado — resultado funcional em demonstração.
+**Estado atual:** Parcialmente implementado — resultado com XP persistido localmente, repetição, recuperação de erro de gravação e acesso ao Perfil.
 
-Pontuação derivada, repetição e retorno entregues. Faltam gravação idempotente de tentativa real, histórico e regras aprovadas de XP/conquistas; a demonstração não gera progresso.
+Pontuação derivada, XP gravado (`10 XP` por acerto no catálogo `literacy-v1`), leitura idempotente de tentativa persistida, repetição e retorno entregues. Faltam catálogo clínico revisado e integração com conquistas (`PRD-014`).
 
 Os registros datados abaixo preservam o contexto de cada etapa. O [índice de PRDs](../README.md) consolida o estado atual.
 
@@ -80,3 +80,7 @@ Sem gravação de tentativa, XP, conquistas ou sequência; sessões somente em m
 O progresso indisponível é exibido como tal. Conteúdo de saúde revisado, integração
 com histórico persistente e regras de gamificação permanecem pendentes.
 Evidências e limites no [registro de validação](../../validation/PRD-007-009-demo-validacao.md).
+
+## Incremento de resultado pontuado — 04/12/2026
+
+- `QuizResultScreen` exibe `+XP`, acertos, percentual, sequência compacta e botão `Ver meu perfil` para tentativas não-demo, lê tentativas já salvas por `attemptId` sem premiar novamente ao reabrir a rota e oferece `Salvar pontuação novamente` caso `AsyncStorage` falhe na primeira escrita. Rodadas demo preservam `Resultado de demonstração — progresso não salvo`. Veja [validação](../../validation/PRD-013-perfil-validacao.md).

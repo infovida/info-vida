@@ -8,7 +8,7 @@ Os registros datados abaixo preservam o contexto de cada etapa. O [índice de PR
 
 Versão 1 — 27/10/2026. Prioridade P3.
 Origem: `Rewards.tsx`; rota proposta `app/rewards.tsx`, acesso por Perfil.
-Dependências: [PRD-003](../implementados/PRD-003-sistema-visual.md), [PRD-013](PRD-013-perfil.md).
+Dependências: [PRD-003](../implementados/PRD-003-sistema-visual.md), [PRD-013](../parcialmente-implementados/PRD-013-perfil.md).
 
 ## Objetivo e composição
 

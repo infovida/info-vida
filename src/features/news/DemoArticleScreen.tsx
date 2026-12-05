@@ -17,9 +17,11 @@ export function DemoArticleScreen({ id, repository = demoArticlesRepository }: {
   const article = result.status === 'ready' ? result.data : null;
   const back = () => { if (router.canGoBack()) router.back(); else router.replace('/home'); };
   return <SafeAreaView style={styles.screen}>
-    <View style={styles.header}>
-      <IconButton icon="arrow" label="Voltar" onPress={back} />
-      {article ? <CategoryBadge categoryId={article.categoryId} /> : <Text style={styles.subtitle}>Leitura</Text>}
+    <View style={styles.headerBar}>
+      <View style={styles.header}>
+        <IconButton icon="arrow" label="Voltar" onPress={back} />
+        {article ? <CategoryBadge categoryId={article.categoryId} /> : <Text style={styles.subtitle}>Leitura</Text>}
+      </View>
     </View>
     <ScrollView contentContainerStyle={styles.scroll}>
       {result.status === 'loading' ? <View style={styles.body}><NewsLoading label="Carregando artigo…" /></View>
@@ -43,9 +45,11 @@ export function DemoArticleScreen({ id, repository = demoArticlesRepository }: {
   </SafeAreaView>;
 }
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background }, header: { width: '100%', maxWidth: layout.maxWidth,
+  screen: { flex: 1, backgroundColor: colors.background },
+  headerBar: { width: '100%', backgroundColor: colors.surface, borderBottomWidth: 1, borderColor: colors.border },
+  header: { width: '100%', maxWidth: layout.maxWidth,
     alignSelf: 'center', paddingHorizontal: spacing.sm, paddingVertical: spacing.sm, flexDirection: 'row',
-    alignItems: 'center', gap: spacing.sm, backgroundColor: colors.surface, borderBottomWidth: 1, borderColor: colors.border },
+    alignItems: 'center', gap: spacing.sm },
   scroll: { width: '100%', maxWidth: layout.maxWidth, alignSelf: 'center', paddingBottom: spacing.xxl },
   body: { padding: spacing.xxl, gap: spacing.lg }, title: { ...type.title, color: colors.title },
   subtitle: { ...type.label, color: colors.primary }, source: { ...type.small, color: colors.primary, fontWeight: '500' },
