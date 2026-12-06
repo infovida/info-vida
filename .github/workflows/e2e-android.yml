@@ -27,6 +27,21 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           cmdline-tools-version: 15859902
+      # The emulator action prepends cmdline-tools/latest to PATH internally.
+      # Keep that alias on the same version installed by setup-android above.
+      - name: Align emulator command-line tools
+        run: |
+          tools_root="$ANDROID_HOME/cmdline-tools"
+          selected="$tools_root/22.0"
+          test -x "$selected/bin/sdkmanager"
+          test -x "$selected/bin/avdmanager"
+          if [ "$(readlink -f "$tools_root/latest")" != "$selected" ]; then
+            if [ -e "$tools_root/latest" ] || [ -L "$tools_root/latest" ]; then
+              mv "$tools_root/latest" "$RUNNER_TEMP/android-cmdline-tools-before-alignment"
+            fi
+            ln -s "$selected" "$tools_root/latest"
+          fi
+          "$tools_root/latest/bin/sdkmanager" --version
       - name: Build Android test binary
         run: npx expo prebuild --platform android --no-install && cd android && ./gradlew assembleRelease
       - name: Install Maestro
