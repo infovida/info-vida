@@ -45,3 +45,19 @@ tentativa de Doctor no sandbox falhou em DNS, sem resultado de compatibilidade.
 Não houve APK, Maestro ou teste físico local; testes locais não comprovam visual,
 TalkBack ou entrega de lembretes com app fechado. Recompensas, revisão editorial
 e aceite clínico não fazem parte destas correções.
+
+
+## Primeiro E2E remoto e ajuste da jornada
+
+O commit `b953ed1` teve CI de qualidade aprovado (run `47685092283`). O E2E
+`47685092199` compilou o APK, criou/iniciou o emulador e executou Maestro. O fluxo
+passou por conclusão do quiz e confirmação de gravação, falhando somente na
+assertiva final de visibilidade de `30 XP` no Perfil. Logcat sem exceção JS/FATAL
+no trecho do app; JUnit registra a falha de visibilidade, não valor divergente.
+
+A jornada havia rolado o Perfil até Sobre e voltava à mesma aba, que conserva
+rolagem. Foi acrescentado `scrollUntilVisible` para cima antes da mesma assertiva
+obrigatória de `30 XP`; nenhuma verificação removida. Artefatos passam a incluir
+arquivos ocultos dentro de `artifacts/maestro/`, pois o ZIP inicial não continha
+as capturas/diagnósticos ocultos do Maestro. YAML novamente analisado com js-yaml.
+O resultado do novo E2E ainda precisa ser confirmado no head publicado.

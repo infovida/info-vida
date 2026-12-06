@@ -76,5 +76,6 @@ jobs:
         with:
           name: maestro-artifacts-${{ github.sha }}
           path: artifacts/maestro/
+          include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14

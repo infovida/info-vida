@@ -58,4 +58,9 @@ appId: com.example.infovida
       text: "Ver meu perfil"
     direction: DOWN
 - tapOn: "Ver meu perfil"
+# O Perfil preserva a rolagem feita anteriormente até a seção Sobre.
+- scrollUntilVisible:
+    element:
+      text: "30 XP"
+    direction: UP
 - assertVisible: "30 XP"
