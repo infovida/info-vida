@@ -21,7 +21,7 @@ As orientações para agentes estão em [AGENTS.md](AGENTS.md).
 | Quiz | Seis categorias, 18 perguntas educativas de literacia em saúde (`literacy-v1`), aleatório com até cinco, explicações, XP e histórico local |
 | Lembretes | CRUD de lembretes de medicamentos, contadores (`Total`, `Ativos`, `Tomados hoje`), marcação diária, persistência local e alertas (30 min antes e na hora) |
 | Perfil | Perfil local (`AsyncStorage`, nome/apelido e avatar sem senha/servidor), alternância com modo visitante, nível/XP, métricas e histórico de Quiz, sequência civil e `Sobre o InfoVida` |
-| Emergência | Apresentação provisória, sem o fluxo completo |
+| Emergência | Contatos/discador e estrutura visual; alertas e primeiros socorros aguardam revisão, sem instruções clínicas não aprovadas |
 | Recompensas e central de notificações | Especificadas em PRDs, ainda sem telas funcionais |
 
 O Quiz ativo utiliza um catálogo educativo não-clínico de literacia informacional em saúde (`literacy-v1`), salvando localmente as tentativas concluídas e o XP (`10 XP` por acerto) em `AsyncStorage` (`infovida.progress.v1`, não criptografado); o catálogo demo (`demo-v1`) permanece isolado para regressão sem gerar XP, e questões clínicas aguardam revisão humana. Aberturas de notícias reais não geram XP nem progresso.
@@ -92,8 +92,8 @@ safe area, teclado, navegação e acessibilidade no Android.
 O [índice de PRDs](docs/prd/README.md) separa os documentos em:
 
 - **Implementados:** análise inicial e entregas 003–006, no escopo descrito.
-- **Parcialmente implementados:** estabilização (002), quiz de literacia com persistência local (007–009), lembretes/formulário (010–011), perfil local e métricas de quiz (013) e notícias reais (016, pendente revisão editorial humana e validação nativa).
-- **Não implementados:** fluxos 012, 014 e 015, mesmo quando já há domínio ou aba provisória.
+- **Parcialmente implementados:** estabilização (002), quiz de literacia com persistência local (007–009), lembretes/formulário (010–011), Emergência (012), perfil local e métricas de quiz (013) e notícias reais (016, pendente revisão editorial humana e validação nativa).
+- **Não implementados:** fluxos 014 e 015, mesmo quando já há domínio ou aba provisória.
 
 Cada PRD registra o que existe, critérios de aceite e pendências. “Implementado”
 não significa produto completo ou aprovação visual final. Persistência de

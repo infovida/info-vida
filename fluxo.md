@@ -1,5 +1,10 @@
 # Fluxo e contexto de continuidade — InfoVida
 
+> Revisão do PR #21: Emergência parcialmente implementada nesta branch, com main
+> incorporada e conteúdo clínico pendente protegido. Veja [validação](docs/validation/PR-021-revisao.md).
+> Os retratos anteriores abaixo preservam o contexto histórico.
+
+
 > Atualização posterior: as correções solicitadas estão nesta branch do PR #17.
 > Consulte [ajustes dos PRs](docs/validation/PRS-2026-12-06-ajustes.md).
 > As tabelas de revisão abaixo preservam o retrato anterior às correções.

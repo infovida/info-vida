@@ -1,5 +1,5 @@
-import { FoundationScreen } from '../../src/features/foundation/FoundationScreen';
+import { EmergencyScreen } from '../../src/features/emergency/EmergencyScreen';
 
 export default function Screen() {
-  return <FoundationScreen section="emergency" />;
+  return <EmergencyScreen />;
 }

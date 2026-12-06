@@ -1,8 +1,8 @@
 # PRD-012 — Emergência e acesso a contatos
 
-**Estado atual:** Não implementado como funcionalidade.
+**Estado atual:** Parcialmente implementado — contatos/discador e estrutura visual entregues no PR #21; conteúdo clínico e aceite nativo pendentes.
 
-A aba possui somente apresentação provisória. Contatos, discador e orientações com revisão editorial ainda precisam ser implementados.
+A aba possui contatos com fontes conferidas, abertura do discador com erro recuperável, títulos de primeiros socorros expansíveis e estados editoriais pendentes. Alertas e procedimentos não revisados foram preservados somente como rascunho em `docs/reference/figma-make/emergency.draft.md`, fora do runtime. Ver [revisão do PR #21](../../validation/PR-021-revisao.md).
 
 Os registros datados abaixo preservam o contexto de cada etapa. O [índice de PRDs](../README.md) consolida o estado atual.
 
@@ -42,8 +42,8 @@ número selecionável e `Não foi possível abrir o discador neste aparelho`.
 Rejeição do sistema não é tratada como chamada efetuada. Não registrar chamada,
 localização ou dado pessoal. Testes sempre mockam serviço, sem chamar emergência.
 
-Modelo `EmergencyContact {id, name, number, description, colors, reviewedAt,
-sourceUrl}`; conteúdo local versionado com metadados de revisão. Alertas e
+Modelo `EmergencyContact {id, name, number, description, colors, sourceCheckedAt,
+sourceUrl}`; conteúdo local com metadados de conferência de fonte (não revisão clínica). Alertas e
 primeiros socorros do protótipo são rascunho. Antes de aprovação, manter títulos
 com `Conteúdo em revisão`, sem expor instruções operacionais não validadas.
 Não inventar alerta de surto/região do usuário. Não pedir geolocalização.
@@ -79,3 +79,18 @@ RNTL: mocked Linking, erro e accordion. Maestro: layout/expansão com chamadas
 mockadas/desativadas no build de teste. Revisão editorial e visual são gates
 separados. Pendente: responsáveis, fontes oficiais, datas de revisão e aprovação
 do conteúdo; este documento especifica software, não valida procedimentos médicos.
+
+
+## Revisão de implementação — 06/12/2026
+
+Main `8378a94` incorporada à branch, preservando Perfil, Quiz, patches Expo,
+RNTL e Actions. `openEmergencyDialer` fica em `src/services/`, sem acesso nativo
+no domínio. Usa abertura explícita de tel, sem veto por consulta de visibilidade
+de pacotes; falha aparece junto ao contato, com número selecionável e repetição.
+Toques concorrentes bloqueados durante a abertura. Contato pendente desabilitado
+com motivo. Fontes conferidas não equivalem a aprovação clínica.
+
+Alertas/procedimentos pendentes estão fora do runtime; títulos e avisos de revisão
+permanecem. Revisão humana de conteúdo, discador físico, TalkBack, fonte ampliada
+e comparação visual continuam pendentes. Testes não comprovam todos os aspectos
+visuais dos critérios EM01–EM06. Ver registro da revisão antes de declarar aceite.

@@ -56,7 +56,7 @@ conclusões antigas sobre PRs/checks como consulta atual ao GitHub.
 | Notícias | 12 referências reais, filtros, detalhe, navegador da fonte, JSON remoto e cache | `src/features/news/NewsProvider.tsx`, `RealNewsScreen.tsx`, `RealArticleScreen.tsx`, `src/services/news/`, `content/news/` | Revisão editorial humana, Android/TalkBack/fontScale e Maestro; leituras/XP fora do escopo |
 | Quiz | Seis categorias, 18 perguntas educativas de literacia (`literacy-v1`), sorteio até cinco, resposta única, explicação, resultado com XP, gravação idempotente local e isolamento do catálogo demo (`demo-v1`) | `src/features/quiz/`, `src/domain/quiz.ts`, `src/domain/quizSession.ts`, `app/quiz/` | Catálogo clínico de saúde revisado por humanos e integração com conquistas |
 | Lembretes | CRUD completo, formulário modal, contadores, marcação/desfazer do dia, persistência local (`AsyncStorage`) e agendamento local (30 min antes e na hora) | `src/features/reminders/`, `src/domain/reminders.ts`, `app/(tabs)/reminders.tsx`, `app/reminders/editor.tsx`, PRDs 010/011 | Comprovação de alarmes em background em build nativa/aparelho Android, Maestro e revisão visual/TalkBack |
-| Emergência | Aba provisória | `src/features/foundation/FoundationScreen.tsx`, PRD-012 | Contatos, discador e revisão editorial das orientações |
+| Emergência | Contatos/discador, erro junto ao contato e tópicos com conteúdo pendente protegido | `src/features/emergency/`, `src/services/emergencyDialer.ts`, PRD-012 | Aprovação de alertas/procedimentos, validação nativa e visual |
 | Perfil/recompensas | Perfil local sem senha (`AsyncStorage`), alternância visitante/perfil, nível/XP, métricas e histórico de Quiz, sequência civil e `Sobre o InfoVida` | `src/features/profile/`, `src/domain/profile.ts`, `src/domain/activity.ts`, `app/(tabs)/profile.tsx`, PRDs 013/014 | Tela de Recompensas/conquistas (`PRD-014`), leituras marcadas e validação nativa Android |
 | Notificações | Interface de repositório e especificação | `src/services/contracts.ts`, PRD-015 | Central interna, persistência e serviço de notificações nativas |
 
@@ -253,3 +253,11 @@ Notícias e Actions já integradas; registros Dependabot identificados como hist
 Implementada a área de Perfil ([PRD-013](prd/parcialmente-implementados/PRD-013-perfil.md)) com foco em armazenamento exclusivamente local (`AsyncStorage`, não criptografado) e identificação simples sem senha, e-mail ou servidor (`infovida.profile.v1`), tanto na tela de Entrada (`WelcomeScreen`) quanto na aba Perfil (`ProfileScreen`). É possível criar/editar nome e avatar, alternar para o modo visitante sem apagar os dados do aparelho e voltar ao perfil salvo com um toque.
 
 Para permitir pontuação real no celular sem publicar perguntas clínicas não revisadas nem converter sessões demo (`isDemo: true`) em XP, foi criado o catálogo educativo não-clínico de literacia em saúde `src/features/quiz/data/literacyQuiz.ts` (`literacy-v1`, `isDemo: false`), conectado de forma idempotente a `infovida.progress.v1`. O catálogo `demoQuizRepository` permanece preservado e isolado nos testes de regressão. Conquistas e a tela separada de Recompensas (`PRD-014`) ficaram fora deste incremento por definição de escopo. Veja [evidências e limites](validation/PRD-013-perfil-validacao.md).
+
+
+## Revisão do PR #21 — Emergência, 06/12/2026
+
+Main `8378a94` incorporada à branch; índice completo e estado do Perfil preservados.
+Conteúdo clínico não revisado sai do runtime para rascunho editorial; contatos
+conferidos por fonte continuam acessíveis. Metadados `sourceCheckedAt` comprovam
+conferência técnica, sem fingir aprovação humana. Ver [revisão e limites](validation/PR-021-revisao.md).

@@ -42,15 +42,15 @@ descrevem os limites; a existência de uma aba provisória não significa que se
 | [PRD-009 — Quiz: resultado](parcialmente-implementados/PRD-009-quiz-resultado.md) — parcialmente-implementados | Pontuação derivada, XP persistido (`10 XP`/acerto), leitura idempotente, repetição e retorno ao Perfil entregues. | Faltam catálogo clínico revisado e conquistas (`PRD-014`); modo demo preserva aviso sem progresso. |
 | [PRD-010 — Lembretes: lista, ações e exclusão](parcialmente-implementados/PRD-010-lembretes.md) — parcialmente-implementados | Lista funcional, contadores (`Total`, `Ativos`, `Tomados hoje`), mensagens iniciais, ações (`Tomei`/desfazer, ativar/pausar, editar, remover com confirmação), persistência local versionada e agendamento de notificações (30 min antes e na hora) entregues. | Faltam comprovação de alarmes em background em build nativa/aparelho Android, Maestro e revisão visual/TalkBack. |
 | [PRD-011 — Formulário de criação e edição de lembrete](parcialmente-implementados/PRD-011-lembrete-formulario.md) — parcialmente-implementados | Formulário modal (`app/reminders/editor.tsx`), validação, atalhos de dias e horário, observações, proteção de descarte, persistência e integração de agendamento entregues. | Faltam conferência de teclado, TalkBack, `fontScale` 200% e execução Maestro em aparelho Android. |
-| [PRD-012 — Emergência e acesso a contatos](nao-implementados/PRD-012-emergencia.md) — nao-implementados | A aba possui somente apresentação provisória. | Contatos, discador e orientações com revisão editorial ainda precisam ser implementados. |
+| [PRD-012 — Emergência e acesso a contatos](parcialmente-implementados/PRD-012-emergencia.md) — parcialmente-implementados | Contatos/discador, recuperação de erro, estrutura visual e tópicos expansíveis entregues no PR #21. | Alertas/procedimentos clínicos aguardam revisão e não são exibidos; aceite visual/nativo pendente. |
 | [PRD-013 — Perfil, atividade e informações do projeto](parcialmente-implementados/PRD-013-perfil.md) — parcialmente-implementados | Perfil local sem senha/servidor (`AsyncStorage`), alternância visitante/perfil, métricas de Quiz (XP, nível, total, taxa de acertos, melhor nota, sequência, desempenho por categoria, histórico recente), limpeza confirmada e `Sobre o InfoVida` entregues. | Faltam conquistas/recompensas (`PRD-014`), leituras marcadas e validação nativa Android/TalkBack/Maestro. |
 | [PRD-014 — Recompensas, nível e conquistas](nao-implementados/PRD-014-recompensas.md) — nao-implementados | Tela, catálogo e integração com histórico ainda pendentes. | Regras de XP, nível e conquistas são propostas a confirmar. |
 | [PRD-015 — Central de notificações dentro do app](nao-implementados/PRD-015-notificacoes.md) — nao-implementados | Central interna, armazenamento e integração próprios ainda pendentes; lembretes já possuem serviço de agendamento local separado. | Consulte os limites do documento. |
 | [PRD-016 — Notícias reais gratuitas](parcialmente-implementados/PRD-016-noticias-reais-curadoria.md) — parcialmente-implementados | Feed, detalhe, leitura externa, 12 referências, catálogo remoto, cache e processo de atualização implementados. | Revisão editorial humana e validação Android/TalkBack/fontScale/Maestro pendentes. |
 
 A pasta `implementados/` contém a análise e as entregas 003–006 no escopo atual.
-`parcialmente-implementados/` contém estabilização, quiz, lembretes, perfil local e notícias reais (002, 007–011, 013, 016).
-`nao-implementados/` contém os fluxos 012, 014 e 015; alguns já têm domínio ou apresentação provisória.
+`parcialmente-implementados/` contém estabilização, quiz, lembretes, Emergência, perfil local e notícias reais (002, 007–013, 016).
+`nao-implementados/` contém os fluxos 014 e 015; alguns já têm domínio ou apresentação provisória.
 
 ## Índice e rastreabilidade
 
@@ -65,7 +65,7 @@ A pasta `implementados/` contém a análise e as entregas 003–006 no escopo at
 | [PRD-009 — Resultado do quiz](parcialmente-implementados/PRD-009-quiz-resultado.md) | Quiz.tsx: resultado | app/quiz/result/[attemptId].tsx |
 | [PRD-010 — Lembretes](parcialmente-implementados/PRD-010-lembretes.md) | Reminders.tsx: lista e exclusão | app/(tabs)/reminders.tsx |
 | [PRD-011 — Formulário de lembrete](parcialmente-implementados/PRD-011-lembrete-formulario.md) | ReminderForm | app/reminders/editor.tsx |
-| [PRD-012 — Emergência](nao-implementados/PRD-012-emergencia.md) | Emergency.tsx | app/(tabs)/emergency.tsx |
+| [PRD-012 — Emergência](parcialmente-implementados/PRD-012-emergencia.md) | Emergency.tsx | app/(tabs)/emergency.tsx |
 | [PRD-013 — Perfil](parcialmente-implementados/PRD-013-perfil.md) | Profile.tsx | app/(tabs)/profile.tsx |
 | [PRD-014 — Recompensas](nao-implementados/PRD-014-recompensas.md) | Rewards.tsx | app/rewards.tsx |
 | [PRD-015 — Notificações](nao-implementados/PRD-015-notificacoes.md) | Notifications.tsx | app/notifications.tsx (modal) |
@@ -118,7 +118,7 @@ PRDs 005/006: feed fictício e leitura implementados, com
 PRD-007/008/009 e PRD-013: catálogo educativo de literacia em saúde (`literacy-v1`, não-clínico) conectado à persistência local idempotente de tentativas (`infovida.progress.v1`) e ao Perfil local sem senha/servidor (`infovida.profile.v1`), com XP, nível, sequência, desempenho por categoria e histórico recente. Catálogo demo (`demo-v1`) permanece isolado sem gerar progresso, e perguntas clínicas aguardam revisão humana. Consulte a [validação do quiz demo](../validation/PRD-007-009-demo-validacao.md) e a [validação de Perfil e Quiz pontuado](../validation/PRD-013-perfil-validacao.md).
 PRDs 010/011: CRUD de lembretes, formulário modal, persistência local (`AsyncStorage` não criptografado) e agendamento de notificações locais (30 min antes e na hora) implementados; comprovação em build nativa/aparelho Android e Maestro permanecem pendentes. Consulte a
 [validação de lembretes](../validation/PRD-010-011-validacao.md).
-PRDs 012, 014 e 015: especificados, ainda não implementados como fluxos completos.
+PRD-012: parcialmente implementado no PR #21, com contatos e conteúdo pendente protegido. PRDs 014 e 015: ainda não implementados como fluxos completos.
 
 ## Notícias reais — implementação em andamento
 
