@@ -2,6 +2,10 @@
 
 **Estado atual:** Parcialmente implementado — perfil local, estatísticas de Quiz, sequência e informações institucionais entregues.
 
+Correção de 06/12/2026 no PR #17: card e calendário compartilham atualização de
+data civil na meia-noite/foreground, coberta por regressão. Consulte os
+[ajustes e validação](../../validation/PRS-2026-12-06-ajustes.md).
+
 Identificação local sem senha/servidor (`AsyncStorage`), alternância entre perfil local e modo visitante, métricas reais de Quiz (XP, nível, total concluído, taxa de acertos, melhor nota, sequência civil, desempenho por categoria e histórico recente), limpeza confirmada do histórico e seção institucional `Sobre o InfoVida` implementados. Faltam conquistas/recompensas ([PRD-014](../nao-implementados/PRD-014-recompensas.md)), marcação de artigos lidos e validação visual/TalkBack/`fontScale`/Maestro em aparelho Android.
 
 Os registros datados abaixo preservam o contexto de cada etapa. O [índice de PRDs](../README.md) consolida o estado atual.

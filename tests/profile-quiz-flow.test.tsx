@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, renderRouter, screen, testRouter, waitFor } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen, testRouter, waitFor } from 'expo-router/testing-library';
 
 import { PROFILE_STORAGE_KEY, PROGRESS_STORAGE_KEY } from '../src/domain/profile';
 import { literacyQuizCategories, literacyQuizQuestions } from '../src/features/quiz/data/literacyQuiz';
@@ -143,4 +143,44 @@ describe('perfil local, entrada sem senha e pontuação do quiz', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar pontuação novamente' }));
     await screen.findByText('Pontuação salva neste aparelho. Confira suas estatísticas na aba Perfil.');
   });
+  it.each(['salva', 'falha'] as const)('aguarda gravação lenta antes de confirmar: %s', async outcome => {
+    await renderRouter(appRoutes, { initialUrl: '/quiz' });
+    await fireEvent.press(await screen.findByRole('button', { name: `Quiz de ${vaccinationCategory.label}` }));
+    await screen.findByText(vaccinationQuestions[0].question);
+    let resolveWrite!: () => void;
+    let rejectWrite!: (error: Error) => void;
+    const pending = new Promise<void>((resolve, reject) => {
+      resolveWrite = resolve;
+      rejectWrite = reject;
+    });
+    const spy = jest.spyOn(AsyncStorage, 'setItem').mockImplementationOnce(() => pending);
+    try {
+      for (let index = 0; index < vaccinationQuestions.length; index++) {
+        const q = vaccinationQuestions[index];
+        await fireEvent.press(screen.getByRole('button', { name: q.options[q.correctAnswer] }));
+        await fireEvent.press(screen.getByRole('button', {
+          name: index < vaccinationQuestions.length - 1 ? 'Próxima pergunta' : 'Ver resultado',
+        }));
+      }
+      await screen.findByText('Salvando pontuação neste aparelho. Aguarde antes de fechar o aplicativo.');
+      expect(screen.queryByText('Pontuação salva neste aparelho. Confira suas estatísticas na aba Perfil.')).toBeNull();
+      await act(async () => {
+        if (outcome === 'salva') resolveWrite();
+        else rejectWrite(new Error('Falha tardia'));
+      });
+      if (outcome === 'salva') {
+        await screen.findByText('Pontuação salva neste aparelho. Confira suas estatísticas na aba Perfil.');
+      } else {
+        await screen.findByRole('button', { name: 'Salvar pontuação novamente' });
+        expect(screen.queryByText('Pontuação salva neste aparelho. Confira suas estatísticas na aba Perfil.')).toBeNull();
+        spy.mockRestore();
+        await fireEvent.press(screen.getByRole('button', { name: 'Salvar pontuação novamente' }));
+        await screen.findByText('Pontuação salva neste aparelho. Confira suas estatísticas na aba Perfil.');
+      }
+    } finally {
+      resolveWrite();
+      spy.mockRestore();
+    }
+  });
+
 });

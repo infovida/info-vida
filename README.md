@@ -1,5 +1,8 @@
 # InfoVida
 
+Consulte o [fluxo e contexto da equipe](fluxo.md) e o registro de ajustes de 06/12/2026.
+
+
 Aplicativo informativo em **React Native, Expo SDK 58, TypeScript e Expo Router**.
 A base da equipe foi preservada e a identidade visual do Figma Make está sendo
 adaptada para o aplicativo nativo, com implementação por PRDs.
@@ -184,4 +187,4 @@ O [JSON público](https://raw.githubusercontent.com/infovida/info-vida/news-cata
 
 A revisão humana da seleção está explicitamente pendente; conferência de origem não é validação clínica. A revisão em Android/TalkBack/fontScale nativo e o E2E também permanecem pendentes. Lint, TypeScript, 92 testes, Doctor 20/20 e bundles Android/web passaram em 26/11/2026; há capturas e jornada web documentadas.
 
-A descoberta de notícias agora tem [rotina diária para revisão](content/news/README.md#coleta-diária-para-revisão--30112026), preparada para 06h17 de Brasília. Gera candidatas de RSS e não publica sem revisão. Exige Python 3.12+ apenas nas ferramentas de coleta/testes (`npm run news:test-importer`, incluído em validate); o app Android não ganha essa dependência. Ativação do agendamento aguarda envio autorizado do workflow à branch padrão. Veja o [roteiro Android](docs/validation/PRD-016-android-checklist.md).
+A descoberta de notícias agora tem [rotina diária para revisão](content/news/README.md#coleta-diária-para-revisão--30112026), preparada para 06h17 de Brasília. Gera candidatas de RSS e não publica sem revisão. Exige Python 3.12+ apenas nas ferramentas de coleta/testes (`npm run news:test-importer`, incluído em validate); o app Android não ganha essa dependência. O workflow já está integrado à `main`; a execução efetiva do agendamento ainda precisa ser comprovada. Veja o [roteiro Android](docs/validation/PRD-016-android-checklist.md).

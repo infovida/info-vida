@@ -301,3 +301,7 @@ Dependências Expo alinhadas dentro do SDK 58. Processo editorial/publicação c
 ## 17. Entrega do código — 01/12/2026
 
 Ana autorizou commit/envio ao GitHub com descrição detalhada. Validate (92 testes Jest e oito do coletor), Doctor 20/20 e diff-check passaram novamente. Retorno inicial positivo sobre abertura pelo QR code, sem presumir execução completa do roteiro Android ou aprovação editorial. A [descrição detalhada da entrega](../../validation/PRD-016-entrega-github.md) reúne arquitetura, operação, decisões, evidências e pendências. O envio ocorre em `feature/noticias-reais`; não implica merge ou ativação do cron na branch padrão.
+
+## Alinhamento com a main — 01/12/2026
+
+Fluxo de notícias e coletor diário já integrados à main `f0c9b51`. O envio à branch padrão deixou de ser pendência; execução efetiva do cron não foi comprovada nesta revisão. Revisão editorial humana e aceite Android continuam pendentes. [Validação atual](../../validation/MAIN-2026-12-01-alinhamento.md).

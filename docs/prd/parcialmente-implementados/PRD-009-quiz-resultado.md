@@ -2,6 +2,10 @@
 
 **Estado atual:** Parcialmente implementado — resultado com XP persistido localmente, repetição, recuperação de erro de gravação e acesso ao Perfil.
 
+Correção de 06/12/2026 no PR #17: confirmação de pontuação salva somente após
+persistência; estado pendente e falha tardia com repetição cobertos por testes.
+Veja [evidências](../../validation/PRS-2026-12-06-ajustes.md).
+
 Pontuação derivada, XP gravado (`10 XP` por acerto no catálogo `literacy-v1`), leitura idempotente de tentativa persistida, repetição e retorno entregues. Faltam catálogo clínico revisado e integração com conquistas (`PRD-014`).
 
 Os registros datados abaixo preservam o contexto de cada etapa. O [índice de PRDs](../README.md) consolida o estado atual.

@@ -21,7 +21,8 @@ export function QuizResultScreen({ attemptId }: { attemptId: string }) {
   const { sessions, persistence, start, retrySaveAttempt } = useQuizSessions();
   const session = sessions[attemptId];
   const sessionResult = session ? demoQuizResult(session) : null;
-  const storedAttempt = profile?.attempts.find(item => item.id === attemptId) ?? persistence[attemptId]?.attempt ?? null;
+  const confirmedAttempt = profile?.attempts.find(item => item.id === attemptId);
+  const storedAttempt = confirmedAttempt ?? persistence[attemptId]?.attempt ?? null;
 
   const isDemo = session ? session.isDemo : false;
   const hasDisplayResult = Boolean((session && sessionResult) || storedAttempt);
@@ -109,6 +110,7 @@ export function QuizResultScreen({ attemptId }: { attemptId: string }) {
       : literacyQuizCategories.find(item => item.id === storedAttempt?.categoryId)?.label ?? storedAttempt!.categoryId;
   const earnedXp = storedAttempt ? storedAttempt.earnedXp : calculateEarnedXp(correct);
   const saveState = persistence[attemptId];
+  const saved = saveState?.status === 'saved' || Boolean(confirmedAttempt);
 
   return (
     <QuizFrame result>
@@ -149,6 +151,8 @@ export function QuizResultScreen({ attemptId }: { attemptId: string }) {
             />
             <GradientButton label="Salvar pontuação novamente" onPress={() => { void handleRetrySave(); }} loading={retryingSave} />
           </>
+        ) : !saved ? (
+          <InlineNotice message="Salvando pontuação neste aparelho. Aguarde antes de fechar o aplicativo." />
         ) : (
           <>
             {profile?.status === 'ready' && (

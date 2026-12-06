@@ -1,7 +1,6 @@
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
-  AppState,
   Image,
   Pressable,
   ScrollView,
@@ -24,7 +23,7 @@ import {
   summarizeQuizProgress,
   type ProfileAvatarId,
 } from '../../domain/profile';
-import { localDate } from '../../domain/reminders';
+import { useLocalDate } from '../../hooks/useLocalDate';
 import { cardShadow, colors, layout, radii, spacing, type } from '../../theme/tokens';
 import { literacyQuizCategories } from '../quiz/data/literacyQuiz';
 import { aboutInfoVida } from './data/aboutInfoVida';
@@ -120,7 +119,7 @@ export function ProfileScreen({ today: suppliedToday }: { today?: string }) {
     clearQuizHistory,
   } = useProfile();
 
-  const [clockToday, setClockToday] = useState(() => localDate());
+  const clockToday = useLocalDate();
   const [editorVisible, setEditorVisible] = useState(false);
   const [actionBusy, setActionBusy] = useState(false);
   const [actionError, setActionError] = useState<string>();
@@ -128,12 +127,6 @@ export function ProfileScreen({ today: suppliedToday }: { today?: string }) {
   const [clearBusy, setClearBusy] = useState(false);
   const [clearError, setClearError] = useState<string>();
 
-  useEffect(() => {
-    const subscription = AppState.addEventListener('change', state => {
-      if (state === 'active') setClockToday(localDate());
-    });
-    return () => subscription.remove();
-  }, []);
 
   const effectiveToday = suppliedToday ?? clockToday;
   const savedProfile = status === 'ready' ? profileState.profile : null;
@@ -364,7 +357,7 @@ export function ProfileScreen({ today: suppliedToday }: { today?: string }) {
                   readable
                   style={[styles.metricCard, { width: singleColumn ? '100%' : '48%' }]}
                 >
-                  <Text style={styles.metricValue}>{summary.streak.current}</Text>
+                  <Text accessibilityLabel={`Sequência atual: ${summary.streak.current} dias`} style={styles.metricValue}>{summary.streak.current}</Text>
                   <Text style={styles.metricLabel}>Dias seguidos</Text>
                   <Text style={styles.metricDetail}>
                     Recorde: {summary.streak.record} {summary.streak.record === 1 ? 'dia' : 'dias'}
