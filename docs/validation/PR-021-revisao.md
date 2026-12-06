@@ -15,7 +15,7 @@ da main. Sem merge remoto ou publicação do app.
 | P2 | Falha no discador aparecia no topo da tela, potencialmente fora da área visível | Erro associado ao card tocado, número selecionável e tentativa novamente; toques repetidos bloqueados durante abertura |
 | P2 | Metadados declaravam revisão em 27/10 sem evidência anexada | Substituídos por `sourceCheckedAt` em 06/12, conferência técnica das fontes, sem alegar revisão clínica/humana |
 | P2 | PRD marcado integralmente implementado e testes antigos asseguravam exposição de instruções não revisadas | PRD-012 parcialmente implementado; critérios, aceite visual e aprovação editorial separados. Testes verificam bloqueio do rascunho, expansão, falhas e duplicidade |
-| Integração | Índice dos PRDs conflitado/truncado e alterações incidentais de lock/mocks | Índice completo da main preservado, com estado parcial de Emergência. Lockfile e `tests/setup.ts` restaurados da main; mantidos Perfil, Quiz, Actions e patches Expo |
+| Integração | Índice dos PRDs conflitado/truncado e alterações incidentais de lock/mocks | Índice completo da main preservado, com estado parcial de Emergência. Lockfile e `tests/setup.ts` restaurados da main; mantidos Perfil, Quiz, Actions e patches Expo; removido comando solto inserido no PRD de Perfil |
 | Integração | Smoke esperava a antiga aba provisória | Verifica contatos e expansão do conteúdo pendente, sem tocar em números reais nem iniciar chamadas |
 
 Cards mantêm paleta/gradientes da implementação do colega. Adicionada proteção

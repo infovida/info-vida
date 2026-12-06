@@ -15,7 +15,7 @@ Origem: `Profile.tsx`; destino `app/(tabs)/profile.tsx`, feature `profile`.
 Dependências: [PRD-003](../implementados/PRD-003-sistema-visual.md), [PRD-014](../nao-implementados/PRD-014-recompensas.md).
 
 ## Objetivo e layout
-npx expo start
+
 Reunir identificação local, progresso educativo e informações do projeto,
 sem apresentar uma conta inexistente como autenticada. Header gradiente da marca,
 padding horizontal 16 e região inferior maior para composição com avatar.
