@@ -1,149 +1,101 @@
-import { describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render } from '@testing-library/react-native';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { act, fireEvent, render } from '@testing-library/react-native';
 import { Linking } from 'react-native';
 
-import {
-  EMERGENCY_CONTACTS,
-  EMERGENCY_EDUCATIONAL_DISCLAIMER,
-  FIRST_AID_TOPICS,
-  formatDialerAccessibilityLabel,
-  openEmergencyDialer,
-  WARNING_SYMPTOMS,
-} from '../src/domain/emergency';
+import { EMERGENCY_CONTACTS, FIRST_AID_PENDING_MESSAGE, FIRST_AID_TOPICS, WARNING_REVIEW_NOTICE } from '../src/domain/emergency';
+import { EmergencyContactCard } from '../src/features/emergency/EmergencyContactCard';
 import { EmergencyScreen } from '../src/features/emergency/EmergencyScreen';
+import { openEmergencyDialer } from '../src/services/emergencyDialer';
 
-describe('Emergência e Acesso a Contatos (PRD-012)', () => {
-  describe('Domínio de Emergência', () => {
-    it('disponibiliza a lista oficial de contatos de emergência (EM01)', () => {
-      expect(EMERGENCY_CONTACTS).toHaveLength(4);
-      expect(EMERGENCY_CONTACTS.map((c) => c.number)).toEqual(['192', '193', '190', '188']);
-      expect(EMERGENCY_CONTACTS.map((c) => c.name)).toEqual(['SAMU', 'Bombeiros', 'Polícia', 'CVV']);
-    });
+beforeEach(() => { jest.clearAllMocks(); });
+afterEach(() => { jest.restoreAllMocks(); });
 
-    it('formata adequadamente o rótulo de acessibilidade do discador', () => {
-      const label = formatDialerAccessibilityLabel('SAMU', '192');
-      expect(label).toBe('Abrir discador: SAMU, 192');
-    });
-
-    it('abre o discador do sistema chamando Linking.openURL sem discagem direta (EM02)', async () => {
-      const canOpenSpy = jest.spyOn(Linking, 'canOpenURL').mockResolvedValue(true as never);
-      const openSpy = jest.spyOn(Linking, 'openURL').mockResolvedValue(true as never);
-
-      const result = await openEmergencyDialer('192');
-
-      expect(canOpenSpy).toHaveBeenCalledWith('tel:192');
-      expect(openSpy).toHaveBeenCalledWith('tel:192');
-      expect(result).toEqual({ success: true });
-
-      canOpenSpy.mockRestore();
-      openSpy.mockRestore();
-    });
-
-    it('trata falha graciosa caso o aparelho não possua aplicativo de telefone (EM03)', async () => {
-      const canOpenSpy = jest.spyOn(Linking, 'canOpenURL').mockResolvedValue(false as never);
-
-      const result = await openEmergencyDialer('192');
-
-      expect(result.success).toBe(false);
-      expect(result.error).toContain('Não foi possível abrir o discador neste aparelho');
-
-      canOpenSpy.mockRestore();
-    });
-
-    it('mantém os tópicos de primeiros socorros marcados com status under_review (EM04)', () => {
-      expect(FIRST_AID_TOPICS).toHaveLength(4);
-      FIRST_AID_TOPICS.forEach((topic) => {
-        expect(topic.status).toBe('under_review');
-      });
-    });
-
-    it('contém orientações detalhadas de engasgo (Heimlich e RCP), queimadura, desmaio e convulsão', () => {
-      const engasgo = FIRST_AID_TOPICS.find((t) => t.id === 'engasgo');
-      expect(engasgo?.steps.some((s) => s.includes('Manobra de Heimlich'))).toBe(true);
-      expect(engasgo?.steps.some((s) => s.includes('RCP'))).toBe(true);
-
-      const queimadura = FIRST_AID_TOPICS.find((t) => t.id === 'queimadura');
-      expect(queimadura?.steps.some((s) => s.includes('água corrente limpa e fria'))).toBe(true);
-
-      const desmaio = FIRST_AID_TOPICS.find((t) => t.id === 'desmaio');
-      expect(desmaio?.steps.some((s) => s.includes('30 cm do chão'))).toBe(true);
-
-      const convulsao = FIRST_AID_TOPICS.find((t) => t.id === 'convulsao');
-      expect(convulsao?.steps.some((s) => s.includes('NUNCA tente imobilizar'))).toBe(true);
-    });
-
-    it('disponibiliza os 6 sintomas de alerta conforme protótipo visual', () => {
-      expect(WARNING_SYMPTOMS).toHaveLength(6);
-      expect(WARNING_SYMPTOMS.map((s) => s.label)).toContain('Dor intensa no peito');
-      expect(WARNING_SYMPTOMS.map((s) => s.label)).toContain('Dificuldade para respirar');
-    });
+describe('Emergência — contatos e conteúdo editorial pendente', () => {
+  it.each(EMERGENCY_CONTACTS)('abre somente o discador de $name com o número cadastrado', async contact => {
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    const canOpen = jest.spyOn(Linking, 'canOpenURL').mockResolvedValue(false);
+    const screen = await render(<EmergencyScreen />);
+    await fireEvent.press(screen.getByRole('button', { name: `Abrir discador: ${contact.name}, ${contact.number}` }));
+    expect(open).toHaveBeenCalledTimes(1);
+    expect(open).toHaveBeenCalledWith(`tel:${contact.number}`);
+    // No package-visibility query is allowed to veto an otherwise capable dialer.
+    expect(canOpen).not.toHaveBeenCalled();
   });
 
-  describe('Apresentação de Emergência (EmergencyScreen)', () => {
-    it('exibe todos os contatos aprovados, card Mantenha a Calma e aviso educativo sem exigir login/rede (EM01 & EM06)', async () => {
-      const { getByText } = await render(<EmergencyScreen />);
+  it.each(['999', 'tel:192', '192#', ''])('recusa número fora do catálogo: %s', async number => {
+    const open = jest.spyOn(Linking, 'openURL');
+    expect((await openEmergencyDialer(number)).success).toBe(false);
+    expect(open).not.toHaveBeenCalled();
+  });
 
-      expect(getByText('Emergências')).toBeTruthy();
-      expect(getByText('Ajuda rápida quando você precisa')).toBeTruthy();
-      expect(getByText('Em caso de emergência grave, ligue imediatamente para o SAMU (192)')).toBeTruthy();
+  it('mostra falha junto ao contato, mantém o número selecionável e permite tentar de novo', async () => {
+    const open = jest.spyOn(Linking, 'openURL')
+      .mockRejectedValueOnce(new Error('Sem aplicativo de telefone'))
+      .mockResolvedValueOnce(undefined);
+    const screen = await render(<EmergencyScreen />);
+    const button = () => screen.getByRole('button', { name: 'Abrir discador: SAMU, 192' });
+    await fireEvent.press(button());
+    expect(await screen.findByRole('alert')).toBeTruthy();
+    expect(screen.getByText('192').props.selectable).toBe(true);
+    expect(button()).not.toBeDisabled();
+    await fireEvent.press(button());
+    expect(open).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
 
-      expect(getByText('SAMU')).toBeTruthy();
-      expect(getByText('Bombeiros')).toBeTruthy();
-      expect(getByText('Polícia')).toBeTruthy();
-      expect(getByText('CVV')).toBeTruthy();
+  it('bloqueia toques repetidos enquanto o discador está abrindo', async () => {
+    let resolve!: () => void;
+    const pending = new Promise<void>(done => { resolve = done; });
+    const open = jest.spyOn(Linking, 'openURL').mockReturnValueOnce(pending);
+    const screen = await render(<EmergencyScreen />);
+    const button = screen.getByRole('button', { name: 'Abrir discador: SAMU, 192' });
+    try {
+      await fireEvent.press(button);
+      await fireEvent.press(button);
+      expect(button).toBeDisabled();
+      expect(open).toHaveBeenCalledTimes(1);
+      await act(async () => resolve());
+      expect(button).not.toBeDisabled();
+    } finally { await act(async () => resolve()); }
+  });
 
-      expect(getByText('Sintomas de Alerta')).toBeTruthy();
-      expect(getByText('Dor intensa no peito')).toBeTruthy();
+  it('mantém contato pendente indisponível e explica o motivo', async () => {
+    const onCall = jest.fn();
+    const screen = await render(<EmergencyContactCard contact={{ ...EMERGENCY_CONTACTS[0], status: 'pending' }} onCall={onCall} />);
+    const button = screen.getByRole('button', { name: 'Abrir discador: SAMU, 192' });
+    expect(button).toBeDisabled();
+    await fireEvent.press(button);
+    expect(onCall).not.toHaveBeenCalled();
+    expect(screen.getByText('Contato em revisão. A abertura do discador ainda não está disponível.')).toBeTruthy();
+  });
 
-      expect(getByText('Mantenha a Calma')).toBeTruthy();
-      expect(getByText(EMERGENCY_EDUCATIONAL_DISCLAIMER)).toBeTruthy();
-    });
+  it('preserva títulos e contatos offline sem publicar sintomas ou procedimentos ainda não revisados', async () => {
+    const screen = await render(<EmergencyScreen />);
+    expect(screen.getByRole('header', { name: 'Emergências' })).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Contatos de Emergência' })).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Mantenha a Calma' })).toBeTruthy();
+    expect(screen.getByText(WARNING_REVIEW_NOTICE)).toBeTruthy();
+    for (const topic of FIRST_AID_TOPICS) {
+      expect(topic.status).toBe('under_review');
+      expect(topic).not.toHaveProperty('steps');
+      const button = screen.getByRole('button', { name: `Primeiros socorros: ${topic.title}` });
+      await fireEvent.press(button);
+      expect(button.props.accessibilityState.expanded).toBe(true);
+      expect(screen.getByText(FIRST_AID_PENDING_MESSAGE)).toBeTruthy();
+      expect(screen.queryByText(/Heimlich|RCP|30 cm|5 minutos|água corrente/i)).toBeNull();
+    }
+    expect(screen.queryByText('Dor intensa no peito')).toBeNull();
+  });
 
-    it('aciona o discador ao tocar no botão do contato (EM02)', async () => {
-      const canOpenSpy = jest.spyOn(Linking, 'canOpenURL').mockResolvedValue(true as never);
-      const openSpy = jest.spyOn(Linking, 'openURL').mockResolvedValue(true as never);
-
-      const { getByRole } = await render(<EmergencyScreen />);
-
-      const samuButton = getByRole('button', { name: 'Abrir discador: SAMU, 192' });
-      await fireEvent.press(samuButton);
-
-      expect(canOpenSpy).toHaveBeenCalledWith('tel:192');
-      expect(openSpy).toHaveBeenCalledWith('tel:192');
-
-      canOpenSpy.mockRestore();
-      openSpy.mockRestore();
-    });
-
-    it('exibe mensagem de aviso caso a abertura do discador falhe (EM03)', async () => {
-      const canOpenSpy = jest.spyOn(Linking, 'canOpenURL').mockResolvedValue(false as never);
-
-      const { getByRole, findByText } = await render(<EmergencyScreen />);
-
-      const samuButton = getByRole('button', { name: 'Abrir discador: SAMU, 192' });
-      await fireEvent.press(samuButton);
-
-      expect(await findByText(/Não foi possível abrir o discador/i)).toBeTruthy();
-
-      canOpenSpy.mockRestore();
-    });
-
-    it('expande e recolhe accordions de primeiros socorros exibindo aviso de conteúdo em revisão (EM04 & EM05)', async () => {
-      const { getByRole, queryByText, getByText, getAllByText } = await render(<EmergencyScreen />);
-
-      const accordionButton = getByRole('button', { name: 'Primeiros socorros: Engasgo' });
-      expect(accordionButton.props.accessibilityState).toEqual({ expanded: false });
-
-      expect(queryByText('Conteúdo em revisão')).toBeNull();
-
-      await fireEvent.press(accordionButton);
-      expect(accordionButton.props.accessibilityState).toEqual({ expanded: true });
-      expect(getByText('Conteúdo em revisão')).toBeTruthy();
-      expect(getAllByText(/Manobra de Heimlich/i).length).toBeGreaterThan(0);
-
-      await fireEvent.press(accordionButton);
-      expect(accordionButton.props.accessibilityState).toEqual({ expanded: false });
-      expect(queryByText('Conteúdo em revisão')).toBeNull();
-    });
+  it('abre um tópico por vez e permite recolher com o mesmo controle', async () => {
+    const screen = await render(<EmergencyScreen />);
+    const first = screen.getByRole('button', { name: 'Primeiros socorros: Engasgo' });
+    const second = screen.getByRole('button', { name: 'Primeiros socorros: Queimadura' });
+    await fireEvent.press(first);
+    await fireEvent.press(second);
+    expect(first.props.accessibilityState.expanded).toBe(false);
+    expect(second.props.accessibilityState.expanded).toBe(true);
+    await fireEvent.press(second);
+    expect(screen.queryByText(FIRST_AID_PENDING_MESSAGE)).toBeNull();
   });
 });

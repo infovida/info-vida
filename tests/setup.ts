@@ -10,7 +10,7 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
     removeItem: jest.fn(async (key: string) => { mockMemoryStorage.delete(key); }),
     clear: jest.fn(async () => { mockMemoryStorage.clear(); }),
   },
-}), { virtual: true });
+}));
 
 let mockScheduledNotificationSeq = 0;
 
@@ -33,7 +33,7 @@ jest.mock('expo-notifications', () => ({
   scheduleNotificationAsync: jest.fn(async () => `notif-${++mockScheduledNotificationSeq}`),
   cancelScheduledNotificationAsync: jest.fn(async () => undefined),
   cancelAllScheduledNotificationsAsync: jest.fn(async () => undefined),
-}), { virtual: true });
+}));
 
 beforeEach(() => {
   mockMemoryStorage.clear();

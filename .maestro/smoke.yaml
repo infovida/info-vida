@@ -29,8 +29,51 @@ appId: com.example.infovida
 - tapOn: "Fechar formulário"
 - assertVisible: "Lembretes de Medicamentos"
 - tapOn: "Emergência"
-- assertVisible: "Contatos e orientações"
+- assertVisible: "Contatos de Emergência"
+# O smoke nunca toca em contatos reais nem inicia chamadas.
+- assertVisible: "Abrir discador: SAMU, 192"
+- scrollUntilVisible:
+    element:
+      text: "Primeiros socorros: Engasgo"
+    direction: DOWN
+- tapOn: "Primeiros socorros: Engasgo"
+- scrollUntilVisible:
+    element:
+      text: "As orientações deste tópico serão disponibilizadas após revisão pela equipe responsável."
+    direction: DOWN
+- assertVisible: "As orientações deste tópico serão disponibilizadas após revisão pela equipe responsável."
+- tapOn: "Primeiros socorros: Engasgo"
 - tapOn: "Perfil"
 - assertVisible: "Bem-vindo, visitante"
 - tapOn: "Início"
 - assertVisible: "InfoVida"
+- tapOn: "Perfil"
+- assertVisible: "Bem-vindo, visitante"
+- scrollUntilVisible:
+    element:
+      text: "Sobre o InfoVida"
+    direction: DOWN
+- assertVisible: "Sobre o InfoVida"
+- tapOn: "Quiz"
+- tapOn: "Quiz de Vacinação"
+- tapOn: "Nos canais oficiais do Ministério da Saúde e das secretarias de saúde"
+- tapOn: "Próxima pergunta"
+- tapOn: "O crédito da fonte e a data de publicação"
+- tapOn: "Próxima pergunta"
+- tapOn: "Não; a orientação individual deve ser feita por profissionais de saúde"
+- tapOn: "Ver resultado"
+- scrollUntilVisible:
+    element:
+      text: "Pontuação salva neste aparelho. Confira suas estatísticas na aba Perfil."
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "Ver meu perfil"
+    direction: DOWN
+- tapOn: "Ver meu perfil"
+# O Perfil preserva a rolagem feita anteriormente até a seção Sobre.
+- scrollUntilVisible:
+    element:
+      text: "30 XP"
+    direction: UP
+- assertVisible: "30 XP"

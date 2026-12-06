@@ -1,5 +1,8 @@
 # InfoVida
 
+Consulte o [fluxo e contexto da equipe](fluxo.md) e o registro de ajustes de 06/12/2026.
+
+
 Aplicativo informativo em **React Native, Expo SDK 58, TypeScript e Expo Router**.
 A base da equipe foi preservada e a identidade visual do Figma Make está sendo
 adaptada para o aplicativo nativo, com implementação por PRDs.
@@ -13,20 +16,19 @@ As orientações para agentes estão em [AGENTS.md](AGENTS.md).
 
 | Área | Estado atual |
 | --- | --- |
-| Entrada e navegação | Acesso como visitante, identidade visual compartilhada e cinco abas |
+| Entrada e navegação | Acesso como visitante ou identificação de perfil local sem senha, identidade visual compartilhada e cinco abas |
 | Notícias | 12 referências reais, filtros, detalhe, leitura na fonte, atualização remota gratuita e cache local |
-| Quiz | Seis categorias, três perguntas demo por categoria, aleatório com até cinco, explicações e resultado |
+| Quiz | Seis categorias, 18 perguntas educativas de literacia em saúde (`literacy-v1`), aleatório com até cinco, explicações, XP e histórico local |
 | Lembretes | CRUD de lembretes de medicamentos, contadores (`Total`, `Ativos`, `Tomados hoje`), marcação diária, persistência local e alertas (30 min antes e na hora) |
-| Emergência e Perfil | Apresentações provisórias, sem os fluxos completos |
+| Perfil | Perfil local (`AsyncStorage`, nome/apelido e avatar sem senha/servidor), alternância com modo visitante, nível/XP, métricas e histórico de Quiz, sequência civil e `Sobre o InfoVida` |
+| Emergência | Contatos/discador e estrutura visual; alertas e primeiros socorros aguardam revisão, sem instruções clínicas não aprovadas |
 | Recompensas e central de notificações | Especificadas em PRDs, ainda sem telas funcionais |
 
-O quiz usa exemplos sobre uso do app e leitura de informações; suas sessões ficam
-somente em memória e são perdidas ao reiniciar. Não há XP, conquistas, sequência
-ou tentativas persistidas. Aberturas de notícias reais também não geram XP nem progresso.
-Os lembretes são salvos localmente no aparelho (`AsyncStorage`, não criptografado) e agendam
+O Quiz ativo utiliza um catálogo educativo não-clínico de literacia informacional em saúde (`literacy-v1`), salvando localmente as tentativas concluídas e o XP (`10 XP` por acerto) em `AsyncStorage` (`infovida.progress.v1`, não criptografado); o catálogo demo (`demo-v1`) permanece isolado para regressão sem gerar XP, e questões clínicas aguardam revisão humana. Aberturas de notícias reais não geram XP nem progresso.
+O Perfil (`infovida.profile.v1`) permite identificar nome/apelido e avatar diretamente no celular sem login/senha ou envio a servidor, podendo alternar com o modo visitante sem apagar os dados locais. Os lembretes também são salvos localmente no aparelho (`AsyncStorage`, não criptografado) e agendam
 notificações locais 30 minutos antes e no horário configurado quando ativadas; a entrega em
-background com app fechado exige comprovação em build nativa Android/iOS. Autenticação e backend
-ainda não estão integrados.
+background com app fechado exige comprovação em build nativa Android/iOS. Autenticação remota e backend
+não fazem parte desta etapa.
 
 ## Instalar e testar a branch baixada
 
@@ -90,8 +92,8 @@ safe area, teclado, navegação e acessibilidade no Android.
 O [índice de PRDs](docs/prd/README.md) separa os documentos em:
 
 - **Implementados:** análise inicial e entregas 003–006, no escopo descrito.
-- **Parcialmente implementados:** estabilização (002), quiz demo (007–009), lembretes/formulário (010–011) e notícias reais (016, pendente revisão editorial humana e validação nativa).
-- **Não implementados:** fluxos 012–015, mesmo quando já há domínio ou aba provisória.
+- **Parcialmente implementados:** estabilização (002), quiz de literacia com persistência local (007–009), lembretes/formulário (010–011), Emergência (012), perfil local e métricas de quiz (013) e notícias reais (016, pendente revisão editorial humana e validação nativa).
+- **Não implementados:** fluxos 014 e 015, mesmo quando já há domínio ou aba provisória.
 
 Cada PRD registra o que existe, critérios de aceite e pendências. “Implementado”
 não significa produto completo ou aprovação visual final. Persistência de
@@ -138,6 +140,7 @@ Registros das entregas:
 - [Notícias reais — implementação e validação](docs/validation/PRD-016-incremento-2.md).
 - [Quiz de demonstração](docs/validation/PRD-007-009-demo-validacao.md).
 - [Lembretes e formulário CRUD](docs/validation/PRD-010-011-validacao.md).
+- [Perfil local e pontuação do Quiz](docs/validation/PRD-013-perfil-validacao.md).
 - [Diagnóstico do CI do PR #8](docs/validation/PR-008-ci-diagnostico.md).
 
 A entrega demo documentou 58 testes e exportações Android/web aprovados. Depois,

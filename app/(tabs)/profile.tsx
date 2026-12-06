@@ -1,5 +1,1 @@
-import { FoundationScreen } from '../../src/features/foundation/FoundationScreen';
-
-export default function Screen() {
-  return <FoundationScreen section="profile" />;
-}
+export { ProfileScreen as default } from '../../src/features/profile/ProfileScreen';

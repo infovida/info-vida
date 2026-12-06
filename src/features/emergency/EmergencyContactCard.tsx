@@ -2,17 +2,22 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { AppIcon } from '../../components/AppIcon';
+import { InlineNotice } from '../../components/feedback';
 import { GradientSurface } from '../../components/layout';
 import { formatDialerAccessibilityLabel, type EmergencyContact } from '../../domain/emergency';
 import { colors, layout, radii, spacing, type } from '../../theme/tokens';
 
-export function EmergencyContactCard({ contact, onCall }: {
+export function EmergencyContactCard({ contact, onCall, disabled = false, busy = false, error }: {
   contact: EmergencyContact;
   onCall: (contact: EmergencyContact) => void;
+  disabled?: boolean;
+  busy?: boolean;
+  error?: string;
 }) {
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
   const [focused, setFocused] = useState(false);
-  const isNarrow = width < 360;
+  const isNarrow = width < 360 || fontScale >= 1.4;
+  const unavailable = disabled || contact.status !== 'ready';
   const accessibilityLabel = formatDialerAccessibilityLabel(contact.name, contact.number);
 
   return (
@@ -34,7 +39,9 @@ export function EmergencyContactCard({ contact, onCall }: {
           accessibilityRole="button"
           accessibilityLabel={accessibilityLabel}
           accessibilityHint="Abre o discador do telefone com este número"
-          onPress={() => onCall(contact)}
+          accessibilityState={{ disabled: unavailable, busy }}
+          disabled={unavailable}
+          onPress={() => { onCall(contact); }}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           style={({ pressed }) => [
@@ -45,17 +52,20 @@ export function EmergencyContactCard({ contact, onCall }: {
           ]}
         >
           <GradientSurface
+            readable
             tone="brand"
             gradientColors={contact.buttonGradient}
             style={styles.buttonGradient}
           >
             <View style={styles.buttonContent}>
               <AppIcon name="emergency" size={22} color={colors.surface} />
-              <Text style={styles.numberText}>{contact.number}</Text>
+              <Text selectable style={styles.numberText}>{contact.number}</Text>
             </View>
           </GradientSurface>
         </Pressable>
       </View>
+      {contact.status !== 'ready' && <InlineNotice message="Contato em revisão. A abertura do discador ainda não está disponível." />}
+      {error && <InlineNotice tone="error" message={error} />}
     </View>
   );
 }

@@ -1,29 +1,11 @@
-import { useEffect, useState } from 'react';
-import { AppState, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { activitySummary } from '../domain/activity';
-import { localDate } from '../domain/reminders';
+import { useLocalDate } from '../hooks/useLocalDate';
 import { colors, radii, spacing, type } from '../theme/tokens';
 import { AppIcon } from './AppIcon';
 
 const DAYS = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
-function useLocalDate() {
-  const [today, setToday] = useState(() => localDate());
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
-    const refresh = () => {
-      clearTimeout(timer);
-      setToday(localDate());
-      const next = new Date();
-      next.setHours(24, 0, 0, 0);
-      timer = setTimeout(refresh, next.getTime() - Date.now() + 50);
-    };
-    refresh();
-    const subscription = AppState.addEventListener('change', state => { if (state === 'active') refresh(); });
-    return () => { clearTimeout(timer); subscription.remove(); };
-  }, []);
-  return today;
-}
 export function StreakCalendar({ dates, compact = false, today: suppliedToday }: {
   dates: readonly string[]; compact?: boolean; today?: string;
 }) {

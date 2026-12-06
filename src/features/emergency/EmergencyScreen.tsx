@@ -1,15 +1,14 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { AppIcon } from '../../components/AppIcon';
-import { InlineNotice } from '../../components/feedback';
 import { GradientSurface, Screen } from '../../components/layout';
 import {
   EMERGENCY_CONTACTS,
   FIRST_AID_TOPICS,
-  openEmergencyDialer,
   type EmergencyContact,
 } from '../../domain/emergency';
+import { openEmergencyDialer } from '../../services/emergencyDialer';
 import { colors, layout, radii, spacing, type } from '../../theme/tokens';
 import { EmergencyContactCard } from './EmergencyContactCard';
 import { EducationalDisclaimerNotice, HeaderEmergencyBanner, KeepCalmCard } from './EmergencyNoticeCard';
@@ -17,16 +16,24 @@ import { FirstAidAccordion } from './FirstAidAccordion';
 import { WarningSymptomsCard } from './WarningSymptomsCard';
 
 export function EmergencyScreen() {
-  const [dialerError, setDialerError] = useState<string | null>(null);
+  const [dialerError, setDialerError] = useState<{ contactId: string; message: string } | null>(null);
+  const [callingId, setCallingId] = useState<string | null>(null);
+  const opening = useRef(false);
   const [expandedTopicId, setExpandedTopicId] = useState<string | null>(null);
 
   const handleCall = async (contact: EmergencyContact) => {
+    if (opening.current || contact.status !== 'ready') return;
+    opening.current = true;
+    setCallingId(contact.id);
     setDialerError(null);
-    const result = await openEmergencyDialer(contact.number);
-    if (!result.success) {
-      setDialerError(
-        `Não foi possível abrir o discador para o ${contact.name} (${contact.number}). Verifique as configurações de telefone do seu aparelho.`
-      );
+    try {
+      const result = await openEmergencyDialer(contact.number);
+      if (!result.success) {
+        setDialerError({ contactId: contact.id, message: result.error ?? 'Não foi possível abrir o discador neste aparelho.' });
+      }
+    } finally {
+      opening.current = false;
+      setCallingId(null);
     }
   };
 
@@ -55,11 +62,6 @@ export function EmergencyScreen() {
         </GradientSurface>
       }
     >
-      {/* Dialer Error Notice */}
-      {dialerError && (
-        <InlineNotice tone="error" message={dialerError} />
-      )}
-
       {/* 1. Contatos de Emergência */}
       <View style={styles.section}>
         <View style={styles.sectionHeaderRow}>
@@ -75,6 +77,9 @@ export function EmergencyScreen() {
               key={contact.id}
               contact={contact}
               onCall={handleCall}
+              disabled={callingId !== null}
+              busy={callingId === contact.id}
+              error={dialerError?.contactId === contact.id ? dialerError.message : undefined}
             />
           ))}
         </View>

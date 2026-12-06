@@ -14,6 +14,9 @@ import { colors, layout, radii, spacing, type } from '../../theme/tokens';
 export function QuizDemoNotice() {
   return <InlineNotice message="Quiz de demonstração: exemplos sobre leitura de informações e uso do app. Esta rodada não salva progresso." />;
 }
+export function QuizLiteracyNotice() {
+  return <InlineNotice message="Quiz educativo de literacia em saúde: verifique fontes oficiais e salve sua pontuação neste aparelho. Não substitui orientação profissional." />;
+}
 export function QuizHeading({ title, subtitle, emoji, gradientColors, children, action }: PropsWithChildren<{
   title: string; subtitle: string; emoji?: string; gradientColors?: readonly string[]; action?: ReactNode;
 }>) {

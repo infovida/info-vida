@@ -1,5 +1,10 @@
 # PRD-012 — Registro de Validação da Emergência
 
+> Registro histórico do autor em 04/12. Declarações de implementação integral e
+> aprovação abaixo não comprovam revisão clínica ou aceite nativo. A revisão de
+> 06/12 corrigiu a exposição do rascunho; veja [registro atual](PR-021-revisao.md).
+
+
 Data: 04/12/2026.
 Commit: Head local de desenvolvimento.
 

@@ -3,9 +3,15 @@ import { act, fireEvent, renderRouter, screen, testRouter } from 'expo-router/te
 import { router } from 'expo-router';
 
 import { demoQuizCategories, demoQuizQuestions } from '../src/features/quiz/data/demoQuiz';
+import { demoQuizRepository } from '../src/features/quiz/demoQuizRepository';
 import { QuizCategoriesScreen } from '../src/features/quiz/QuizCategoriesScreen';
 import type { QuizRepository } from '../src/services/contracts';
-import { appRoutes } from './helpers/appRoutes';
+import { appRoutes as productionRoutes } from './helpers/appRoutes';
+
+const appRoutes = {
+  ...productionRoutes,
+  '(tabs)/quiz': () => <QuizCategoriesScreen repository={demoQuizRepository} />,
+};
 
 const category = demoQuizCategories[0];
 const questions = category.questionIds.map(id => demoQuizQuestions.find(q => q.id === id)!);

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { InlineNotice } from '../../components/feedback';
+import { FIRST_AID_PENDING_MESSAGE } from '../../domain/emergency';
 import { AppIcon } from '../../components/AppIcon';
 import type { FirstAidTopic } from '../../domain/emergency';
 import { colors, radii, spacing, type } from '../../theme/tokens';
@@ -53,19 +55,7 @@ export function FirstAidAccordion({
             </View>
           </View>
 
-          <Text style={styles.description}>{topic.description}</Text>
-
-          {/* Steps List */}
-          <View style={styles.stepsContainer}>
-            {topic.steps.map((step, index) => (
-              <View key={index} style={styles.stepRow}>
-                <View style={styles.stepNumberBadge}>
-                  <Text style={styles.stepNumberText}>{index + 1}</Text>
-                </View>
-                <Text style={styles.stepText}>{step}</Text>
-              </View>
-            ))}
-          </View>
+          <InlineNotice message={FIRST_AID_PENDING_MESSAGE} />
         </View>
       )}
     </View>

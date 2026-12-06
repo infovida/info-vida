@@ -22,7 +22,7 @@ export function HeaderEmergencyBanner() {
 
 export function KeepCalmCard() {
   return (
-    <GradientSurface tone="action" style={styles.keepCalmCard}>
+    <GradientSurface readable tone="action" style={styles.keepCalmCard}>
       <View style={styles.keepCalmContent}>
         <View style={styles.keepCalmIconBox}>
           <AppIcon name="health" size={36} color={colors.surface} />
@@ -31,7 +31,7 @@ export function KeepCalmCard() {
           Mantenha a Calma
         </Text>
         <Text style={styles.keepCalmText}>
-          Em situações de emergência, manter a calma é fundamental. Respire fundo e siga as orientações de primeiros socorros enquanto aguarda ajuda profissional.
+          Em situações de emergência, manter a calma é fundamental. Siga as orientações dos profissionais do serviço acionado.
         </Text>
       </View>
     </GradientSurface>

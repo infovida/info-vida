@@ -1,14 +1,18 @@
 # PRD-013 — Perfil, atividade e informações do projeto
 
-**Estado atual:** Não implementado como funcionalidade.
+**Estado atual:** Parcialmente implementado — perfil local, estatísticas de Quiz, sequência e informações institucionais entregues.
 
-Existe apresentação de visitante, sem histórico real conectado. Estatísticas, edição e informações previstas no PRD continuam pendentes.
+Correção de 06/12/2026 no PR #17: card e calendário compartilham atualização de
+data civil na meia-noite/foreground, coberta por regressão. Consulte os
+[ajustes e validação](../../validation/PRS-2026-12-06-ajustes.md).
+
+Identificação local sem senha/servidor (`AsyncStorage`), alternância entre perfil local e modo visitante, métricas reais de Quiz (XP, nível, total concluído, taxa de acertos, melhor nota, sequência civil, desempenho por categoria e histórico recente), limpeza confirmada do histórico e seção institucional `Sobre o InfoVida` implementados. Faltam conquistas/recompensas ([PRD-014](../nao-implementados/PRD-014-recompensas.md)), marcação de artigos lidos e validação visual/TalkBack/`fontScale`/Maestro em aparelho Android.
 
 Os registros datados abaixo preservam o contexto de cada etapa. O [índice de PRDs](../README.md) consolida o estado atual.
 
 Versão 1 — 27/10/2026. Prioridade P3.
 Origem: `Profile.tsx`; destino `app/(tabs)/profile.tsx`, feature `profile`.
-Dependências: [PRD-003](../implementados/PRD-003-sistema-visual.md), [PRD-014](PRD-014-recompensas.md).
+Dependências: [PRD-003](../implementados/PRD-003-sistema-visual.md), [PRD-014](../nao-implementados/PRD-014-recompensas.md).
 
 ## Objetivo e layout
 npx expo start
@@ -80,4 +84,15 @@ para não recortar identidade. Calendário se usado segue contrato comum.
 
 Jest: selectors/agregação; RNTL: vazios, lista, accordion e erro;
 Maestro: quiz concluído → Perfil → Recompensas e consistência dos números.
-Pendentes: edição de perfil, contas/sync e autorização dos créditos institucionais.
+Pendentes: conquistas/recompensas, leituras marcadas, contas remotas/sync e autorização definitiva dos créditos institucionais.
+
+
+## Registro de implementação — 04/12/2026
+
+- Tela implementada em `src/features/profile/ProfileScreen.tsx` (rota `app/(tabs)/profile.tsx`), apoiada por `ProfileEditorModal.tsx`, `ProfileProvider.tsx`, `localProfileRepository.ts`, `src/domain/profile.ts` e `src/features/profile/data/aboutInfoVida.ts`.
+- Identificação 100% local (`infovida.profile.v1` em `AsyncStorage`, não criptografado): permite criar/editar nome ou apelido (2–40 caracteres) e escolher entre oito avatares acessíveis, sem e-mail, senha ou servidor.
+- Suporte explícito aos modos `guest` (`Bem-vindo, visitante`) e `local` (`<Nome>`), com alternância reversível (`Modo visitante` / `Entrar como <Nome>`) na Entrada e no Perfil sem apagar o histórico salvo.
+- Estatísticas calculadas exclusivamente das tentativas concluídas em `infovida.progress.v1`: XP total (`10 XP` por acerto), nível (`1 + floor(XP / 500)`) com barra de progresso, quizzes feitos, taxa de acertos, melhor nota, rodadas com 100%, calendário semanal de sequência (`StreakCalendar`), desempenho por categoria e últimas cinco tentativas.
+- Exclusão de histórico (`Zerar histórico de quizzes`) separada da alternância de visitante e protegida por diálogo de confirmação destrutivo, mantendo nome e avatar salvos.
+- Falha ou corrupção de armazenamento preserva os bytes originais sem sobrescrever por zero, exibe estado recuperável com `Tentar novamente` e mantém `Sobre o InfoVida` visível (`PE05`).
+- Fora deste incremento (por definição de escopo): card/catálogo de conquistas, rota separada de Recompensas (`PRD-014`) e seção de temas favoritos por leituras de artigos. Consulte [validação local](../../validation/PRD-013-perfil-validacao.md).
