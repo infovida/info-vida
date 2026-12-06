@@ -1,5 +1,8 @@
 # Guia de continuidade — InfoVida
 
+Consulte o [fluxo e contexto da equipe](../fluxo.md) e o registro de ajustes de 06/12/2026.
+
+
 Este é o ponto de partida para o próximo agente ou integrante da equipe antes de
 implementar. Retrato da entrega dos PRDs 003–006 e do quiz demo 007–009, seguido
 do alinhamento de patches do Expo. Consulte o código e o Git para mudanças posteriores;
@@ -49,12 +52,12 @@ conclusões antigas sobre PRs/checks como consulta atual ao GitHub.
 | Área | O que existe | Onde começar | O que falta |
 | --- | --- | --- | --- |
 | Fundação | Tema, componentes e cinco abas | `src/theme/tokens.ts`, `src/components/`, `src/navigation/`, `app/_layout.tsx`, `app/(tabs)/_layout.tsx` | Revisão visual/TalkBack/fonte ampliada em aparelho; adapters de serviços |
-| Entrada | Marca e acesso às abas como visitante | `src/features/onboarding/WelcomeScreen.tsx`, `app/index.tsx` | Revisão visual/acessibilidade; autenticação fora do escopo atual |
+| Entrada | Marca, acesso como visitante e identificação opcional de perfil local no celular | `src/features/onboarding/WelcomeScreen.tsx`, `src/features/profile/ProfileEditorModal.tsx`, `app/index.tsx` | Revisão visual/acessibilidade; contas remotas fora do escopo |
 | Notícias | 12 referências reais, filtros, detalhe, navegador da fonte, JSON remoto e cache | `src/features/news/NewsProvider.tsx`, `RealNewsScreen.tsx`, `RealArticleScreen.tsx`, `src/services/news/`, `content/news/` | Revisão editorial humana, Android/TalkBack/fontScale e Maestro; leituras/XP fora do escopo |
-| Quiz | Seis categorias, 18 perguntas demo, sorteio até cinco, resposta única, explicação, resultado e confirmação de saída | `src/features/quiz/`, `src/domain/quiz.ts`, `src/domain/quizSession.ts`, `app/quiz/` | Conteúdo de saúde revisado, tentativa real persistida e progresso unificado |
+| Quiz | Seis categorias, 18 perguntas educativas de literacia (`literacy-v1`), sorteio até cinco, resposta única, explicação, resultado com XP, gravação idempotente local e isolamento do catálogo demo (`demo-v1`) | `src/features/quiz/`, `src/domain/quiz.ts`, `src/domain/quizSession.ts`, `app/quiz/` | Catálogo clínico de saúde revisado por humanos e integração com conquistas |
 | Lembretes | CRUD completo, formulário modal, contadores, marcação/desfazer do dia, persistência local (`AsyncStorage`) e agendamento local (30 min antes e na hora) | `src/features/reminders/`, `src/domain/reminders.ts`, `app/(tabs)/reminders.tsx`, `app/reminders/editor.tsx`, PRDs 010/011 | Comprovação de alarmes em background em build nativa/aparelho Android, Maestro e revisão visual/TalkBack |
 | Emergência | Aba provisória | `src/features/foundation/FoundationScreen.tsx`, PRD-012 | Contatos, discador e revisão editorial das orientações |
-| Perfil/recompensas | Apresentação de visitante; regras de atividade e contratos | `src/domain/activity.ts`, `src/services/contracts.ts`, PRDs 013/014 | Histórico persistente, estatísticas reais, tela de recompensas e regras aprovadas |
+| Perfil/recompensas | Perfil local sem senha (`AsyncStorage`), alternância visitante/perfil, nível/XP, métricas e histórico de Quiz, sequência civil e `Sobre o InfoVida` | `src/features/profile/`, `src/domain/profile.ts`, `src/domain/activity.ts`, `app/(tabs)/profile.tsx`, PRDs 013/014 | Tela de Recompensas/conquistas (`PRD-014`), leituras marcadas e validação nativa Android |
 | Notificações | Interface de repositório e especificação | `src/services/contracts.ts`, PRD-015 | Central interna, persistência e serviço de notificações nativas |
 
 As rotas devem continuar pequenas. `FoundationScreen` atende somente as áreas
@@ -244,3 +247,9 @@ Main local atualizada de `470bff0` para `f0c9b51` por fast-forward, com alteraç
 ## Revisão documental — 04/12/2026
 
 Notícias e Actions já integradas; registros Dependabot identificados como históricos. Validate passou (92 Jest + oito Python). Doctor atual: 19/20, com três patches Expo pendentes na base; o resultado 20/20 de 01/12 é histórico. Nenhuma dependência ou check alterado. [Escopo, resultados e limites](validation/DOCS-2026-12-04-alinhamento.md).
+
+## 14. Perfil local e pontuação de Quiz — 04/12/2026
+
+Implementada a área de Perfil ([PRD-013](prd/parcialmente-implementados/PRD-013-perfil.md)) com foco em armazenamento exclusivamente local (`AsyncStorage`, não criptografado) e identificação simples sem senha, e-mail ou servidor (`infovida.profile.v1`), tanto na tela de Entrada (`WelcomeScreen`) quanto na aba Perfil (`ProfileScreen`). É possível criar/editar nome e avatar, alternar para o modo visitante sem apagar os dados do aparelho e voltar ao perfil salvo com um toque.
+
+Para permitir pontuação real no celular sem publicar perguntas clínicas não revisadas nem converter sessões demo (`isDemo: true`) em XP, foi criado o catálogo educativo não-clínico de literacia em saúde `src/features/quiz/data/literacyQuiz.ts` (`literacy-v1`, `isDemo: false`), conectado de forma idempotente a `infovida.progress.v1`. O catálogo `demoQuizRepository` permanece preservado e isolado nos testes de regressão. Conquistas e a tela separada de Recompensas (`PRD-014`) ficaram fora deste incremento por definição de escopo. Veja [evidências e limites](validation/PRD-013-perfil-validacao.md).

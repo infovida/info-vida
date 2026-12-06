@@ -1,8 +1,8 @@
 # PRD-007 — Quiz: categorias e início
 
-**Estado atual:** Parcialmente implementado — categorias funcionais em demonstração.
+**Estado atual:** Parcialmente implementado — catálogo educativo de literacia em saúde pontuado localmente e sequência compartilhada com Perfil.
 
-Seis categorias, contagens derivadas, sorteio e criação de sessão entregues. Faltam catálogo de saúde revisado e histórico persistente compartilhado com Perfil; sequência indisponível é indicada sem número fictício.
+Seis categorias, contagens derivadas, sorteio de até cinco questões, sequência real do aparelho (`StreakCalendar`) e catálogo educativo não-clínico (`literacy-v1`, `isDemo: false`) entregues. O catálogo demo (`demo-v1`, `isDemo: true`) permanece isolado para regressão sem gerar XP. Falta catálogo clínico de saúde revisado editorialmente.
 
 Os registros datados abaixo preservam o contexto de cada etapa. O [índice de PRDs](../README.md) consolida o estado atual.
 
@@ -81,3 +81,8 @@ Sem gravação de tentativa, XP, conquistas ou sequência; sessões somente em m
 O progresso indisponível é exibido como tal. Conteúdo de saúde revisado, integração
 com histórico persistente e regras de gamificação permanecem pendentes.
 Evidências e limites no [registro de validação](../../validation/PRD-007-009-demo-validacao.md).
+
+## Incremento de literacia pontuada e sequência real — 04/12/2026
+
+- Catálogo ativo evoluído para `src/features/quiz/data/literacyQuiz.ts` (`literacyQuizRepository`, `contentVersion: 'literacy-v1'`, `isDemo: false`), contendo 18 questões educativas de literacia informacional em saúde (verificação de fontes oficiais, datas, autoria institucional e uso seguro do app), sem publicar o rascunho clínico não revisado.
+- Cabeçalho de categorias exibe a sequência real de dias seguidos a partir de `infovida.progress.v1` quando disponível, mantendo `Progresso indisponível` durante carregamento/erro ou quando `demoQuizRepository` é injetado. Veja [validação](../../validation/PRD-013-perfil-validacao.md).

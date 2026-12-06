@@ -102,3 +102,8 @@ recuperação de senha, cadastro e consentimentos de conta exigem PRD futuro.
 
 Consulte [validação do PRD-004](../../validation/PRD-004-validacao.md).
 Próxima etapa de produto: PRD-005, feed de notícias fictícias. Sem commit/PR.
+
+### Incremento de identificação local — 04/12/2026
+
+- `WelcomeScreen` mantém o CTA principal `Começar` e a mensagem `Acesse os conteúdos sem criar conta`, adicionando acesso opcional ao perfil local do aparelho (`Identificar perfil no aparelho` quando ainda não há perfil salvo; `Entrar como <Nome>` ou `Usar como visitante` quando já existe perfil salvo em `AsyncStorage`).
+- Nenhum dado de login/senha, e-mail ou conta externa foi adicionado. Validação em [PRD-013-perfil-validacao.md](../../validation/PRD-013-perfil-validacao.md).

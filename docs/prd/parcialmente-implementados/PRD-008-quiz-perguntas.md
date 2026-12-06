@@ -1,8 +1,8 @@
 # PRD-008 — Quiz: sessão de perguntas
 
-**Estado atual:** Parcialmente implementado — sessão funcional em demonstração.
+**Estado atual:** Parcialmente implementado — sessão funcional com gravação local de tentativa concluída para o catálogo de literacia.
 
-Respostas únicas, explicação, avanço e confirmação de saída entregues. Faltam conteúdo de saúde revisado, persistência e contrato de tentativa real; demonstração fica apenas na memória.
+Respostas únicas, explicação, avanço, confirmação de saída e disparo idempotente de persistência ao concluir rodada não-demo entregues. Falta catálogo clínico de saúde revisado por especialistas.
 
 Os registros datados abaixo preservam o contexto de cada etapa. O [índice de PRDs](../README.md) consolida o estado atual.
 
@@ -89,3 +89,7 @@ Sem gravação de tentativa, XP, conquistas ou sequência; sessões somente em m
 O progresso indisponível é exibido como tal. Conteúdo de saúde revisado, integração
 com histórico persistente e regras de gamificação permanecem pendentes.
 Evidências e limites no [registro de validação](../../validation/PRD-007-009-demo-validacao.md).
+
+## Incremento de persistência local — 04/12/2026
+
+- Ao concluir a última questão de uma sessão pontuada (`isDemo: false`), `QuizSessionProvider` constrói `QuizAttempt` congelado e persiste uma única vez por `attempt.id` em `infovida.progress.v1` (`AsyncStorage`). Rodadas abandonadas ou marcadas como `isDemo: true` jamais são gravadas. Veja [validação](../../validation/PRD-013-perfil-validacao.md).

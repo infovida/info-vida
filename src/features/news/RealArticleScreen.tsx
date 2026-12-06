@@ -35,8 +35,10 @@ export function RealArticleScreen({ id }: { id: string }) {
     finally { openingGuard.current = false; setOpening(false); }
   };
   return <SafeAreaView style={styles.screen}>
-    <View style={styles.header}><IconButton icon="arrow" label="Voltar" onPress={back} />
-      {item ? <CategoryBadge categoryId={item.categoryId} /> : <Text style={styles.source}>Notícia</Text>}</View>
+    <View style={styles.headerBar}>
+      <View style={styles.header}><IconButton icon="arrow" label="Voltar" onPress={back} />
+        {item ? <CategoryBadge categoryId={item.categoryId} /> : <Text style={styles.source}>Notícia</Text>}</View>
+    </View>
     <ScrollView contentContainerStyle={styles.content}>
       {result.status === 'loading' ? <NewsLoading label="Carregando notícia…" />
         : !item ? <EmptyState title={withdrawn || (result.status === 'ready' && result.data.status === 'withdrawn') ? 'Notícia indisponível'
@@ -65,9 +67,9 @@ export function RealArticleScreen({ id }: { id: string }) {
 }
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
+  headerBar: { width: '100%', backgroundColor: colors.surface, borderBottomWidth: 1, borderColor: colors.border },
   header: { width: '100%', maxWidth: layout.maxWidth, alignSelf: 'center', flexDirection: 'row', alignItems: 'center',
-    gap: spacing.sm, paddingHorizontal: spacing.sm, paddingVertical: spacing.sm, backgroundColor: colors.surface,
-    borderBottomWidth: 1, borderColor: colors.border },
+    gap: spacing.sm, paddingHorizontal: spacing.sm, paddingVertical: spacing.sm },
   content: { width: '100%', maxWidth: layout.maxWidth, alignSelf: 'center', padding: spacing.xxl, gap: spacing.xl, paddingBottom: spacing.huge },
   eyebrow: { ...type.caption, color: colors.primary, letterSpacing: 1 }, title: { ...type.title, color: colors.title },
   metadata: { gap: spacing.xs }, source: { ...type.small, color: colors.primary, fontWeight: '600' },
