@@ -20,6 +20,10 @@ Interfaces de repositório não são implementações de persistência.
 A exportação `../InfoVida_FigmaMake/` é referência local opcional, fora do Git;
 não movê-la para o repositório nem adicionar dependência de runtime dela.
 
+Crie sempre uma branch separada a partir da main atualizada para cada implementação.
+Não implemente diretamente na main. Antes de implementar uma tela, crie ou
+atualize seu PRD com escopo, estados, critérios de aceite e plano de testes.
+
 Confira o estado Git e preserve alterações existentes. Implementar localmente não
 é autorização para commit, push, criação/alteração de PR, merge ou publicação:
 execute essas ações somente quando autorizadas no contexto da tarefa.

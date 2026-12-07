@@ -13,6 +13,7 @@ import {
   type ProfileAvatarId,
   type ProfileSessionMode,
   type ProfileState,
+  type ProgressDocument,
 } from '../../domain/profile';
 import type { KeyValueStorage } from '../reminders/localReminderRepository';
 import type { ProgressRepository, QuizAttempt } from '../../services/contracts';
@@ -38,6 +39,7 @@ export interface LocalProfileRepository {
 }
 
 export interface LocalProgressRepository extends ProgressRepository {
+  load(): Promise<ProgressDocument>;
   getById(attemptId: string): Promise<QuizAttempt | null>;
   clearAttempts(): Promise<void>;
 }
@@ -143,6 +145,8 @@ export function createLocalProgressRepository(
   const enqueue = createSerialQueue();
 
   return {
+    load: () => enqueue(() => readProgressValidated(storage, storageKey)),
+
     attempts: () => enqueue(async () => {
       const doc = await readProgressValidated(storage, storageKey);
       return doc.attempts;

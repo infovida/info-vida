@@ -1,5 +1,11 @@
 # Fluxo e contexto de continuidade — InfoVida
 
+> Novo incremento local: `feature/leitura-noticias`, a partir da main com Emergência
+> integrada. Notícias reais podem ser marcadas como lidas, com total local no Perfil
+> e sem XP. Criar sempre branch separada para implementação, conforme Ana.
+> Veja [validação](docs/validation/PRD-013-016-leituras.md).
+
+
 > Revisão do PR #21: Emergência parcialmente implementada nesta branch, com main
 > incorporada e conteúdo clínico pendente protegido. Veja [validação](docs/validation/PR-021-revisao.md).
 > Os retratos anteriores abaixo preservam o contexto histórico.

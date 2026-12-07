@@ -113,6 +113,7 @@ export function ProfileScreen({ today: suppliedToday }: { today?: string }) {
     errorMessage,
     profileState,
     attempts,
+    readArticleIds,
     reload,
     saveIdentity,
     setSessionMode,
@@ -289,6 +290,22 @@ export function ProfileScreen({ today: suppliedToday }: { today?: string }) {
 
         {status === 'ready' && summary && (
           <>
+            <SurfaceCard>
+              <View style={styles.sectionHeader}>
+                <AppIcon name="home" size={22} color={colors.primary} />
+                <Text accessibilityRole="header" style={styles.sectionTitle}>Suas leituras</Text>
+              </View>
+              <Text style={styles.levelTitle}>
+                {readArticleIds.length} {readArticleIds.length === 1 ? 'notícia lida' : 'notícias lidas'}
+              </Text>
+              <Text style={styles.bodyText}>
+                {readArticleIds.length === 0
+                  ? 'Depois de ler uma notícia na fonte, marque-a como lida para acompanhar suas leituras aqui.'
+                  : 'Notícias que você marcou como lidas neste aparelho. Cada notícia conta uma vez.'}
+              </Text>
+              <GradientButton label="Explorar notícias" variant="secondary" icon="home" onPress={() => router.navigate('/home')} />
+            </SurfaceCard>
+
             <SurfaceCard>
               <View style={styles.activityTopRow}>
                 <View style={styles.sectionHeader}>
