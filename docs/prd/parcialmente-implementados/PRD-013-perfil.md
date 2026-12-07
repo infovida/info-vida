@@ -2,11 +2,16 @@
 
 **Estado atual:** Parcialmente implementado — perfil local, estatísticas de Quiz, sequência e informações institucionais entregues.
 
+Incremento de 06/12/2026, branch `feature/leitura-noticias`: o Perfil também exibe
+o total de notícias reais marcadas como lidas pelo usuário, salvo localmente.
+Não altera XP, nível, sequência ou conquistas. Temas favoritos e recompensas
+continuam pendentes. Veja [escopo e validação](../../validation/PRD-013-016-leituras.md).
+
 Correção de 06/12/2026 no PR #17: card e calendário compartilham atualização de
 data civil na meia-noite/foreground, coberta por regressão. Consulte os
 [ajustes e validação](../../validation/PRS-2026-12-06-ajustes.md).
 
-Identificação local sem senha/servidor (`AsyncStorage`), alternância entre perfil local e modo visitante, métricas reais de Quiz (XP, nível, total concluído, taxa de acertos, melhor nota, sequência civil, desempenho por categoria e histórico recente), limpeza confirmada do histórico e seção institucional `Sobre o InfoVida` implementados. Faltam conquistas/recompensas ([PRD-014](../nao-implementados/PRD-014-recompensas.md)), marcação de artigos lidos e validação visual/TalkBack/`fontScale`/Maestro em aparelho Android.
+Identificação local sem senha/servidor (`AsyncStorage`), alternância entre perfil local e modo visitante, métricas reais de Quiz (XP, nível, total concluído, taxa de acertos, melhor nota, sequência civil, desempenho por categoria e histórico recente), total de leituras declaradas, limpeza confirmada do histórico de quizzes e seção institucional `Sobre o InfoVida` implementados. Faltam conquistas/recompensas ([PRD-014](../nao-implementados/PRD-014-recompensas.md)), temas favoritos por leituras e validação visual/TalkBack/`fontScale`/Maestro em aparelho Android.
 
 Os registros datados abaixo preservam o contexto de cada etapa. O [índice de PRDs](../README.md) consolida o estado atual.
 
@@ -84,7 +89,7 @@ para não recortar identidade. Calendário se usado segue contrato comum.
 
 Jest: selectors/agregação; RNTL: vazios, lista, accordion e erro;
 Maestro: quiz concluído → Perfil → Recompensas e consistência dos números.
-Pendentes: conquistas/recompensas, leituras marcadas, contas remotas/sync e autorização definitiva dos créditos institucionais.
+Pendentes: conquistas/recompensas, temas favoritos por leituras, contas remotas/sync e autorização definitiva dos créditos institucionais.
 
 
 ## Registro de implementação — 04/12/2026

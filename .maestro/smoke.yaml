@@ -14,6 +14,12 @@ appId: com.example.infovida
     text: "Ver notícia:.*"
     index: 0
 - assertVisible: "SOBRE ESTA NOTÍCIA"
+- scrollUntilVisible:
+    element:
+      text: "Marcar como lida"
+    direction: DOWN
+- tapOn: "Marcar como lida"
+- assertVisible: "Notícia marcada como lida neste aparelho."
 - back
 - assertVisible: "Ver notícia:.*"
 - tapOn: "Quiz"
@@ -45,6 +51,11 @@ appId: com.example.infovida
 - tapOn: "Primeiros socorros: Engasgo"
 - tapOn: "Perfil"
 - assertVisible: "Bem-vindo, visitante"
+- scrollUntilVisible:
+    element:
+      text: "1 notícia lida"
+    direction: DOWN
+- assertVisible: "1 notícia lida"
 - tapOn: "Início"
 - assertVisible: "InfoVida"
 - tapOn: "Perfil"

@@ -1,5 +1,14 @@
 # PRD-016 — Notícias reais gratuitas, curadoria e leitura na fonte
 
+**Incremento de 06/12/2026 — registro explícito de leitura:** implementado na
+branch `feature/leitura-noticias` dentro da evolução do Perfil. Abrir o detalhe
+ou o navegador não registra leitura. O usuário pode declarar a leitura pelo botão
+`Marcar como lida`; o ID da notícia real é salvo uma única vez e o Perfil mostra
+o total local. Sem XP, sequência ou conquistas. Catálogo demo, notícia ausente ou
+retirada não oferecem marcação. Revisão editorial de saúde permanece pendente.
+As exclusões de histórico/progresso nos registros anteriores descrevem o escopo
+original. Veja [contrato e evidências do novo incremento](../../validation/PRD-013-016-leituras.md).
+
 **Versão:** 1.1 — 26/11/2026. **Estado:** parcialmente implementado; fluxo real entregue localmente e catálogo publicado. Revisão editorial humana e validação nativa pendentes.
 **Responsável pela área:** Ana. **Prazo de entrega:** 15/12/2026.
 **Atualização em 30/11/2026:** coleta diária de candidatas implementada localmente, dependências alinhadas e Doctor 20/20. Aceites editorial/nativo e ativação remota da rotina permanecem pendentes. Ver [incremento atual](../../validation/PRD-016-coleta-diaria.md) e [auditoria anterior](../../validation/PRD-016-auditoria-2026-11-30.md).

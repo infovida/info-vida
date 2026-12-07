@@ -8,6 +8,7 @@ import { EmptyState } from '../../components/feedback';
 import { newsSources, validateNewsUrl } from '../../domain/news';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { colors, layout, radii, spacing, type } from '../../theme/tokens';
+import { ArticleReadAction } from './ArticleReadAction';
 import { CategoryBadge, NewsLoading } from './NewsComponents';
 import { useNews } from './NewsProvider';
 import { formatNewsDate } from './RealNewsCard';
@@ -59,6 +60,15 @@ export function RealArticleScreen({ id }: { id: string }) {
                 onPress={() => { void openSource(); }} />
               {openError && <Text accessibilityRole="alert" style={styles.error}>Não foi possível abrir o navegador. Tente novamente.</Text>}
             </View>
+            <ArticleReadAction key={item.id} articleId={item.id} verifyAvailable={async () => {
+              const latest = await store.read();
+              if (!latest.catalogue.items.some(value => value.id === item.id && value.kind === 'real-news')
+                || latest.catalogue.withdrawnIds.includes(item.id)) {
+                await lookup(item.id);
+                retry();
+                throw new Error('Esta notícia não está mais disponível para registrar leitura.');
+              }
+            }} />
             <Text style={styles.meta}>{item.attribution}</Text>
             <Text style={styles.notice}>Conteúdo informativo. Não substitui atendimento profissional.</Text>
           </>}

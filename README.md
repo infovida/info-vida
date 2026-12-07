@@ -17,15 +17,15 @@ As orientações para agentes estão em [AGENTS.md](AGENTS.md).
 | Área | Estado atual |
 | --- | --- |
 | Entrada e navegação | Acesso como visitante ou identificação de perfil local sem senha, identidade visual compartilhada e cinco abas |
-| Notícias | 12 referências reais, filtros, detalhe, leitura na fonte, atualização remota gratuita e cache local |
+| Notícias | 12 referências reais, filtros, detalhe, leitura na fonte, atualização remota gratuita, cache local e marcação explícita de leitura |
 | Quiz | Seis categorias, 18 perguntas educativas de literacia em saúde (`literacy-v1`), aleatório com até cinco, explicações, XP e histórico local |
 | Lembretes | CRUD de lembretes de medicamentos, contadores (`Total`, `Ativos`, `Tomados hoje`), marcação diária, persistência local e alertas (30 min antes e na hora) |
-| Perfil | Perfil local (`AsyncStorage`, nome/apelido e avatar sem senha/servidor), alternância com modo visitante, nível/XP, métricas e histórico de Quiz, sequência civil e `Sobre o InfoVida` |
+| Perfil | Perfil local (`AsyncStorage`, nome/apelido e avatar sem senha/servidor), alternância com modo visitante, nível/XP, métricas e histórico de Quiz, sequência civil, total de notícias marcadas como lidas e `Sobre o InfoVida` |
 | Emergência | Contatos/discador e estrutura visual; alertas e primeiros socorros aguardam revisão, sem instruções clínicas não aprovadas |
 | Notificações internas | Central modal com resultados reais de Quiz, contador e leitura individual/em lote persistida |
 | Recompensas | Especificadas em PRD, ainda sem tela funcional |
 
-O Quiz ativo utiliza um catálogo educativo não-clínico de literacia informacional em saúde (`literacy-v1`), salvando localmente as tentativas concluídas e o XP (`10 XP` por acerto) em `AsyncStorage` (`infovida.progress.v1`, não criptografado); o catálogo demo (`demo-v1`) permanece isolado para regressão sem gerar XP, e questões clínicas aguardam revisão humana. Aberturas de notícias reais não geram XP nem progresso.
+O Quiz ativo utiliza um catálogo educativo não-clínico de literacia informacional em saúde (`literacy-v1`), salvando localmente as tentativas concluídas e o XP (`10 XP` por acerto) em `AsyncStorage` (`infovida.progress.v1`, não criptografado); o catálogo demo (`demo-v1`) permanece isolado para regressão sem gerar XP, e questões clínicas aguardam revisão humana. Abrir notícias reais não gera XP nem marcação automática. O botão `Marcar como lida` registra uma leitura declarada uma vez por notícia, sem XP, e o total aparece no Perfil.
 O Perfil (`infovida.profile.v1`) permite identificar nome/apelido e avatar diretamente no celular sem login/senha ou envio a servidor, podendo alternar com o modo visitante sem apagar os dados locais. Os lembretes também são salvos localmente no aparelho (`AsyncStorage`, não criptografado) e agendam
 notificações locais 30 minutos antes e no horário configurado quando ativadas; a entrega em
 background com app fechado exige comprovação em build nativa Android/iOS. Autenticação remota e backend
@@ -97,8 +97,8 @@ O [índice de PRDs](docs/prd/README.md) separa os documentos em:
 - **Não implementados:** fluxos 014 e 015, mesmo quando já há domínio ou aba provisória.
 
 Cada PRD registra o que existe, critérios de aceite e pendências. “Implementado”
-não significa produto completo ou aprovação visual final. Persistência de
-progresso e catálogo clínico revisado continuam como trabalhos futuros. Notícias reais usam referências externas, sem API comercial.
+não significa produto completo ou aprovação visual final. Catálogo clínico
+revisado, conquistas e sincronização continuam como trabalhos futuros. Notícias reais usam referências externas, sem API comercial.
 
 Lembretes foi implementado com
 [PRD-010](docs/prd/parcialmente-implementados/PRD-010-lembretes.md) e
@@ -142,6 +142,7 @@ Registros das entregas:
 - [Quiz de demonstração](docs/validation/PRD-007-009-demo-validacao.md).
 - [Lembretes e formulário CRUD](docs/validation/PRD-010-011-validacao.md).
 - [Perfil local e pontuação do Quiz](docs/validation/PRD-013-perfil-validacao.md).
+- [Registro explícito de leituras e total no Perfil](docs/validation/PRD-013-016-leituras.md).
 - [Diagnóstico do CI do PR #8](docs/validation/PR-008-ci-diagnostico.md).
 
 A entrega demo documentou 58 testes e exportações Android/web aprovados. Depois,
@@ -182,7 +183,7 @@ aprovado. Não copiar dependências HTML/CSS, Radix ou shadcn para o runtime nat
 
 ## Notícias reais
 
-O [PRD-016](docs/prd/parcialmente-implementados/PRD-016-noticias-reais-curadoria.md) evolui o fluxo demo para 12 referências de Agência Brasil e Ministério da Saúde. Feed com filtros, cache AsyncStorage próprio, atualização manual/ao retornar ao app, detalhe com crédito/data e abertura explícita no navegador. Não há reprodução do corpo integral, imagens de terceiros ou geração de progresso.
+O [PRD-016](docs/prd/parcialmente-implementados/PRD-016-noticias-reais-curadoria.md) evolui o fluxo demo para 12 referências de Agência Brasil e Ministério da Saúde. Feed com filtros, cache AsyncStorage próprio, atualização manual/ao retornar ao app, detalhe com crédito/data e abertura explícita no navegador. Não há reprodução do corpo integral nem imagens de terceiros. Leituras declaradas são registradas somente por ação explícita, sem XP.
 
 O [JSON público](https://raw.githubusercontent.com/infovida/info-vida/news-catalogue/catalogue.json) é servido pela branch exclusiva `news-catalogue`; não exige API paga, login ou configuração local. A seleção inicial está embarcada para o primeiro acesso offline. A atualização é editorial, sem promessa de tempo real. Veja [como manter o catálogo](content/news/README.md), [o histórico inicial](docs/validation/PRD-016-incremento-1.md) e [a validação do fluxo real](docs/validation/PRD-016-incremento-2.md).
 
