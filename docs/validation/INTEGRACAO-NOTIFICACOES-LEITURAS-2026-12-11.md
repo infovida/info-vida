@@ -36,8 +36,10 @@ comparativos ou fonte 200% nativa. O PR mantém CI e E2E Android obrigatórios
 configurados; conferir os resultados remotos do head antes de integrar.
 
 O envio utiliza a conexão do GitHub porque Git HTTPS no terminal falhou por DNS
-e SSH pela configuração local. O commit remoto deve ter a mesma árvore validada
-localmente; igualdade conferida antes da abertura do PR.
+e SSH pela configuração local. O GitHub recusou a criação da árvore remota com HTTP 403
+(`Resource not accessible by integration`). A conexão foi inspecionada; nenhuma
+alteração de permissões foi feita. Nenhum código, branch ou PR foi publicado.
+O envio deve preservar a árvore validada localmente.
 
 `npm run doctor` foi executado separadamente e falhou por indisponibilidade de
 DNS (`EAI_AGAIN registry.npmjs.org`), antes de concluir a verificação. Não foi
