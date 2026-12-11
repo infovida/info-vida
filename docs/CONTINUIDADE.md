@@ -1,3 +1,7 @@
+> Integração de 11/12/2026: esta branch combina central interna e leituras reais.
+> [Escopo, teste integrado e validação](validation/INTEGRACAO-NOTIFICACOES-LEITURAS-2026-12-11.md).
+> As referências abaixo a branches independentes e contagens antigas são históricas.
+
 # Guia de continuidade — InfoVida
 
 Consulte o [fluxo e contexto da equipe](../fluxo.md) e o registro de ajustes de 06/12/2026.

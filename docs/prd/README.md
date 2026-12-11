@@ -1,3 +1,7 @@
+> Integração de 11/12/2026: esta branch combina central interna e leituras reais.
+> [Escopo, teste integrado e validação](../validation/INTEGRACAO-NOTIFICACOES-LEITURAS-2026-12-11.md).
+> As referências abaixo a branches independentes e contagens antigas são históricas.
+
 # PRDs do InfoVida — estado de implementação
 
 Versão 1.3 — 04/12/2026. PRDs 003–006 (fundação, entrada, feed e leitura) implementados

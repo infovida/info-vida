@@ -1,3 +1,7 @@
+> Integração de 11/12/2026: esta branch combina central interna e leituras reais.
+> [Escopo, teste integrado e validação](docs/validation/INTEGRACAO-NOTIFICACOES-LEITURAS-2026-12-11.md).
+> As referências abaixo a branches independentes e contagens antigas são históricas.
+
 # InfoVida
 
 Consulte o [fluxo e contexto da equipe](fluxo.md) e o registro de ajustes de 06/12/2026.
@@ -94,7 +98,7 @@ O [índice de PRDs](docs/prd/README.md) separa os documentos em:
 
 - **Implementados:** análise inicial e entregas 003–006, no escopo descrito.
 - **Parcialmente implementados:** estabilização (002), quiz de literacia com persistência local (007–009), lembretes/formulário (010–011), Emergência (012), perfil local e métricas de quiz (013) e notícias reais (016, pendente revisão editorial humana e validação nativa).
-- **Não implementados:** fluxos 014 e 015, mesmo quando já há domínio ou aba provisória.
+- **Não implementado na main de base:** fluxo 014 (Recompensas). Central 015 e leituras estão combinadas nesta branch.
 
 Cada PRD registra o que existe, critérios de aceite e pendências. “Implementado”
 não significa produto completo ou aprovação visual final. Catálogo clínico

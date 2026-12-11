@@ -1,3 +1,6 @@
+> 11/12/2026: leituras e central combinadas em `feature/integracao-notificacoes-leituras`.
+> [Contrato e validação conjunta](../../validation/INTEGRACAO-NOTIFICACOES-LEITURAS-2026-12-11.md).
+
 # PRD-015 — Central de notificações dentro do app
 
 Versão 3 — 06/12/2026. **Estado: parcialmente implementado localmente.**

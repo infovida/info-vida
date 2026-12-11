@@ -1,3 +1,7 @@
+> Integração de 11/12/2026: esta branch combina central interna e leituras reais.
+> [Escopo, teste integrado e validação](docs/validation/INTEGRACAO-NOTIFICACOES-LEITURAS-2026-12-11.md).
+> As referências abaixo a branches independentes e contagens antigas são históricas.
+
 # Fluxo e contexto de continuidade — InfoVida
 
 > Novo incremento local: `feature/leitura-noticias`, a partir da main com Emergência

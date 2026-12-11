@@ -1,3 +1,6 @@
+> 11/12/2026: leituras e central combinadas em `feature/integracao-notificacoes-leituras`.
+> [Contrato e validação conjunta](../../validation/INTEGRACAO-NOTIFICACOES-LEITURAS-2026-12-11.md).
+
 # PRD-016 — Notícias reais gratuitas, curadoria e leitura na fonte
 
 **Incremento de 06/12/2026 — registro explícito de leitura:** implementado na
