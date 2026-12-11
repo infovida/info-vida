@@ -92,7 +92,15 @@ appId: com.example.infovida
 - tapOn: "Abrir notificações, 1 não lidas"
 - assertVisible: "1 não lidas"
 - tapOn: ".*Quiz concluído.*Não lida.*"
-- assertVisible: "Pontuação salva neste aparelho. Confira suas estatísticas na aba Perfil."
+- scrollUntilVisible:
+    element:
+      text: "Pontuação salva neste aparelho. Confira suas estatísticas na aba Perfil."
+    direction: DOWN
+# Reabrir pela central começa no topo do resultado; o CTA pode estar fora da tela.
+- scrollUntilVisible:
+    element:
+      text: "Ver meu perfil"
+    direction: DOWN
 - tapOn: "Ver meu perfil"
 - tapOn: "Início"
 - tapOn: "Abrir notificações, 0 não lidas"
