@@ -15,7 +15,7 @@ concurrency:
 jobs:
   maestro:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -27,12 +27,25 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: gradle
-          cache-dependency-path: |
-            package-lock.json
-            app.json
-            .github/workflows/e2e-android.yml
-      - run: npm ci
+      - name: Cache Gradle build state
+        timeout-minutes: 3
+        uses: gradle/actions/setup-gradle@v5
+        with:
+          cache-read-only: false
+          cache-overwrite-existing: true
+      - name: Cache native compilation
+        id: native_cache
+        timeout-minutes: 3
+        uses: hendrikmuhs/ccache-action@v1
+        env:
+          CCACHE_BASEDIR: ${{ github.workspace }}
+          CCACHE_COMPILERCHECK: content
+        with:
+          key: android-release-x86_64-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          max-size: 500M
+      - name: Install locked dependencies
+        timeout-minutes: 5
+        run: npm ci
       - name: Set up Android SDK tools
         uses: android-actions/setup-android@v4
         with:
@@ -52,20 +65,33 @@ jobs:
             ln -s "$selected" "$tools_root/latest"
           fi
           "$tools_root/latest/bin/sdkmanager" --version
-      - name: Build Android test binary
+      - name: Generate Android project
+        timeout-minutes: 3
         shell: bash
         run: |
-          mkdir -p artifacts/maestro
+          bash scripts/ci/run-timed.sh prebuild 150 artifacts/maestro/prebuild.log npx expo prebuild --platform android --no-install
+      - name: Build Android test binary
+        timeout-minutes: 16
+        shell: bash
+        env:
+          CCACHE_BASEDIR: ${{ github.workspace }}
+          CCACHE_COMPILERCHECK: content
+        run: |
           java -version 2>&1 | tee artifacts/maestro/java-version.txt
-          npx expo prebuild --platform android --no-install 2>&1 | tee artifacts/maestro/prebuild.log
-          (
-            cd android
-            ./gradlew --version
-            # Build only the ABI installed by the x86_64 emulator below.
-            ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --build-cache --stacktrace --info --console=plain
-          ) 2>&1 | tee artifacts/maestro/android-build.log
+          # React Native's CMake integration automatically uses ccache when installed.
+          bash scripts/ci/run-timed.sh android-build 900 artifacts/maestro/android-build.log android/gradlew -p android assembleRelease -PreactNativeArchitectures=x86_64 --build-cache --max-workers=2 --no-daemon --profile --stacktrace --console=plain
+          test -s android/app/build/outputs/apk/release/app-release.apk
+      - name: Record native cache statistics
+        if: ${{ !cancelled() && steps.native_cache.outcome == 'success' }}
+        run: |
+          mkdir -p artifacts/maestro
+          ccache --show-stats | tee artifacts/maestro/ccache-stats.txt
       - name: Install Maestro
-        run: curl -fsSL "https://get.maestro.mobile.dev" | bash
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -o pipefail
+          curl --fail --silent --show-error --location --connect-timeout 15 --max-time 90 "https://get.maestro.mobile.dev" | bash
       # Required by android-emulator-runner for accelerated Linux emulators.
       - name: Enable KVM permissions
         run: |
@@ -79,9 +105,11 @@ jobs:
           sdkmanager --version >> artifacts/maestro/sdk-tools.txt 2>&1
           avdmanager list device > artifacts/maestro/device-profiles.txt 2>&1
       - name: Start emulator and run flows
+        timeout-minutes: 8
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
+          emulator-boot-timeout: 180
           arch: x86_64
           profile: pixel_2
           disable-linux-hw-accel: false
@@ -89,13 +117,15 @@ jobs:
             mkdir -p artifacts/maestro
             adb logcat -c
             adb install android/app/build/outputs/apk/release/app-release.apk
-            "$HOME/.maestro/bin/maestro" test --format junit --output artifacts/maestro/report.xml --debug-output artifacts/maestro .maestro/smoke.yaml || { adb logcat -d > artifacts/maestro/logcat.txt; exit 1; }
+            bash scripts/ci/run-timed.sh maestro 240 artifacts/maestro/maestro-process.log "$HOME/.maestro/bin/maestro" test --format junit --output artifacts/maestro/report.xml --debug-output artifacts/maestro .maestro/smoke.yaml || { adb logcat -d > artifacts/maestro/logcat.txt; exit 1; }
       - name: Upload Maestro artifacts
         uses: actions/upload-artifact@v7
         if: always()
         with:
           name: maestro-artifacts-${{ github.sha }}
-          path: artifacts/maestro/
+          path: |
+            artifacts/maestro/
+            android/build/reports/profile/
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14

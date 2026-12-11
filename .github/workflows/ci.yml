@@ -38,6 +38,9 @@ jobs:
       - name: Test daily news discovery
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run news:test-importer
+      - name: Test CI process runner
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run ci:test
       - name: Lint
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run lint
