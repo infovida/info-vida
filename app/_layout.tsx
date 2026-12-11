@@ -7,12 +7,14 @@ import { RemindersProvider } from '../src/features/reminders/RemindersProvider';
 import { NewsProvider } from '../src/features/news/NewsProvider';
 import { ProfileProvider } from '../src/features/profile/ProfileProvider';
 import { colors } from '../src/theme/tokens';
+import { NotificationsProvider } from '../src/features/notifications/NotificationsProvider';
 
 export default function RootLayout() {
-  return <SafeAreaProvider><ProfileProvider><NewsProvider><QuizSessionProvider><RemindersProvider>
+  return <SafeAreaProvider><ProfileProvider><NotificationsProvider><NewsProvider><QuizSessionProvider><RemindersProvider>
     <StatusBar style="dark" />
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
       <Stack.Screen name="reminders/editor" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="notifications" options={{ presentation: 'modal' }} />
     </Stack>
-  </RemindersProvider></QuizSessionProvider></NewsProvider></ProfileProvider></SafeAreaProvider>;
+  </RemindersProvider></QuizSessionProvider></NewsProvider></NotificationsProvider></ProfileProvider></SafeAreaProvider>;
 }

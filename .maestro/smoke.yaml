@@ -14,6 +14,12 @@ appId: com.example.infovida
     text: "Ver notícia:.*"
     index: 0
 - assertVisible: "SOBRE ESTA NOTÍCIA"
+- scrollUntilVisible:
+    element:
+      text: "Marcar como lida"
+    direction: DOWN
+- tapOn: "Marcar como lida"
+- assertVisible: "Notícia marcada como lida neste aparelho."
 - back
 - assertVisible: "Ver notícia:.*"
 - tapOn: "Quiz"
@@ -45,6 +51,11 @@ appId: com.example.infovida
 - tapOn: "Primeiros socorros: Engasgo"
 - tapOn: "Perfil"
 - assertVisible: "Bem-vindo, visitante"
+- scrollUntilVisible:
+    element:
+      text: "1 notícia lida"
+    direction: DOWN
+- assertVisible: "1 notícia lida"
 - tapOn: "Início"
 - assertVisible: "InfoVida"
 - tapOn: "Perfil"
@@ -77,3 +88,21 @@ appId: com.example.infovida
       text: "30 XP"
     direction: UP
 - assertVisible: "30 XP"
+- tapOn: "Início"
+- tapOn: "Abrir notificações, 1 não lidas"
+- assertVisible: "1 não lidas"
+- tapOn: ".*Quiz concluído.*Não lida.*"
+- scrollUntilVisible:
+    element:
+      text: "Pontuação salva neste aparelho. Confira suas estatísticas na aba Perfil."
+    direction: DOWN
+# Reabrir pela central começa no topo do resultado; o CTA pode estar fora da tela.
+- scrollUntilVisible:
+    element:
+      text: "Ver meu perfil"
+    direction: DOWN
+- tapOn: "Ver meu perfil"
+- tapOn: "Início"
+- tapOn: "Abrir notificações, 0 não lidas"
+- assertVisible: "0 não lidas"
+- tapOn: "Fechar notificações"

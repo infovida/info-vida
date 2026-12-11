@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { NotificationsButton } from '../notifications/NotificationsButton';
 
 import { AppIcon } from '../../components/AppIcon';
 import { getProfileAvatar } from '../../domain/profile';
@@ -40,6 +41,8 @@ export function NewsLoading({ label }: { label: string }) {
   </View>;
 }
 export function NewsHeader({ onProfile }: { onProfile: () => void }) {
+  const { width, fontScale } = useWindowDimensions();
+  const compact = width < 480 || fontScale >= 1.4;
   const [failed, setFailed] = useState(false);
   const [focused, setFocused] = useState(false);
   const profileContext = useOptionalProfile();
@@ -62,6 +65,7 @@ export function NewsHeader({ onProfile }: { onProfile: () => void }) {
           />
         )}
         <Text accessibilityRole="header" style={styles.brand}>InfoVida</Text>
+        <NotificationsButton />
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Abrir perfil"
@@ -69,7 +73,7 @@ export function NewsHeader({ onProfile }: { onProfile: () => void }) {
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           style={({ pressed }) => [
-            avatar ? styles.profilePillButton : styles.profile,
+            avatar && !compact ? styles.profilePillButton : styles.profile,
             { opacity: pressed ? 0.75 : 1 },
             focused && styles.focus,
           ]}
@@ -79,9 +83,9 @@ export function NewsHeader({ onProfile }: { onProfile: () => void }) {
               <View style={styles.emojiBadge}>
                 <Text accessible={false} style={styles.emojiText}>{avatar.emoji}</Text>
               </View>
-              <Text accessible={false} numberOfLines={1} style={styles.profileName}>
+              {!compact && <Text accessible={false} numberOfLines={1} style={styles.profileName}>
                 {activeProfile.name}
-              </Text>
+              </Text>}
             </View>
           ) : (
             <View style={styles.avatar}>

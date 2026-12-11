@@ -1,4 +1,14 @@
+> Integração de 11/12/2026: esta branch combina central interna e leituras reais.
+> [Escopo, teste integrado e validação](docs/validation/INTEGRACAO-NOTIFICACOES-LEITURAS-2026-12-11.md).
+> As referências abaixo a branches independentes e contagens antigas são históricas.
+
 # Fluxo e contexto de continuidade — InfoVida
+
+> Novo incremento local: `feature/leitura-noticias`, a partir da main com Emergência
+> integrada. Notícias reais podem ser marcadas como lidas, com total local no Perfil
+> e sem XP. Criar sempre branch separada para implementação, conforme Ana.
+> Veja [validação](docs/validation/PRD-013-016-leituras.md).
+
 
 > Revisão do PR #21: Emergência parcialmente implementada nesta branch, com main
 > incorporada e conteúdo clínico pendente protegido. Veja [validação](docs/validation/PR-021-revisao.md).
@@ -84,7 +94,7 @@ sessão/resultado do quiz usam o shell compartilhado de navegação.
 | Emergência | Aba provisória | Contatos/discador, alertas e accordions ainda fora da main |
 | Perfil | Aba provisória de visitante | Identidade, métricas e Sobre propostos no PR #17 |
 | Recompensas | PRD e regras propostas | Sem tela, catálogo de conquistas ou integração |
-| Central de notificações | PRD e contrato | Sem painel funcional nem persistência de lidos |
+| Central de notificações | Painel modal, sino e resultados reais de Quiz | Leitura local individual/em lote; aceite Android pendente |
 
 Notificações locais de lembretes **já existem**; a central de notificações interna
 do PRD-015 é outro recurso. Interfaces TypeScript de progresso não significam
@@ -213,3 +223,13 @@ implementar na camada adequada; testar comportamento; executar `npm run validate
 e `npm run doctor` separadamente; atualizar estado/pendências/validação. Não reduzir
 checks para dar verde. Exportação Metro não prova APK ou E2E. Commit, push,
 alteração de PR, merge e publicação precisam de autorização no contexto da tarefa.
+
+
+## Central interna — 06/12/2026
+
+Branch local `feature/central-notificacoes`, independente da branch de leituras.
+PRD-015 preparado antes do código; sino e central com resultados reais de Quiz,
+leitura individual/em lote e recibos AsyncStorage implementados.
+Validate aprovado: 131 Jest + oito Python; Doctor 20/20. Maestro e aceite
+visual/nativo não executados neste incremento.
+[Resultados e limites](docs/validation/PRD-015-central-validacao.md).

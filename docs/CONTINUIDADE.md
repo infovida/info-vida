@@ -1,3 +1,7 @@
+> Integração de 11/12/2026: esta branch combina central interna e leituras reais.
+> [Escopo, teste integrado e validação](validation/INTEGRACAO-NOTIFICACOES-LEITURAS-2026-12-11.md).
+> As referências abaixo a branches independentes e contagens antigas são históricas.
+
 # Guia de continuidade — InfoVida
 
 Consulte o [fluxo e contexto da equipe](../fluxo.md) e o registro de ajustes de 06/12/2026.
@@ -53,19 +57,18 @@ conclusões antigas sobre PRs/checks como consulta atual ao GitHub.
 | --- | --- | --- | --- |
 | Fundação | Tema, componentes e cinco abas | `src/theme/tokens.ts`, `src/components/`, `src/navigation/`, `app/_layout.tsx`, `app/(tabs)/_layout.tsx` | Revisão visual/TalkBack/fonte ampliada em aparelho; adapters de serviços |
 | Entrada | Marca, acesso como visitante e identificação opcional de perfil local no celular | `src/features/onboarding/WelcomeScreen.tsx`, `src/features/profile/ProfileEditorModal.tsx`, `app/index.tsx` | Revisão visual/acessibilidade; contas remotas fora do escopo |
-| Notícias | 12 referências reais, filtros, detalhe, navegador da fonte, JSON remoto e cache | `src/features/news/NewsProvider.tsx`, `RealNewsScreen.tsx`, `RealArticleScreen.tsx`, `src/services/news/`, `content/news/` | Revisão editorial humana, Android/TalkBack/fontScale e Maestro; leituras/XP fora do escopo |
+| Notícias | 12 referências reais, filtros, detalhe, navegador da fonte, JSON remoto e cache | `src/features/news/NewsProvider.tsx`, `RealNewsScreen.tsx`, `RealArticleScreen.tsx`, `src/services/news/`, `content/news/` | Revisão editorial humana, Android/TalkBack/fontScale e Maestro; XP de notícias fora do escopo |
 | Quiz | Seis categorias, 18 perguntas educativas de literacia (`literacy-v1`), sorteio até cinco, resposta única, explicação, resultado com XP, gravação idempotente local e isolamento do catálogo demo (`demo-v1`) | `src/features/quiz/`, `src/domain/quiz.ts`, `src/domain/quizSession.ts`, `app/quiz/` | Catálogo clínico de saúde revisado por humanos e integração com conquistas |
 | Lembretes | CRUD completo, formulário modal, contadores, marcação/desfazer do dia, persistência local (`AsyncStorage`) e agendamento local (30 min antes e na hora) | `src/features/reminders/`, `src/domain/reminders.ts`, `app/(tabs)/reminders.tsx`, `app/reminders/editor.tsx`, PRDs 010/011 | Comprovação de alarmes em background em build nativa/aparelho Android, Maestro e revisão visual/TalkBack |
 | Emergência | Contatos/discador, erro junto ao contato e tópicos com conteúdo pendente protegido | `src/features/emergency/`, `src/services/emergencyDialer.ts`, PRD-012 | Aprovação de alertas/procedimentos, validação nativa e visual |
-| Perfil/recompensas | Perfil local sem senha (`AsyncStorage`), alternância visitante/perfil, nível/XP, métricas e histórico de Quiz, sequência civil e `Sobre o InfoVida` | `src/features/profile/`, `src/domain/profile.ts`, `src/domain/activity.ts`, `app/(tabs)/profile.tsx`, PRDs 013/014 | Tela de Recompensas/conquistas (`PRD-014`), leituras marcadas e validação nativa Android |
-| Notificações | Interface de repositório e especificação | `src/services/contracts.ts`, PRD-015 | Central interna, persistência e serviço de notificações nativas |
+| Perfil/recompensas | Perfil local sem senha (`AsyncStorage`), alternância visitante/perfil, nível/XP, métricas e histórico de Quiz, sequência civil e `Sobre o InfoVida` | `src/features/profile/`, `src/domain/profile.ts`, `src/domain/activity.ts`, `app/(tabs)/profile.tsx`, PRDs 013/014 | Tela de Recompensas/conquistas (`PRD-014`), temas favoritos e validação nativa Android |
+| Notificações | Central interna de atividades reais do Quiz, sino e recibos persistidos | `src/features/notifications/`, PRD-015 | Aceite visual/nativo e futuras origens |
 
 As rotas devem continuar pequenas. `FoundationScreen` atende somente as áreas
 provisórias; substituir cada entrada pelo fluxo próprio ao implementá-lo, sem
 reescrever as áreas que já funcionam. `useAsyncResource` compartilha carregamento,
 erro e repetição; há adapters concretos para notícias e lembretes (AsyncStorage), além de
-agendamento local por `expo-notifications`. Progresso e central interna de
-notificações continuam sem persistência implementada.
+agendamento local por `expo-notifications`. Progresso do Quiz, IDs de notícias lidas e recibos da central interna têm adapters AsyncStorage concretos.
 
 ### Cuidados técnicos já encontrados
 
@@ -73,7 +76,7 @@ notificações continuam sem persistência implementada.
   interna de contraste já causou um quadrado em volta do chip selecionado;
   preservar `overflow: hidden` e a correção ao criar novos gradientes.
 - `QuizSessionProvider` mantém até 20 sessões **em memória**; reinício perde dados.
-  Não presumir que `QuizAttempt`/`ProgressRepository` já estão conectados.
+  Tentativas concluídas reais são persistidas no repositório de progresso; sessões em andamento continuam em memória.
 - Sessões congelam perguntas/versão; IDs e reducer impedem respostas/avanços
   duplicados. Preservar confirmação para X, Voltar e troca de abas.
 - Conferir a API instalada do Expo Router antes de alterar a proteção de saída.
@@ -261,3 +264,23 @@ Main `8378a94` incorporada à branch; índice completo e estado do Perfil preser
 Conteúdo clínico não revisado sai do runtime para rascunho editorial; contatos
 conferidos por fonte continuam acessíveis. Metadados `sourceCheckedAt` comprovam
 conferência técnica, sem fingir aprovação humana. Ver [revisão e limites](validation/PR-021-revisao.md).
+
+
+## Central interna — 06/12/2026
+
+Branch local `feature/central-notificacoes`, independente da branch de leituras.
+PRD-015 preparado antes do código; sino e central com resultados reais de Quiz,
+leitura individual/em lote e recibos AsyncStorage implementados.
+Validate aprovado: 131 Jest + oito Python; Doctor 20/20. Maestro e aceite
+visual/nativo não executados neste incremento.
+[Resultados e limites](validation/PRD-015-central-validacao.md).
+
+## Leituras de notícias — 06/12/2026
+
+Regra de Ana: criar sempre branch separada para implementação, a partir da main
+atualizada. Esta entrega está em `feature/leitura-noticias`, base `a2c2535`.
+`ArticleReadAction` registra somente notícias reais após ação explícita; o Perfil
+mostra o total salvo. Abrir notícia/fonte não registra leitura; não há XP.
+`LocalProgressRepository.load()` lê tentativas e IDs de leitura juntos, preservando
+o schema v1. Leituras sobrevivem à limpeza de quizzes e não são geradas por demos.
+Ver [contrato, testes e limites](validation/PRD-013-016-leituras.md).
