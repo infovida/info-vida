@@ -31,6 +31,7 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             app.json
+            .github/workflows/e2e-android.yml
       - run: npm ci
       - name: Set up Android SDK tools
         uses: android-actions/setup-android@v4
@@ -61,7 +62,7 @@ jobs:
             cd android
             ./gradlew --version
             # Build only the ABI installed by the x86_64 emulator below.
-            ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --stacktrace --info --console=plain
+            ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --build-cache --stacktrace --info --console=plain
           ) 2>&1 | tee artifacts/maestro/android-build.log
       - name: Install Maestro
         run: curl -fsSL "https://get.maestro.mobile.dev" | bash

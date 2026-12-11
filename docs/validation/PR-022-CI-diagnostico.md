@@ -129,3 +129,31 @@ Não altera Gradle/EAS de distribuição nem elimina passos/asserções do Maest
 O E2E passa a comprovar a arquitetura do emulador; builds de distribuição para
 outros ABIs continuam exigindo validação própria. Não declarar que ARM falhou:
 o log disponível apenas mostra o build ainda ativo nessa etapa.
+
+## Tempos e cache — 11/12/2026
+
+Pedido de Ana: investigar a demora. Medição no head 2370708, sem confundir tempo
+somado de tentativas/reinícios com uma única execução:
+
+| Job/etapa | Tempo |
+| --- | --- |
+| CI 48812445882 (qualidade) | 1min20s |
+| Android 48812445968 (total) | 13min51s |
+| Build Android test binary | 9min46s |
+| Start emulator and run flows | 3min07s |
+
+Ambos aprovados. O gargalo é o build nativo; logs dessa execução mostram
+`Build cache is disabled`. O cache npm teve hit. O cache de arquivos Gradle
+configurado em setup-java não ativa por si só a reutilização de outputs das
+tarefas Gradle. Plano antes do ajuste: habilitar `--build-cache` no assembleRelease
+e incluir o YAML do workflow em cache-dependency-path, gerando uma nova chave
+para a configuração nova e permitindo salvar a primeira base com task outputs.
+Gradle continua validando inputs das tarefas antes de restaurar outputs.
+
+Escopo limitado ao workflow E2E; sem cache de APK como substituto de build/testes,
+sem pular PRs/docs/checks, sem mudanças de runtime ou redução da jornada. Não
+forçar cache em tarefas CMake marcadas não-cacheáveis; não prometer que cache
+elimina recompilação nativa. Mudanças de dependências/configuração e caches frios
+podem manter tempos altos. Caches são imutáveis e têm escopo de branch no GitHub;
+o benefício depende de entradas reutilizáveis já salvas e será medido nos runs
+seguintes, sem anunciar uma meta de tempo não observada.
