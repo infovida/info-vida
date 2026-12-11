@@ -62,3 +62,25 @@ validar os cinco pacotes novos. O comando de atualização coordenada foi enviad
 a Ana porque shell sem DNS e pacotes ausentes do cache impedem gerar/instalar
 o lockfile real aqui. Atualização de dependências permanece pendente até essa
 execução, seguida de Doctor/validate e E2E remoto.
+
+## Atualização após instalação de Ana
+
+Ana instalou os cinco pacotes indicados. Doctor passou 20/20 no terminal dela e
+foi confirmado novamente pelo agente com rede. Manifesto e lockfile foram
+atualizados juntos; React Native foi fixado exatamente em 0.88.2, conservando
+a política Expo anterior (npm inicialmente tinha salvo ^0.88.2).
+
+Uma instalação limpa `npm ci --no-audit --no-fund` também passou: 1317 pacotes,
+sem links de dependências compartilhadas nesta cópia. O ENOTDIR da tentativa
+anterior veio do setup local com links criado pelo agente; node_modules foi
+preservado em /tmp e substituído por instalação normal. Não era falha do app.
+
+Validate com pacotes novos passou: 140 Jest/24 suítes, oito Python, lint e
+TypeScript. Cobertura global: 87,12% statements, 82,63% branches, 86,96%
+functions, 90,81% lines. YAML de CI/Android/smoke parseado e diff sem erros.
+As mensagens de depreciação/auditoria do npm não foram a causa dos dois jobs;
+não foi aplicado audit fix --force nem feita uma atualização de segurança em lote.
+
+Esta seção substitui a pendência de atualização local descrita acima. O resultado
+Android do novo head deve ser conferido após o push; correção do YAML não prova
+Maestro aprovado. Nenhum merge/publicação foi executado.
