@@ -35,7 +35,7 @@ export interface ProgressRepository {
 export interface AppNotification {
   id: string; type: 'achievement' | 'information' | 'reminder'; title: string;
   message: string; createdAt: string; readAt?: string; isDemo: boolean;
-  target?: { kind: 'article' | 'achievement' | 'reminder'; id: string };
+  target?: { kind: 'article' | 'achievement' | 'reminder' | 'quiz'; id: string };
 }
 export interface NotificationRepository {
   list(): Promise<readonly AppNotification[]>;

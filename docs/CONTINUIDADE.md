@@ -58,14 +58,13 @@ conclusões antigas sobre PRs/checks como consulta atual ao GitHub.
 | Lembretes | CRUD completo, formulário modal, contadores, marcação/desfazer do dia, persistência local (`AsyncStorage`) e agendamento local (30 min antes e na hora) | `src/features/reminders/`, `src/domain/reminders.ts`, `app/(tabs)/reminders.tsx`, `app/reminders/editor.tsx`, PRDs 010/011 | Comprovação de alarmes em background em build nativa/aparelho Android, Maestro e revisão visual/TalkBack |
 | Emergência | Contatos/discador, erro junto ao contato e tópicos com conteúdo pendente protegido | `src/features/emergency/`, `src/services/emergencyDialer.ts`, PRD-012 | Aprovação de alertas/procedimentos, validação nativa e visual |
 | Perfil/recompensas | Perfil local sem senha (`AsyncStorage`), alternância visitante/perfil, nível/XP, métricas e histórico de Quiz, sequência civil e `Sobre o InfoVida` | `src/features/profile/`, `src/domain/profile.ts`, `src/domain/activity.ts`, `app/(tabs)/profile.tsx`, PRDs 013/014 | Tela de Recompensas/conquistas (`PRD-014`), leituras marcadas e validação nativa Android |
-| Notificações | Interface de repositório e especificação | `src/services/contracts.ts`, PRD-015 | Central interna, persistência e serviço de notificações nativas |
+| Notificações | Central interna de atividades reais do Quiz, sino e recibos persistidos | `src/features/notifications/`, PRD-015 | Aceite visual/nativo e futuras origens |
 
 As rotas devem continuar pequenas. `FoundationScreen` atende somente as áreas
 provisórias; substituir cada entrada pelo fluxo próprio ao implementá-lo, sem
 reescrever as áreas que já funcionam. `useAsyncResource` compartilha carregamento,
 erro e repetição; há adapters concretos para notícias e lembretes (AsyncStorage), além de
-agendamento local por `expo-notifications`. Progresso e central interna de
-notificações continuam sem persistência implementada.
+agendamento local por `expo-notifications`. Progresso do Quiz e recibos da central interna também têm adapters AsyncStorage concretos.
 
 ### Cuidados técnicos já encontrados
 
@@ -73,7 +72,7 @@ notificações continuam sem persistência implementada.
   interna de contraste já causou um quadrado em volta do chip selecionado;
   preservar `overflow: hidden` e a correção ao criar novos gradientes.
 - `QuizSessionProvider` mantém até 20 sessões **em memória**; reinício perde dados.
-  Não presumir que `QuizAttempt`/`ProgressRepository` já estão conectados.
+  Tentativas concluídas reais são persistidas no repositório de progresso; sessões em andamento continuam em memória.
 - Sessões congelam perguntas/versão; IDs e reducer impedem respostas/avanços
   duplicados. Preservar confirmação para X, Voltar e troca de abas.
 - Conferir a API instalada do Expo Router antes de alterar a proteção de saída.
@@ -261,3 +260,13 @@ Main `8378a94` incorporada à branch; índice completo e estado do Perfil preser
 Conteúdo clínico não revisado sai do runtime para rascunho editorial; contatos
 conferidos por fonte continuam acessíveis. Metadados `sourceCheckedAt` comprovam
 conferência técnica, sem fingir aprovação humana. Ver [revisão e limites](validation/PR-021-revisao.md).
+
+
+## Central interna — 06/12/2026
+
+Branch local `feature/central-notificacoes`, independente da branch de leituras.
+PRD-015 preparado antes do código; sino e central com resultados reais de Quiz,
+leitura individual/em lote e recibos AsyncStorage implementados.
+Validate aprovado: 131 Jest + oito Python; Doctor 20/20. Maestro e aceite
+visual/nativo não executados neste incremento.
+[Resultados e limites](validation/PRD-015-central-validacao.md).

@@ -45,12 +45,12 @@ descrevem os limites; a existência de uma aba provisória não significa que se
 | [PRD-012 — Emergência e acesso a contatos](parcialmente-implementados/PRD-012-emergencia.md) — parcialmente-implementados | Contatos/discador, recuperação de erro, estrutura visual e tópicos expansíveis entregues no PR #21. | Alertas/procedimentos clínicos aguardam revisão e não são exibidos; aceite visual/nativo pendente. |
 | [PRD-013 — Perfil, atividade e informações do projeto](parcialmente-implementados/PRD-013-perfil.md) — parcialmente-implementados | Perfil local sem senha/servidor (`AsyncStorage`), alternância visitante/perfil, métricas de Quiz (XP, nível, total, taxa de acertos, melhor nota, sequência, desempenho por categoria, histórico recente), limpeza confirmada e `Sobre o InfoVida` entregues. | Faltam conquistas/recompensas (`PRD-014`), leituras marcadas e validação nativa Android/TalkBack/Maestro. |
 | [PRD-014 — Recompensas, nível e conquistas](nao-implementados/PRD-014-recompensas.md) — nao-implementados | Tela, catálogo e integração com histórico ainda pendentes. | Regras de XP, nível e conquistas são propostas a confirmar. |
-| [PRD-015 — Central de notificações dentro do app](nao-implementados/PRD-015-notificacoes.md) — nao-implementados | Central interna, armazenamento e integração próprios ainda pendentes; lembretes já possuem serviço de agendamento local separado. | Consulte os limites do documento. |
+| [PRD-015 — Central de notificações dentro do app](parcialmente-implementados/PRD-015-notificacoes.md) — parcialmente-implementados | Central modal, sino, avisos de Quiz e recibos locais implementados; alertas de lembretes são um recurso separado. | Consulte os limites do documento. |
 | [PRD-016 — Notícias reais gratuitas](parcialmente-implementados/PRD-016-noticias-reais-curadoria.md) — parcialmente-implementados | Feed, detalhe, leitura externa, 12 referências, catálogo remoto, cache e processo de atualização implementados. | Revisão editorial humana e validação Android/TalkBack/fontScale/Maestro pendentes. |
 
 A pasta `implementados/` contém a análise e as entregas 003–006 no escopo atual.
 `parcialmente-implementados/` contém estabilização, quiz, lembretes, Emergência, perfil local e notícias reais (002, 007–013, 016).
-`nao-implementados/` contém os fluxos 014 e 015; alguns já têm domínio ou apresentação provisória.
+`nao-implementados/` contém o fluxo 014; alguns já têm domínio ou apresentação provisória.
 
 ## Índice e rastreabilidade
 
@@ -68,7 +68,7 @@ A pasta `implementados/` contém a análise e as entregas 003–006 no escopo at
 | [PRD-012 — Emergência](parcialmente-implementados/PRD-012-emergencia.md) | Emergency.tsx | app/(tabs)/emergency.tsx |
 | [PRD-013 — Perfil](parcialmente-implementados/PRD-013-perfil.md) | Profile.tsx | app/(tabs)/profile.tsx |
 | [PRD-014 — Recompensas](nao-implementados/PRD-014-recompensas.md) | Rewards.tsx | app/rewards.tsx |
-| [PRD-015 — Notificações](nao-implementados/PRD-015-notificacoes.md) | Notifications.tsx | app/notifications.tsx (modal) |
+| [PRD-015 — Notificações](parcialmente-implementados/PRD-015-notificacoes.md) | Notifications.tsx | app/notifications.tsx (modal) |
 
 Calendário de sequência, barra inferior, mensagens, confirmações e cards são
 componentes compartilhados, não novas abas. Entrar/Criar Conta, edição de perfil
@@ -118,7 +118,7 @@ PRDs 005/006: feed fictício e leitura implementados, com
 PRD-007/008/009 e PRD-013: catálogo educativo de literacia em saúde (`literacy-v1`, não-clínico) conectado à persistência local idempotente de tentativas (`infovida.progress.v1`) e ao Perfil local sem senha/servidor (`infovida.profile.v1`), com XP, nível, sequência, desempenho por categoria e histórico recente. Catálogo demo (`demo-v1`) permanece isolado sem gerar progresso, e perguntas clínicas aguardam revisão humana. Consulte a [validação do quiz demo](../validation/PRD-007-009-demo-validacao.md) e a [validação de Perfil e Quiz pontuado](../validation/PRD-013-perfil-validacao.md).
 PRDs 010/011: CRUD de lembretes, formulário modal, persistência local (`AsyncStorage` não criptografado) e agendamento de notificações locais (30 min antes e na hora) implementados; comprovação em build nativa/aparelho Android e Maestro permanecem pendentes. Consulte a
 [validação de lembretes](../validation/PRD-010-011-validacao.md).
-PRD-012: parcialmente implementado no PR #21, com contatos e conteúdo pendente protegido. PRDs 014 e 015: ainda não implementados como fluxos completos.
+PRD-012: parcialmente implementado no PR #21, com contatos e conteúdo pendente protegido. PRD-014: ainda não implementado como fluxo completo. PRD-015: central interna implementada para atividades reais de Quiz; demais origens e aceite nativo pendentes.
 
 ## Notícias reais — implementação em andamento
 
@@ -127,3 +127,13 @@ PRD-012: parcialmente implementado no PR #21, com contatos e conteúdo pendente 
 Em 30/11/2026, o PRD-016 recebeu coletor diário de candidatas RSS, workflow sem publicação automática, testes do coletor e roteiro Android. O workflow já está na main; execução efetiva do cron ainda precisa ser comprovada. Revisão editorial e aceite nativo continuam pendentes; veja [validação do incremento](../validation/PRD-016-coleta-diaria.md).
 
 Entrega de código autorizada em 01/12/2026 na branch `feature/noticias-reais`, com [descrição detalhada](../validation/PRD-016-entrega-github.md). Avaliação inicial positiva pelo QR code, mantendo pendências editoriais/nativas do PRD-016 e comprovação de execução do cron já integrado à branch padrão.
+
+
+## Central interna — 06/12/2026
+
+Branch local `feature/central-notificacoes`, independente da branch de leituras.
+PRD-015 preparado antes do código; sino e central com resultados reais de Quiz,
+leitura individual/em lote e recibos AsyncStorage implementados.
+Validate aprovado: 131 Jest + oito Python; Doctor 20/20. Maestro e aceite
+visual/nativo não executados neste incremento.
+[Resultados e limites](../validation/PRD-015-central-validacao.md).

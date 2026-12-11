@@ -22,7 +22,8 @@ As orientações para agentes estão em [AGENTS.md](AGENTS.md).
 | Lembretes | CRUD de lembretes de medicamentos, contadores (`Total`, `Ativos`, `Tomados hoje`), marcação diária, persistência local e alertas (30 min antes e na hora) |
 | Perfil | Perfil local (`AsyncStorage`, nome/apelido e avatar sem senha/servidor), alternância com modo visitante, nível/XP, métricas e histórico de Quiz, sequência civil e `Sobre o InfoVida` |
 | Emergência | Contatos/discador e estrutura visual; alertas e primeiros socorros aguardam revisão, sem instruções clínicas não aprovadas |
-| Recompensas e central de notificações | Especificadas em PRDs, ainda sem telas funcionais |
+| Notificações internas | Central modal com resultados reais de Quiz, contador e leitura individual/em lote persistida |
+| Recompensas | Especificadas em PRD, ainda sem tela funcional |
 
 O Quiz ativo utiliza um catálogo educativo não-clínico de literacia informacional em saúde (`literacy-v1`), salvando localmente as tentativas concluídas e o XP (`10 XP` por acerto) em `AsyncStorage` (`infovida.progress.v1`, não criptografado); o catálogo demo (`demo-v1`) permanece isolado para regressão sem gerar XP, e questões clínicas aguardam revisão humana. Aberturas de notícias reais não geram XP nem progresso.
 O Perfil (`infovida.profile.v1`) permite identificar nome/apelido e avatar diretamente no celular sem login/senha ou envio a servidor, podendo alternar com o modo visitante sem apagar os dados locais. Os lembretes também são salvos localmente no aparelho (`AsyncStorage`, não criptografado) e agendam
@@ -188,3 +189,13 @@ O [JSON público](https://raw.githubusercontent.com/infovida/info-vida/news-cata
 A revisão humana da seleção está explicitamente pendente; conferência de origem não é validação clínica. A revisão em Android/TalkBack/fontScale nativo e o E2E também permanecem pendentes. Lint, TypeScript, 92 testes, Doctor 20/20 e bundles Android/web passaram em 26/11/2026; há capturas e jornada web documentadas.
 
 A descoberta de notícias agora tem [rotina diária para revisão](content/news/README.md#coleta-diária-para-revisão--30112026), preparada para 06h17 de Brasília. Gera candidatas de RSS e não publica sem revisão. Exige Python 3.12+ apenas nas ferramentas de coleta/testes (`npm run news:test-importer`, incluído em validate); o app Android não ganha essa dependência. O workflow já está integrado à `main`; a execução efetiva do agendamento ainda precisa ser comprovada. Veja o [roteiro Android](docs/validation/PRD-016-android-checklist.md).
+
+
+## Central interna — 06/12/2026
+
+Branch local `feature/central-notificacoes`, independente da branch de leituras.
+PRD-015 preparado antes do código; sino e central com resultados reais de Quiz,
+leitura individual/em lote e recibos AsyncStorage implementados.
+Validate aprovado: 131 Jest + oito Python; Doctor 20/20. Maestro e aceite
+visual/nativo não executados neste incremento.
+[Resultados e limites](docs/validation/PRD-015-central-validacao.md).

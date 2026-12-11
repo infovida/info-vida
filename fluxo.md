@@ -84,7 +84,7 @@ sessão/resultado do quiz usam o shell compartilhado de navegação.
 | Emergência | Aba provisória | Contatos/discador, alertas e accordions ainda fora da main |
 | Perfil | Aba provisória de visitante | Identidade, métricas e Sobre propostos no PR #17 |
 | Recompensas | PRD e regras propostas | Sem tela, catálogo de conquistas ou integração |
-| Central de notificações | PRD e contrato | Sem painel funcional nem persistência de lidos |
+| Central de notificações | Painel modal, sino e resultados reais de Quiz | Leitura local individual/em lote; aceite Android pendente |
 
 Notificações locais de lembretes **já existem**; a central de notificações interna
 do PRD-015 é outro recurso. Interfaces TypeScript de progresso não significam
@@ -213,3 +213,13 @@ implementar na camada adequada; testar comportamento; executar `npm run validate
 e `npm run doctor` separadamente; atualizar estado/pendências/validação. Não reduzir
 checks para dar verde. Exportação Metro não prova APK ou E2E. Commit, push,
 alteração de PR, merge e publicação precisam de autorização no contexto da tarefa.
+
+
+## Central interna — 06/12/2026
+
+Branch local `feature/central-notificacoes`, independente da branch de leituras.
+PRD-015 preparado antes do código; sino e central com resultados reais de Quiz,
+leitura individual/em lote e recibos AsyncStorage implementados.
+Validate aprovado: 131 Jest + oito Python; Doctor 20/20. Maestro e aceite
+visual/nativo não executados neste incremento.
+[Resultados e limites](docs/validation/PRD-015-central-validacao.md).

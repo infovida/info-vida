@@ -77,3 +77,13 @@ appId: com.example.infovida
       text: "30 XP"
     direction: UP
 - assertVisible: "30 XP"
+- tapOn: "Início"
+- tapOn: "Abrir notificações, 1 não lidas"
+- assertVisible: "1 não lidas"
+- tapOn: ".*Quiz concluído.*Não lida.*"
+- assertVisible: "Pontuação salva neste aparelho. Confira suas estatísticas na aba Perfil."
+- tapOn: "Ver meu perfil"
+- tapOn: "Início"
+- tapOn: "Abrir notificações, 0 não lidas"
+- assertVisible: "0 não lidas"
+- tapOn: "Fechar notificações"
