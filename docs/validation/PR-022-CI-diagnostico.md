@@ -84,3 +84,36 @@ não foi aplicado audit fix --force nem feita uma atualização de segurança em
 Esta seção substitui a pendência de atualização local descrita acima. O resultado
 Android do novo head deve ser conferido após o push; correção do YAML não prova
 Maestro aprovado. Nenhum merge/publicação foi executado.
+
+## Segunda execução — qualidade aprovada, build interrompido no Gradle
+
+Head `60f24bd`: [CI 48805587819](https://github.com/infovida/info-vida/actions/runs/48805587819)
+aprovado, incluindo Doctor, lint, TypeScript e testes. O
+[Android 48805587633](https://github.com/infovida/info-vida/actions/runs/48805587633)
+falhou antes de compilar o app, ao resolver
+`org.gradle.toolchains.foojay-resolver-convention:1.0.0`, declarado pelo plugin
+oficial do React Native. Maestro não chegou a instalar/rodar neste head.
+
+O log não contém a causa HTTP detalhada; não é possível afirmar se foi timeout,
+indisponibilidade ou bloqueio do repositório naquela máquina. POM do marcador e
+JAR oficial retornaram HTTP 200 no diagnóstico externo do agente. A versão 1.0.0
+existe e suporta Gradle >=7.6/Java >=17. Não editar node_modules nem substituir
+arbitrariamente a versão do plugin para encobrir falha de resolução.
+
+Plano antes do ajuste: definir Temurin 17 explicitamente (o plugin React Native
+usa jvmToolchain(17)); cache Gradle identificado pelo lockfile; manter build e
+Maestro obrigatórios. Capturar versão Java/Gradle, saída de prebuild e build com
+stacktrace/info em artefatos mesmo quando a compilação falhar. Sem continue-on-
+error, sleeps ou retries indiscriminados. A configuração anterior usava o Java
+implícito do ubuntu-latest (imagem ubuntu-26.04 na execução inspecionada).
+
+A tentativa de reexecutar apenas o job falho pela conexão GitHub retornou 403.
+O ajuste de workflow será enviado por Git à mesma branch para nova execução.
+
+Probe isolado com Gradle 9.4.1, repositórios na mesma ordem e plugin 1.0.0:
+`gradle help --no-daemon --stacktrace --info` passou (BUILD SUCCESSFUL, 37s).
+Usou Java 25 local, portanto não há evidência de que o Java implícito tenha
+causado a falha; fixar Java 17 melhora reprodutibilidade e fornece o toolchain
+exigido pelo React Native. O teste isolado não compila APK nem substitui E2E.
+Workflow parseado com js-yaml, script extraído conferido por bash -n e diff
+sem erros. Código do app e dependências não foram modificados nesta rodada.
