@@ -60,7 +60,8 @@ jobs:
           (
             cd android
             ./gradlew --version
-            ./gradlew assembleRelease --stacktrace --info --console=plain
+            # Build only the ABI installed by the x86_64 emulator below.
+            ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --stacktrace --info --console=plain
           ) 2>&1 | tee artifacts/maestro/android-build.log
       - name: Install Maestro
         run: curl -fsSL "https://get.maestro.mobile.dev" | bash

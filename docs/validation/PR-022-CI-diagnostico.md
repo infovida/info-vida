@@ -117,3 +117,15 @@ causado a falha; fixar Java 17 melhora reprodutibilidade e fornece o toolchain
 exigido pelo React Native. O teste isolado não compila APK nem substitui E2E.
 Workflow parseado com js-yaml, script extraído conferido por bash -n e diff
 sem erros. Código do app e dependências não foram modificados nesta rodada.
+
+## Escopo do binário E2E
+
+A execução `48808190508` superou a resolução do plugin; logs mostram compilação
+C/C++ de módulos nativos, inclusive arm64-v8a e armeabi-v7a. O job de teste usa
+somente um emulador x86_64. Plano: passar `-PreactNativeArchitectures=x86_64`
+apenas ao assembleRelease deste workflow, para produzir o binário da arquitetura
+que será instalada/testada. Propriedade confirmada no plugin React Native.
+Não altera Gradle/EAS de distribuição nem elimina passos/asserções do Maestro.
+O E2E passa a comprovar a arquitetura do emulador; builds de distribuição para
+outros ABIs continuam exigindo validação própria. Não declarar que ARM falhou:
+o log disponível apenas mostra o build ainda ativo nessa etapa.
