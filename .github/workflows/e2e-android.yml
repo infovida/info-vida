@@ -29,7 +29,7 @@ jobs:
           java-version: '17'
       - name: Cache Gradle build state
         timeout-minutes: 3
-        uses: gradle/actions/setup-gradle@v5
+        uses: gradle/actions/setup-gradle@v6
         with:
           cache-read-only: false
           cache-overwrite-existing: true
