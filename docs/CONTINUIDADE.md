@@ -1,3 +1,10 @@
+> Revisão de 21/12/2026: Recompensas reaplicadas sobre a main atual, com correções e 157 testes aprovados.
+> [Validação atual e limites](validation/PRD-014-revisao-2026-12-21.md).
+
+> Continuação de 11/12/2026: Recompensas contém sete medalhas, detalhes e
+> resumo no Perfil sobre a base integrada de notificações/leituras.
+> [Resultados atuais](validation/PRD-014-recompensas-completo-validacao.md). O bloqueio de publicação de 11/12 está registrado como histórico.
+
 > Integração de 11/12/2026: esta branch combina central interna e leituras reais.
 > [Escopo, teste integrado e validação](validation/INTEGRACAO-NOTIFICACOES-LEITURAS-2026-12-11.md).
 > As referências abaixo a branches independentes e contagens antigas são históricas.
@@ -61,7 +68,7 @@ conclusões antigas sobre PRs/checks como consulta atual ao GitHub.
 | Quiz | Seis categorias, 18 perguntas educativas de literacia (`literacy-v1`), sorteio até cinco, resposta única, explicação, resultado com XP, gravação idempotente local e isolamento do catálogo demo (`demo-v1`) | `src/features/quiz/`, `src/domain/quiz.ts`, `src/domain/quizSession.ts`, `app/quiz/` | Catálogo clínico de saúde revisado por humanos e integração com conquistas |
 | Lembretes | CRUD completo, formulário modal, contadores, marcação/desfazer do dia, persistência local (`AsyncStorage`) e agendamento local (30 min antes e na hora) | `src/features/reminders/`, `src/domain/reminders.ts`, `app/(tabs)/reminders.tsx`, `app/reminders/editor.tsx`, PRDs 010/011 | Comprovação de alarmes em background em build nativa/aparelho Android, Maestro e revisão visual/TalkBack |
 | Emergência | Contatos/discador, erro junto ao contato e tópicos com conteúdo pendente protegido | `src/features/emergency/`, `src/services/emergencyDialer.ts`, PRD-012 | Aprovação de alertas/procedimentos, validação nativa e visual |
-| Perfil/recompensas | Perfil local sem senha (`AsyncStorage`), alternância visitante/perfil, nível/XP, métricas e histórico de Quiz, sequência civil e `Sobre o InfoVida` | `src/features/profile/`, `src/domain/profile.ts`, `src/domain/activity.ts`, `app/(tabs)/profile.tsx`, PRDs 013/014 | Tela de Recompensas/conquistas (`PRD-014`), temas favoritos e validação nativa Android |
+| Perfil/recompensas | Perfil local sem senha (`AsyncStorage`), alternância visitante/perfil, nível/XP, métricas e histórico de Quiz, sequência civil e `Sobre o InfoVida` | `src/features/profile/`, `src/domain/profile.ts`, `src/domain/activity.ts`, `app/(tabs)/profile.tsx`, PRDs 013/014 | Aceite nativo das sete conquistas/Recompensas (`PRD-014`), temas favoritos e validação Android |
 | Notificações | Central interna de atividades reais do Quiz, sino e recibos persistidos | `src/features/notifications/`, PRD-015 | Aceite visual/nativo e futuras origens |
 
 As rotas devem continuar pequenas. `FoundationScreen` atende somente as áreas

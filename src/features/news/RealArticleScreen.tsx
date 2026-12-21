@@ -62,12 +62,14 @@ export function RealArticleScreen({ id }: { id: string }) {
             </View>
             <ArticleReadAction key={item.id} articleId={item.id} verifyAvailable={async () => {
               const latest = await store.read();
-              if (!latest.catalogue.items.some(value => value.id === item.id && value.kind === 'real-news')
+              const current = latest.catalogue.items.find(value => value.id === item.id && value.kind === 'real-news');
+              if (!current
                 || latest.catalogue.withdrawnIds.includes(item.id)) {
                 await lookup(item.id);
                 retry();
                 throw new Error('Esta notícia não está mais disponível para registrar leitura.');
               }
+              return current.categoryId;
             }} />
             <Text style={styles.meta}>{item.attribution}</Text>
             <Text style={styles.notice}>Conteúdo informativo. Não substitui atendimento profissional.</Text>

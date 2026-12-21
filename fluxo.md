@@ -1,3 +1,7 @@
+> Continuação de 11/12/2026: Recompensas contém sete medalhas, detalhes e
+> resumo no Perfil sobre a base integrada de notificações/leituras.
+> [Resultados atuais](docs/validation/PRD-014-recompensas-completo-validacao.md). Publicação bloqueada por GitHub HTTP 403.
+
 > Integração de 11/12/2026: esta branch combina central interna e leituras reais.
 > [Escopo, teste integrado e validação](docs/validation/INTEGRACAO-NOTIFICACOES-LEITURAS-2026-12-11.md).
 > As referências abaixo a branches independentes e contagens antigas são históricas.

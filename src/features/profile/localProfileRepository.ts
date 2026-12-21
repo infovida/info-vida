@@ -1,3 +1,5 @@
+import type { RealNewsCategory } from '../../domain/news';
+import { localDate } from '../../domain/reminders';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import {
@@ -8,6 +10,7 @@ import {
   encodeProfileState,
   encodeProgressDocument,
   isQuizAttempt,
+  isArticleReadRecord,
   validateProfileName,
   isValidAvatarId,
   type ProfileAvatarId,
@@ -167,6 +170,7 @@ export function createLocalProgressRepository(
         return;
       }
       const updated = {
+        ...doc,
         attempts: [...doc.attempts, {
           ...attempt,
           questionIds: [...attempt.questionIds],
@@ -182,16 +186,22 @@ export function createLocalProgressRepository(
       }
     }),
 
-    markArticleRead: (articleId: string) => enqueue(async () => {
+    markArticleRead: (articleId: string, categoryId?: RealNewsCategory) => enqueue(async () => {
       const trimmed = articleId.trim();
       if (!trimmed || trimmed.startsWith('demo-')) {
         throw new Error('Artigo inválido para registro de leitura.');
       }
       const doc = await readProgressValidated(storage, storageKey);
       if (doc.readArticleIds.includes(trimmed)) return;
+      const now = new Date();
+      const record = categoryId === undefined ? undefined : {
+        articleId: trimmed, categoryId, readAt: now.toISOString(), readLocalDate: localDate(now),
+      };
+      if (record && !isArticleReadRecord(record)) throw new Error('Metadados de leitura inválidos.');
       const payload = encodeProgressDocument({
-        attempts: doc.attempts,
+        ...doc,
         readArticleIds: [...doc.readArticleIds, trimmed],
+        ...(record ? { articleReads: [...(doc.articleReads ?? []), record] } : {}),
       });
       try {
         await storage.setItem(storageKey, payload);
@@ -203,6 +213,7 @@ export function createLocalProgressRepository(
     clearAttempts: () => enqueue(async () => {
       const doc = await readProgressValidated(storage, storageKey);
       const payload = encodeProgressDocument({
+        ...doc,
         attempts: [],
         readArticleIds: doc.readArticleIds,
       });

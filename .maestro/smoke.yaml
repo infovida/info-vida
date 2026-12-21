@@ -106,3 +106,22 @@ appId: com.example.infovida
 - tapOn: "Abrir notificações, 0 não lidas"
 - assertVisible: "0 não lidas"
 - tapOn: "Fechar notificações"
+- tapOn: "Perfil"
+- scrollUntilVisible:
+    element:
+      text: "Ver Recompensas"
+    direction: DOWN
+- tapOn: "Ver Recompensas"
+- assertVisible: "30 XP Total"
+- assertVisible: "2 de 7 conquistas"
+- scrollUntilVisible:
+    element:
+      text: "Detalhes: Primeiros Passos"
+    direction: DOWN
+- tapOn: "Detalhes: Primeiros Passos"
+- assertVisible: "Conquistada em.*"
+- scrollUntilVisible:
+    element:
+      text: "Voltar ao Perfil"
+    direction: UP
+- tapOn: "Voltar ao Perfil"

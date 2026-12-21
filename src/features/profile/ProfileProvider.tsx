@@ -1,6 +1,7 @@
+import type { RealNewsCategory } from '../../domain/news';
 import { createContext, useCallback, useContext, useEffect, useState, type PropsWithChildren } from 'react';
 
-import { defaultProfileState, type ProfileAvatarId, type ProfileSessionMode, type ProfileState } from '../../domain/profile';
+import { defaultProfileState, type ArticleReadRecord, type ProfileAvatarId, type ProfileSessionMode, type ProfileState } from '../../domain/profile';
 import type { QuizAttempt } from '../../services/contracts';
 import {
   defaultProfileRepository,
@@ -17,12 +18,13 @@ export interface ProfileContextValue {
   readonly profileState: ProfileState;
   readonly attempts: readonly QuizAttempt[];
   readonly readArticleIds: readonly string[];
+  readonly articleReads: readonly ArticleReadRecord[];
   reload: () => Promise<void>;
   saveIdentity: (input: { name: string; avatarId: ProfileAvatarId }) => Promise<ProfileState>;
   setSessionMode: (mode: ProfileSessionMode) => Promise<ProfileState>;
   recordQuizAttempt: (attempt: QuizAttempt) => Promise<void>;
   clearQuizHistory: () => Promise<void>;
-  markArticleRead: (articleId: string) => Promise<void>;
+  markArticleRead: (articleId: string, categoryId?: RealNewsCategory) => Promise<void>;
 }
 
 const ProfileContext = createContext<ProfileContextValue | null>(null);
@@ -39,6 +41,7 @@ export function ProfileProvider({
   const [errorMessage, setErrorMessage] = useState<string>();
   const [profileState, setProfileState] = useState<ProfileState>(defaultProfileState);
   const [attempts, setAttempts] = useState<readonly QuizAttempt[]>([]);
+  const [articleReads, setArticleReads] = useState<readonly ArticleReadRecord[]>([]);
   const [readArticleIds, setReadArticleIds] = useState<readonly string[]>([]);
 
   useEffect(() => {
@@ -49,6 +52,7 @@ export function ProfileProvider({
         setProfileState(loadedProfile);
         setAttempts(loadedProgress.attempts);
         setReadArticleIds(loadedProgress.readArticleIds);
+        setArticleReads(loadedProgress.articleReads ?? []);
         setErrorMessage(undefined);
         setStatus('ready');
       })
@@ -73,6 +77,7 @@ export function ProfileProvider({
       setProfileState(loadedProfile);
       setAttempts(loadedProgress.attempts);
       setReadArticleIds(loadedProgress.readArticleIds);
+      setArticleReads(loadedProgress.articleReads ?? []);
       setStatus('ready');
     } catch (err) {
       setStatus('error');
@@ -97,14 +102,16 @@ export function ProfileProvider({
     const updated = await progressRepository.load();
     setAttempts(updated.attempts);
     setReadArticleIds(updated.readArticleIds);
+    setArticleReads(updated.articleReads ?? []);
     setStatus(current => (current === 'loading' ? 'ready' : current));
   }, [progressRepository]);
 
-  const markArticleRead = useCallback(async (articleId: string) => {
-    await progressRepository.markArticleRead(articleId);
+  const markArticleRead = useCallback(async (articleId: string, categoryId?: RealNewsCategory) => {
+    await progressRepository.markArticleRead(articleId, categoryId);
     const updated = await progressRepository.load();
     setAttempts(updated.attempts);
     setReadArticleIds(updated.readArticleIds);
+    setArticleReads(updated.articleReads ?? []);
   }, [progressRepository]);
 
   const clearQuizHistory = useCallback(async () => {
@@ -112,6 +119,7 @@ export function ProfileProvider({
     const updated = await progressRepository.load();
     setAttempts(updated.attempts);
     setReadArticleIds(updated.readArticleIds);
+    setArticleReads(updated.articleReads ?? []);
   }, [progressRepository]);
 
   return (
@@ -122,6 +130,7 @@ export function ProfileProvider({
         profileState,
         attempts,
         readArticleIds,
+        articleReads,
         reload,
         saveIdentity,
         setSessionMode,

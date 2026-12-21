@@ -1,3 +1,9 @@
+> Revisão de 21/12/2026: Recompensas reaplicadas sobre a main atual, com correções e 157 testes aprovados.
+> [Validação atual e limites](docs/validation/PRD-014-revisao-2026-12-21.md).
+
+> Recompensas — continuação de 11/12/2026: sete critérios educativos conectados ao
+> histórico real e resumo no Perfil. [Validação](docs/validation/PRD-014-recompensas-completo-validacao.md).
+
 > Integração de 11/12/2026: esta branch combina central interna e leituras reais.
 > [Escopo, teste integrado e validação](docs/validation/INTEGRACAO-NOTIFICACOES-LEITURAS-2026-12-11.md).
 > As referências abaixo a branches independentes e contagens antigas são históricas.
@@ -27,7 +33,7 @@ As orientações para agentes estão em [AGENTS.md](AGENTS.md).
 | Perfil | Perfil local (`AsyncStorage`, nome/apelido e avatar sem senha/servidor), alternância com modo visitante, nível/XP, métricas e histórico de Quiz, sequência civil, total de notícias marcadas como lidas e `Sobre o InfoVida` |
 | Emergência | Contatos/discador e estrutura visual; alertas e primeiros socorros aguardam revisão, sem instruções clínicas não aprovadas |
 | Notificações internas | Central modal com resultados reais de Quiz, contador e leitura individual/em lote persistida |
-| Recompensas | Especificadas em PRD, ainda sem tela funcional |
+| Recompensas | Tela funcional com XP/nível/sequência, sete medalhas educativas, requisitos/progresso/datas e resumo compartilhado no Perfil |
 
 O Quiz ativo utiliza um catálogo educativo não-clínico de literacia informacional em saúde (`literacy-v1`), salvando localmente as tentativas concluídas e o XP (`10 XP` por acerto) em `AsyncStorage` (`infovida.progress.v1`, não criptografado); o catálogo demo (`demo-v1`) permanece isolado para regressão sem gerar XP, e questões clínicas aguardam revisão humana. Abrir notícias reais não gera XP nem marcação automática. O botão `Marcar como lida` registra uma leitura declarada uma vez por notícia, sem XP, e o total aparece no Perfil.
 O Perfil (`infovida.profile.v1`) permite identificar nome/apelido e avatar diretamente no celular sem login/senha ou envio a servidor, podendo alternar com o modo visitante sem apagar os dados locais. Os lembretes também são salvos localmente no aparelho (`AsyncStorage`, não criptografado) e agendam
@@ -98,7 +104,7 @@ O [índice de PRDs](docs/prd/README.md) separa os documentos em:
 
 - **Implementados:** análise inicial e entregas 003–006, no escopo descrito.
 - **Parcialmente implementados:** estabilização (002), quiz de literacia com persistência local (007–009), lembretes/formulário (010–011), Emergência (012), perfil local e métricas de quiz (013) e notícias reais (016, pendente revisão editorial humana e validação nativa).
-- **Não implementado na main de base:** fluxo 014 (Recompensas). Central 015 e leituras estão combinadas nesta branch.
+- **Parcialmente implementado:** Recompensas 014, com sete medalhas funcionais e aceite visual/nativo pendente. Central 015 e leituras estão combinadas nesta branch.
 
 Cada PRD registra o que existe, critérios de aceite e pendências. “Implementado”
 não significa produto completo ou aprovação visual final. Catálogo clínico

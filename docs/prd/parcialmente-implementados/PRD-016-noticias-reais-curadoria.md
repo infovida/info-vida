@@ -1,3 +1,8 @@
+> Continuação de 11/12/2026: Recompensas agora compartilha sete critérios com
+> Perfil. Novas marcações de notícias conservam categoria/data para conquistas;
+> leituras legadas não recebem metadados inventados. Nenhum bônus de XP.
+> [Validação](../../validation/PRD-014-recompensas-completo-validacao.md).
+
 > 11/12/2026: leituras e central combinadas em `feature/integracao-notificacoes-leituras`.
 > [Contrato e validação conjunta](../../validation/INTEGRACAO-NOTIFICACOES-LEITURAS-2026-12-11.md).
 
