@@ -16,7 +16,7 @@
     "test:changed": "jest --onlyChanged --watch=false",
     "test:e2e:android": "maestro test .maestro",
     "validate": "npm run news:validate && npm run news:test-importer && npm run ci:test && npm run lint && npm run typecheck && npm run test:coverage",
-    "doctor": "npx expo-doctor",
+    "doctor": "npx --yes expo-doctor@1.21.9",
     "eas:build": "eas build",
     "eas:update": "eas update",
     "news:validate": "node --experimental-strip-types scripts/validate-news-catalogue.mjs",

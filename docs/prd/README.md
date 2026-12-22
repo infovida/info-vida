@@ -1,3 +1,6 @@
+> CI simplificado: qualidade e compatibilidade Expo independentes; Android manual.
+> [Validação e pendências](../validation/CI-SIMPLIFICADO-2026-12-21.md).
+
 > Revisão de 21/12/2026: Recompensas reaplicadas sobre a main atual, com correções e 157 testes aprovados.
 > [Validação atual e limites](../validation/PRD-014-revisao-2026-12-21.md).
 

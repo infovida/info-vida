@@ -126,7 +126,7 @@ npm run validate
 
 **São comandos diferentes:** Doctor verifica compatibilidade Expo e pode precisar
 de rede; `validate` executa validação do catálogo editorial, lint, TypeScript e testes com cobertura mínima global
-de 70%. O CI exige ambos. Use `npm ci` para instalar o lockfile; ao mudar pacotes,
+de 70%. O CI executa ambos em jobs independentes. Use `npm ci` para instalar o lockfile; ao mudar pacotes,
 atualize `package.json` e `package-lock.json` juntos. Consulte
 `npx expo install --check` antes de ajustar dependências do Expo e revise o diff.
 
@@ -165,9 +165,11 @@ visual/TalkBack/fonte ampliada em aparelho permanece pendente de comprovação.
 ## GitHub Actions e builds
 
 - [CI](.github/workflows/ci.yml): em PRs para `main` e pushes em `main`, instala o
-  lockfile e executa Doctor, lint, TypeScript e testes com cobertura.
-- [E2E Android](.github/workflows/e2e-android.yml): compila o app, inicia emulador e
-  executa Maestro; gera diagnósticos quando disponíveis.
+  lockfile e executa qualidade completa e Doctor em dois jobs independentes.
+- [E2E Android](.github/workflows/e2e-android.yml): execução manual durante a
+  estabilização; compila APK, inicia emulador e executa Maestro, preservando artefatos.
+  Exigida pelo processo antes de integrar mudanças nativas/navegação e antes da
+  distribuição. Selecionar a branch e registrar o commit testado. [Guia do CI](docs/CI.md).
 - [Build EAS](.github/workflows/build.yml): workflow manual de build; depende de
   configuração Expo/EAS e do secret `EXPO_TOKEN`. Não publica nas lojas.
 - [Dependabot](.github/dependabot.yml): atualizações semanais, React/react-dom

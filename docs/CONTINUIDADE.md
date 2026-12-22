@@ -1,3 +1,6 @@
+> CI simplificado por autorização da equipe: qualidade e Doctor em jobs independentes;
+> Android manual antes de mudanças nativas/navegação e distribuição. [Guia atual](CI.md).
+
 > Revisão de 21/12/2026: Recompensas reaplicadas sobre a main atual, com correções e 157 testes aprovados.
 > [Validação atual e limites](validation/PRD-014-revisao-2026-12-21.md).
 

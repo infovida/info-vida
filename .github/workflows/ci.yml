@@ -5,6 +5,7 @@ on:
     branches: [main]
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,40 +17,21 @@ concurrency:
 jobs:
   quality:
     name: Quality, types, and tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install locked dependencies
-        id: install
         run: npm ci
-      - name: Check Expo compatibility
-        run: npm run doctor
-      - name: Validate news catalogue
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run news:validate
-      - name: Test daily news discovery
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run news:test-importer
-      - name: Test CI process runner
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run ci:test
-      - name: Lint
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run lint
-      - name: Check TypeScript
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run typecheck
-      - name: Run tests with coverage
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run test:coverage
+      - name: Validate catalogue, CI tooling, lint, types, and coverage
+        run: npm run validate
       - name: Upload coverage report
         uses: actions/upload-artifact@v7
         if: always()
@@ -58,3 +40,18 @@ jobs:
           path: coverage/
           if-no-files-found: warn
           retention-days: 14
+
+  expo:
+    name: Expo SDK compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Check Expo compatibility
+        run: npm run doctor
