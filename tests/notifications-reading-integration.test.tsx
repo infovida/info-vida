@@ -39,7 +39,7 @@ it('mantém leituras, avisos e XP independentes após reiniciar e limpar apenas 
   await testRouter.replace('/home');
   await fireEvent.press(await screen.findByRole('button', { name: 'Abrir notificações, 0 não lidas' }));
   await screen.findByText('Nenhuma notificação por enquanto');
-  expect(decodeProgressDocument(await AsyncStorage.getItem(PROGRESS_STORAGE_KEY))).toEqual({
+  expect(decodeProgressDocument(await AsyncStorage.getItem(PROGRESS_STORAGE_KEY))).toMatchObject({
     attempts: [], readArticleIds: [article.id],
   });
 });

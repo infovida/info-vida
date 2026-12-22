@@ -1,3 +1,4 @@
+import RewardsRoute from '../../app/rewards';
 import TabsLayout from '../../app/(tabs)/_layout';
 import Emergency from '../../app/(tabs)/emergency';
 import Home from '../../app/(tabs)/home';
@@ -14,7 +15,7 @@ import ReminderEditorRoute from '../../app/reminders/editor';
 import NotificationsRoute from '../../app/notifications';
 
 export const appRoutes = {
-  _layout: RootLayout, index: Index, '+not-found': NotFound,
+  _layout: RootLayout, rewards: RewardsRoute, index: Index, '+not-found': NotFound,
   'articles/[id]': ArticleRoute, 'quiz/session': QuizSessionRoute, 'quiz/result/[attemptId]': QuizResultRoute,
   'reminders/editor': ReminderEditorRoute,
   notifications: NotificationsRoute,

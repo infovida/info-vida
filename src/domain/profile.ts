@@ -1,3 +1,4 @@
+import { realNewsCategories, type RealNewsCategory } from './news';
 import { activitySummary, civilDay } from './activity';
 import type { QuizCategory } from './quiz';
 import type { QuizAttempt } from '../services/contracts';
@@ -44,6 +45,7 @@ interface StoredProgressEnvelope {
   version: 1;
   attempts: QuizAttempt[];
   readArticleIds: string[];
+  articleReads?: ArticleReadRecord[];
 }
 
 export function isValidAvatarId(value: unknown): value is ProfileAvatarId {
@@ -165,9 +167,39 @@ export function isQuizAttempt(value: unknown): value is QuizAttempt {
   return true;
 }
 
+export interface ArticleReadRecord {
+  readonly articleId: string;
+  readonly categoryId: RealNewsCategory;
+  readonly readAt: string;
+  readonly readLocalDate: string;
+}
+
+export function isArticleReadRecord(value: unknown): value is ArticleReadRecord {
+  if (!value || typeof value !== 'object') return false;
+  const item = value as Record<string, unknown>;
+  return typeof item.articleId === 'string' && item.articleId.trim() === item.articleId
+    && item.articleId.length > 0 && !item.articleId.startsWith('demo-')
+    && realNewsCategories.includes(item.categoryId as RealNewsCategory)
+    && isIsoTimestamp(item.readAt) && new Date(item.readAt).toISOString() === item.readAt
+    && typeof item.readLocalDate === 'string' && civilDay(item.readLocalDate) !== null;
+}
+
+function validateArticleReads(value: unknown, ids: readonly string[]): ArticleReadRecord[] {
+  if (!Array.isArray(value)) throw new Error('Metadados de leitura inválidos');
+  const seen = new Set<string>();
+  return value.map(item => {
+    if (!isArticleReadRecord(item) || !ids.includes(item.articleId) || seen.has(item.articleId)) {
+      throw new Error('Metadados de leitura inválidos ou duplicados');
+    }
+    seen.add(item.articleId);
+    return { ...item };
+  });
+}
+
 export interface ProgressDocument {
   readonly attempts: readonly QuizAttempt[];
   readonly readArticleIds: readonly string[];
+  readonly articleReads?: readonly ArticleReadRecord[];
 }
 
 export function decodeProgressDocument(raw: string | null): ProgressDocument {
@@ -202,6 +234,7 @@ export function decodeProgressDocument(raw: string | null): ProgressDocument {
   return {
     attempts,
     readArticleIds: [...new Set(doc.readArticleIds as string[])],
+    ...(doc.articleReads === undefined ? {} : { articleReads: validateArticleReads(doc.articleReads, doc.readArticleIds as string[]) }),
   };
 }
 
@@ -222,6 +255,7 @@ export function encodeProgressDocument(doc: ProgressDocument): string {
     version: 1,
     attempts: normalizedAttempts,
     readArticleIds: [...new Set(doc.readArticleIds.filter(id => id.trim().length > 0))],
+    ...(doc.articleReads === undefined ? {} : { articleReads: validateArticleReads(doc.articleReads, doc.readArticleIds) }),
   };
   return JSON.stringify(payload);
 }

@@ -1,8 +1,8 @@
 # PRD-014 — Recompensas, nível e conquistas
 
-**Estado atual:** Não implementado como funcionalidade.
+**Estado atual:** Parcialmente implementado — incremento local de 11/12/2026.
 
-Tela, catálogo e integração com histórico ainda pendentes. Regras de XP, nível e conquistas são propostas a confirmar.
+Tela conectada ao histórico local, XP/nível/sequência, sete medalhas educativas e resumo no Perfil implementados nesta branch. Aceite Android/visual permanece pendente.
 
 Os registros datados abaixo preservam o contexto de cada etapa. O [índice de PRDs](../README.md) consolida o estado atual.
 
@@ -75,3 +75,51 @@ em useEffect de montagem. Recalcular ao focar/depois de alteração persistida.
 
 Jest para cálculo/limiares; RNTL para estado/detalhes; Maestro para consistência
 com histórico de quiz. Pendente: aprovação de regra de XP, catálogo e nomes.
+
+## Incremento de 11/12/2026 — escopo antes do código
+
+Implementar rota Recompensas com acesso pelo Perfil e cinco abas compartilhadas,
+XP/nível/sequência derivados do mesmo histórico persistido do Perfil. Catálogo
+inicial `quiz-achievements-v1`: Primeiros Passos (1 quiz), Mestre do Quiz (25)
+e Perfeccionista (5 quizzes com 100%). São critérios educativos do PRD-003;
+sem bônus de XP. Demais medalhas ficam para incremento posterior, sem cartões
+falsamente conquistados. Datas vêm da primeira tentativa que atinge cada meta,
+com ordenação por instante e desempate por ID. Demos, duplicatas e datas futuras
+não contam. Limpar histórico também remove as conquistas derivadas.
+
+Estados: carregamento, erro com repetir, vazio, medalhas bloqueadas/conquistadas.
+Detalhe expansível acessível com requisito, progresso e data real. Uma coluna
+com fonte ampliada ou largura estreita. Não escrever dados ao abrir a tela.
+
+Aceite: navegação Perfil → Recompensas → Perfil; igualdade de XP/nível;
+persistência após remontagem; primeira data estável; nenhum ganho por demo ou
+reabertura; erro nunca exibido como zero; detalhes acionáveis por toque.
+Testes: Jest para critérios/datas/deduplicação; RNTL para navegação, estados e
+remontagem; jornada Maestro preparada, execução nativa registrada separadamente.
+
+Resultados desta branch: [validação de Recompensas](../../validation/PRD-014-recompensas-validacao.md).
+
+## Continuação autorizada em 11/12/2026 — catálogo completo
+
+Sobre a integração de notificações/leituras, completar os sete critérios do
+PRD-003: Primeiros Passos, Bem Hidratado, Pró-Vacinação, Em Chamas, Mestre do
+Quiz, Explorador e Perfeccionista. Sem conquistas secretas/bônus/estado clínico.
+
+Para Bem Hidratado, persistir categoria e data civil no momento de uma nova
+marcação explícita de notícia real, em metadados opcionais do documento v1.
+IDs legados permanecem lidos, mas sem atribuir categoria/data retroativa. Usar
+cinco notícias únicas de nutrição com metadados válidos; progresso não depende
+de notícia continuar disponível no catálogo. O primeiro dia em que a meta foi
+atingida é a data da medalha. Zerar quizzes conserva leituras e a medalha de
+leituras; texto de confirmação deve explicar essa distinção.
+
+Pró-Vacinação exige rodada da categoria com todas as questões do catálogo ativo
+respondidas e 100%; quiz aleatório ou subconjunto não desbloqueia. Explorador
+exige rodada completa em cada uma das seis categorias. Em Chamas usa sete dias
+civis consecutivos com pelo menos um quiz, sem duplicar datas; medalha não some
+quando a sequência atual é quebrada. Perfil e Recompensas usam o mesmo selector
+e card. Testar migração aditiva, datas, rejeição de metadados inválidos,
+limpeza seletiva, contagem/data compartilhada e persistência após reinício.
+
+Entrega final deste escopo: sete medalhas, catálogo compartilhado e metadados
+históricos de novas leituras implementados. [Validação da continuação](../../validation/PRD-014-recompensas-completo-validacao.md).

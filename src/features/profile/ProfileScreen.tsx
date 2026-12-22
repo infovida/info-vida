@@ -1,3 +1,5 @@
+import { summarizeRewards } from '../../domain/rewards';
+import { AchievementCard } from '../rewards/AchievementCard';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import {
@@ -20,7 +22,6 @@ import { StreakCalendar } from '../../components/StreakCalendar';
 import {
   formatCivilDatePtBr,
   getProfileAvatar,
-  summarizeQuizProgress,
   type ProfileAvatarId,
 } from '../../domain/profile';
 import { useLocalDate } from '../../hooks/useLocalDate';
@@ -114,6 +115,7 @@ export function ProfileScreen({ today: suppliedToday }: { today?: string }) {
     profileState,
     attempts,
     readArticleIds,
+    articleReads,
     reload,
     saveIdentity,
     setSessionMode,
@@ -134,9 +136,8 @@ export function ProfileScreen({ today: suppliedToday }: { today?: string }) {
   const isLocalActive = status === 'ready' && profileState.sessionMode === 'local' && savedProfile !== null;
   const activeAvatar = isLocalActive && savedProfile ? getProfileAvatar(savedProfile.avatarId) : null;
 
-  const summary = status === 'ready'
-    ? summarizeQuizProgress(attempts, literacyQuizCategories, effectiveToday)
-    : null;
+  const rewards = status === 'ready' ? summarizeRewards(attempts, effectiveToday, articleReads, literacyQuizCategories) : null;
+  const summary = rewards;
 
   const handleSaveIdentity = async (input: { name: string; avatarId: ProfileAvatarId }) => {
     setActionError(undefined);
@@ -394,6 +395,13 @@ export function ProfileScreen({ today: suppliedToday }: { today?: string }) {
               )}
             </SurfaceCard>
 
+            {rewards && <SurfaceCard>
+              <Text accessibilityRole="header" style={styles.sectionTitle}>Suas Conquistas</Text>
+              <Text style={styles.bodyText}>{rewards.earnedCount} de {rewards.achievements.length} conquistas</Text>
+              {rewards.achievements.slice(0, 3).map(achievement => <AchievementCard key={achievement.id} achievement={achievement} />)}
+              <GradientButton label="Ver Recompensas" icon="trophy" onPress={() => router.push('/rewards')} />
+            </SurfaceCard>}
+
             <SurfaceCard>
               <View style={styles.sectionHeader}>
                 <AppIcon name="flame" size={22} color={colors.orange} />
@@ -495,7 +503,7 @@ export function ProfileScreen({ today: suppliedToday }: { today?: string }) {
       <ConfirmDialog
         visible={confirmClearVisible}
         title="Zerar histórico de quizzes?"
-        message="Todas as pontuações, contagens e sequências de quiz salvas neste aparelho serão apagadas. Seu nome e avatar serão mantidos."
+        message="As pontuações, sequências e conquistas de quizzes serão apagadas. Seu nome, avatar, leituras e conquistas de leituras serão mantidos."
         confirmLabel="Zerar histórico"
         cancelLabel="Cancelar"
         destructive

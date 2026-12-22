@@ -1,8 +1,6 @@
 name: E2E Android
 
 on:
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -14,13 +12,13 @@ concurrency:
 
 jobs:
   maestro:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - name: Set up Java for Android
         uses: actions/setup-java@v5
@@ -88,10 +86,14 @@ jobs:
           ccache --show-stats | tee artifacts/maestro/ccache-stats.txt
       - name: Install Maestro
         timeout-minutes: 2
+        env:
+          MAESTRO_VERSION: '2.14.0'
+          MAESTRO_CLI_NO_ANALYTICS: '1'
         shell: bash
         run: |
           set -o pipefail
           curl --fail --silent --show-error --location --connect-timeout 15 --max-time 90 "https://get.maestro.mobile.dev" | bash
+          "$HOME/.maestro/bin/maestro" --version
       # Required by android-emulator-runner for accelerated Linux emulators.
       - name: Enable KVM permissions
         run: |

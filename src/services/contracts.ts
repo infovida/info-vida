@@ -1,3 +1,4 @@
+import type { RealNewsCategory } from '../domain/news';
 import type { QuizCategory, QuizQuestion } from '../domain/quiz';
 import type { Reminder } from '../domain/reminders';
 
@@ -30,7 +31,7 @@ export interface ProgressRepository {
   attempts(): Promise<readonly QuizAttempt[]>;
   /** Must be idempotent by attempt.id; demo attempts must not be submitted. */
   complete(attempt: QuizAttempt): Promise<void>;
-  markArticleRead(articleId: string): Promise<void>;
+  markArticleRead(articleId: string, categoryId?: RealNewsCategory): Promise<void>;
 }
 export interface AppNotification {
   id: string; type: 'achievement' | 'information' | 'reminder'; title: string;

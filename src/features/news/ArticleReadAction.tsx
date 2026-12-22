@@ -1,3 +1,4 @@
+import type { RealNewsCategory } from '../../domain/news';
 import { useRef, useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
@@ -9,7 +10,7 @@ import { useOptionalProfile } from '../profile/ProfileProvider';
 
 export function ArticleReadAction({ articleId, verifyAvailable }: {
   articleId: string;
-  verifyAvailable: () => Promise<void>;
+  verifyAvailable: () => Promise<RealNewsCategory>;
 }) {
   const profile = useOptionalProfile();
   const pending = useRef(false);
@@ -30,8 +31,8 @@ export function ArticleReadAction({ articleId, verifyAvailable }: {
     setSaving(true);
     setError(undefined);
     try {
-      await verifyAvailable();
-      await profile.markArticleRead(articleId);
+      const categoryId = await verifyAvailable();
+      await profile.markArticleRead(articleId, categoryId);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Não foi possível registrar esta leitura. Tente novamente.');
     } finally {

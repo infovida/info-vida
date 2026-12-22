@@ -1,3 +1,8 @@
+> Continuação de 11/12/2026: Recompensas agora compartilha sete critérios com
+> Perfil. Novas marcações de notícias conservam categoria/data para conquistas;
+> leituras legadas não recebem metadados inventados. Nenhum bônus de XP.
+> [Validação](../../validation/PRD-014-recompensas-completo-validacao.md).
+
 > 11/12/2026: leituras e central combinadas em `feature/integracao-notificacoes-leituras`.
 > [Contrato e validação conjunta](../../validation/INTEGRACAO-NOTIFICACOES-LEITURAS-2026-12-11.md).
 
@@ -14,13 +19,13 @@ Correção de 06/12/2026 no PR #17: card e calendário compartilham atualizaçã
 data civil na meia-noite/foreground, coberta por regressão. Consulte os
 [ajustes e validação](../../validation/PRS-2026-12-06-ajustes.md).
 
-Identificação local sem senha/servidor (`AsyncStorage`), alternância entre perfil local e modo visitante, métricas reais de Quiz (XP, nível, total concluído, taxa de acertos, melhor nota, sequência civil, desempenho por categoria e histórico recente), total de leituras declaradas, limpeza confirmada do histórico de quizzes e seção institucional `Sobre o InfoVida` implementados. Faltam conquistas/recompensas ([PRD-014](../nao-implementados/PRD-014-recompensas.md)), temas favoritos por leituras e validação visual/TalkBack/`fontScale`/Maestro em aparelho Android.
+Identificação local sem senha/servidor (`AsyncStorage`), alternância entre perfil local e modo visitante, métricas reais de Quiz (XP, nível, total concluído, taxa de acertos, melhor nota, sequência civil, desempenho por categoria e histórico recente), total de leituras declaradas, limpeza confirmada do histórico de quizzes e seção institucional `Sobre o InfoVida` implementados. Faltam conquistas/recompensas ([PRD-014](../parcialmente-implementados/PRD-014-recompensas.md)), temas favoritos por leituras e validação visual/TalkBack/`fontScale`/Maestro em aparelho Android.
 
 Os registros datados abaixo preservam o contexto de cada etapa. O [índice de PRDs](../README.md) consolida o estado atual.
 
 Versão 1 — 27/10/2026. Prioridade P3.
 Origem: `Profile.tsx`; destino `app/(tabs)/profile.tsx`, feature `profile`.
-Dependências: [PRD-003](../implementados/PRD-003-sistema-visual.md), [PRD-014](../nao-implementados/PRD-014-recompensas.md).
+Dependências: [PRD-003](../implementados/PRD-003-sistema-visual.md), [PRD-014](../parcialmente-implementados/PRD-014-recompensas.md).
 
 ## Objetivo e layout
 

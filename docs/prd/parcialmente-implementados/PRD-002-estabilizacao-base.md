@@ -121,3 +121,25 @@ Ana autorizou a execução. PRs 1/2/3 atualizadas/enviadas por SSH; fechamento/c
 ## Conferência documental — 04/12/2026
 
 Validate aprovado (92 Jest + oito Python); Doctor com rede 19/20, por patches de Expo, Notifications e Router pendentes na base. Sem ajuste de dependências ou desativação de checks nesta entrega documental. O resultado 20/20 anterior é histórico. [Evidências e limites](../../validation/DOCS-2026-12-04-alinhamento.md).
+
+## Simplificação autorizada do CI — 21/12/2026
+
+Ana autorizou separar qualidade e compatibilidade Expo, executar Android E2E
+manualmente durante a estabilização e fixar ferramentas. Escopo antes do código:
+qualidade automática em PR/push com npm ci e validate completo; Doctor em job
+automático independente, sem ignorar falhas; workflow Android apenas manual,
+com jornada e artefatos preservados. Node via .nvmrc, Ubuntu 24.04, Maestro
+2.14.0 e Doctor 1.21.9 explícitos. Build EAS mantém execução manual.
+
+Aceite: nenhum continue-on-error ou redução de cobertura; falha Expo não impede
+a execução de qualidade; Android só inicia por workflow_dispatch e deve ser
+executado antes de integrar mudanças nativas/navegação e antes da distribuição.
+Documentar a perda de E2E automático por PR, uso manual no ref correto e limites
+da validação local. Conferir quatro dependências ainda pendentes no Doctor.
+
+Implementação preparada e validate aprovado; [validação atual](../../validation/CI-SIMPLIFICADO-2026-12-21.md). Doctor/dependências e execução remota permanecem pendentes.
+
+Continuação: quatro dependências Expo alinhadas com lockfile gerado pelo npm.
+Faixas/tabela SDK e npm ci dry-run passaram; instalação completa local ficou
+bloqueada por cache transitivo incompleto. Qualidade remota de 878abfb passou,
+mas Doctor e Android precisam de nova execução no head atualizado. Ver registro.
