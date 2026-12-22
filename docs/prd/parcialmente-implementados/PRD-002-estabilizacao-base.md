@@ -138,3 +138,8 @@ Documentar a perda de E2E automático por PR, uso manual no ref correto e limite
 da validação local. Conferir quatro dependências ainda pendentes no Doctor.
 
 Implementação preparada e validate aprovado; [validação atual](../../validation/CI-SIMPLIFICADO-2026-12-21.md). Doctor/dependências e execução remota permanecem pendentes.
+
+Continuação: quatro dependências Expo alinhadas com lockfile gerado pelo npm.
+Faixas/tabela SDK e npm ci dry-run passaram; instalação completa local ficou
+bloqueada por cache transitivo incompleto. Qualidade remota de 878abfb passou,
+mas Doctor e Android precisam de nova execução no head atualizado. Ver registro.

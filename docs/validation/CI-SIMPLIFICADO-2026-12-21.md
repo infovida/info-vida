@@ -47,3 +47,33 @@ e expo-notifications ~58.1.12 falhou com ENOTCACHED. Manifesto e lockfile dessas
 dependências não foram alterados. Só o script doctor mudou em package.json.
 A separação dos jobs não corrige essa incompatibilidade; o job Expo continua
 exigido pela revisão e pode falhar até o alinhamento com rede. Comandos no guia.
+
+## Continuação — alinhamento final das dependências
+
+O run 50941093901 do commit 878abfb confirmou a separação: qualidade passou
+(157 Jest e demais checks) enquanto Expo falhou independentemente nas quatro
+dependências conhecidas. Node de .nvmrc e Ubuntu 24.04 foram exercitados nesse
+run. O E2E do commit anterior 34a2587 passou no run 50938999938, confirmando a
+correção da rolagem. Esse resultado não valida o novo conjunto de dependências.
+
+Localmente, os pacotes/metadados estavam no cache original, mas as variantes de
+resposta de registry e o cache somente leitura impediam o npm de reutilizá-los.
+Foram copiadas respostas JSON sem alterar seu conteúdo para cache temporário
+gravável. npm install --package-lock-only --offline gerou package.json e lock
+com expo 58.1.4, router 58.1.1, dev-client 58.0.23 e notifications 58.1.12.
+Houve atualização de dependências transitivas compatíveis, incluindo módulos
+nativos; nenhuma migração para SDK 59, override ou legacy-peer-deps.
+
+Verificações desta continuação:
+- npm ci --dry-run --offline --ignore-scripts: aprovado, manifesto/lock consistentes.
+- Faixas diretas e tabela bundledNativeModules.json de Expo 58.1.4: sem divergências.
+- Resoluções do lockfile continuam em https://registry.npmjs.org/; nenhum caminho
+  temporário, registry local ou credencial incluído.
+- Instalação completa bloqueada por ENOTCACHED do expo-modules-core 58.2.3.
+  A tentativa de npm ci removeu a instalação anterior deste worktree; rodar
+  npm ci com rede antes de usá-lo. Outros worktrees não foram alterados.
+- Nova execução de validate avançou por catálogo e testes Python, mas parou no
+  lint porque a instalação local estava incompleta (fallback ao ESLint do sistema).
+  Não declarada aprovação de lint/TypeScript/Jest para as dependências novas.
+- Doctor completo e Android manual do novo head permanecem para os próximos
+  runs remotos; resultados anteriores não foram reaproveitados como novos.

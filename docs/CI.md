@@ -42,21 +42,24 @@ via MAESTRO_VERSION e registra --version. Doctor fica em 1.21.9 via script npm,
 com execução não interativa. Atualizações dessas referências exigem revisão.
 As versões principais das Actions existentes permanecem preservadas.
 
-## Dependências Expo pendentes
+## Alinhamento das dependências Expo
 
-No head 34a2587 do PR #30, Doctor exige expo ~58.1.4, expo-router ~58.1.1,
-expo-dev-client ~58.0.23 e expo-notifications ~58.1.12. Só jest-expo foi atualizado.
-Essa falha não é resolvida pela separação dos jobs. Não atualizar pacote/lock à
-mão nem desligar o check. Com rede disponível, na branch do PR:
+Manifesto e lockfile agora usam expo ~58.1.4, expo-router ~58.1.1,
+expo-dev-client ~58.0.23 e expo-notifications ~58.1.12; jest-expo ~58.0.17
+já estava alinhado. SDK 58 e RN 0.88.2 foram preservados. O lockfile foi
+gerado pelo npm usando metadados reais disponíveis em cache, sem edição manual
+de versões, resoluções ou integridades. Todas as origens continuam no registry npm.
 
-```bash
-npm install 'expo@~58.1.4' 'expo-router@~58.1.1' 'expo-dev-client@~58.0.23' 'expo-notifications@~58.1.12'
-npm run doctor
-npm run validate
-```
+O manifesto e o lockfile passaram na conferência de faixas e na comparação com
+bundledNativeModules.json do pacote Expo 58.1.4. npm ci --dry-run também passou.
+A instalação local completa ficou bloqueada por tarball transitivo ausente no
+cache e falta de rede. Isso não equivale a Doctor completo ou testes da nova
+árvore de dependências aprovados. Aguardar ambos os jobs no novo head e executar
+Android manualmente após o alinhamento, pois há atualizações transitivas nativas.
 
-Revisar package.json e package-lock.json e enviar juntos somente após validação.
-Nenhuma migração para SDK 59 está incluída.
+Em um ambiente com rede, usar npm ci, npm run doctor e npm run validate antes
+de continuar o desenvolvimento. Para próximas atualizações, usar expo install
+--check/--fix e revisar o manifesto e o lockfile juntos.
 
 ## Build de distribuição
 
