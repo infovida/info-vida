@@ -119,6 +119,11 @@ appId: com.example.infovida
       text: "Detalhes: Primeiros Passos"
     direction: DOWN
 - tapOn: "Detalhes: Primeiros Passos"
+# O detalhe expande o card; a data pode ficar abaixo da área visível.
+- scrollUntilVisible:
+    element:
+      text: "Conquistada em.*"
+    direction: DOWN
 - assertVisible: "Conquistada em.*"
 - scrollUntilVisible:
     element:
