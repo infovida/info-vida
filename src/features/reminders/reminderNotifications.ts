@@ -199,23 +199,6 @@ function createNativeDriver(storage: KeyValueStorage): NotificationPlatformDrive
       await Linking.openSettings();
     },
     async openBatterySettings() {
-      if (Platform.OS === 'android') {
-        try {
-          // eslint-disable-next-line @typescript-eslint/no-require-imports
-          const IntentLauncher = require('expo-intent-launcher') as typeof import('expo-intent-launcher');
-          await IntentLauncher.startActivityAsync('android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS');
-          return;
-        } catch {
-          try {
-            // eslint-disable-next-line @typescript-eslint/no-require-imports
-            const IntentLauncher = require('expo-intent-launcher') as typeof import('expo-intent-launcher');
-            await IntentLauncher.startActivityAsync('android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS');
-            return;
-          } catch {
-            // Fallback
-          }
-        }
-      }
       await Linking.openSettings();
     },
     async scheduleAlert(spec) {
