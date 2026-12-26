@@ -315,44 +315,41 @@ export function RemindersScreen({ onOpenEditor }: { onOpenEditor?: (id?: string)
                 </Text>
                 <SurfaceCard style={styles.quickAddCard}>
                   <View style={styles.quickAddHeaderRow}>
-                    <View style={styles.quickAddLeftGroup}>
-                      <View style={styles.quickAddIconBox}>
-                        <Text style={styles.quickAddEmoji}>💧</Text>
-                      </View>
-                      <View style={styles.quickAddTitleGroup}>
+                    <View style={styles.quickAddIconBox}>
+                      <Text style={styles.quickAddEmoji}>💧</Text>
+                    </View>
+                    <View style={styles.quickAddTitleGroup}>
+                      <View style={styles.quickAddTitleRow}>
                         <Text style={styles.quickAddTitle}>Água 💧</Text>
                         <View style={styles.quickAddTimePill}>
                           <AppIcon name="clock" color={colors.primary} size={12} active />
                           <Text style={styles.quickAddTimeText}>08:00 • Todos os dias</Text>
                         </View>
                       </View>
-                    </View>
-
-                    <Pressable
-                      accessibilityRole="button"
-                      accessibilityLabel="Adicionar lembrete de água"
-                      accessibilityState={{ disabled: actionsBlocked || quickAddBusy }}
-                      disabled={actionsBlocked || quickAddBusy}
-                      onPress={() => { void handleQuickAddWater(); }}
-                      style={({ pressed }) => [
-                        styles.quickAddBtn,
-                        pressed && styles.pressed,
-                        (actionsBlocked || quickAddBusy) && styles.disabled,
-                      ]}
-                    >
-                      <AppIcon name="plus" color={colors.surface} size={16} active />
-                      <Text style={styles.quickAddBtnText}>
-                        {quickAddBusy ? '…' : 'Adicionar'}
+                      <Text style={styles.quickAddDose}>1 a 2 copos de água</Text>
+                      <Text style={styles.quickAddNotes} numberOfLines={1}>
+                        Beber pelo menos 2 litros de água por dia
                       </Text>
-                    </Pressable>
+                    </View>
                   </View>
 
-                  <View style={styles.quickAddDetails}>
-                    <Text style={styles.quickAddDose}>1 a 2 copos de água</Text>
-                    <Text style={styles.quickAddNotes} numberOfLines={1}>
-                      Beber pelo menos 2 litros de água por dia
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Adicionar lembrete de água"
+                    accessibilityState={{ disabled: actionsBlocked || quickAddBusy }}
+                    disabled={actionsBlocked || quickAddBusy}
+                    onPress={() => { void handleQuickAddWater(); }}
+                    style={({ pressed }) => [
+                      styles.quickAddFullBtn,
+                      pressed && styles.pressed,
+                      (actionsBlocked || quickAddBusy) && styles.disabled,
+                    ]}
+                  >
+                    <AppIcon name="plus" color={colors.surface} size={16} active />
+                    <Text style={styles.quickAddFullBtnText}>
+                      {quickAddBusy ? 'Adicionando…' : 'Adicionar'}
                     </Text>
-                  </View>
+                  </Pressable>
                 </SurfaceCard>
               </View>
 
@@ -572,19 +569,11 @@ const styles = StyleSheet.create({
   bold: { fontWeight: '700' },
   quickAddSection: { gap: spacing.sm },
   quickAddHeading: { ...type.label, color: colors.title },
-  quickAddCard: { padding: spacing.md, gap: spacing.sm },
+  quickAddCard: { padding: spacing.md, gap: spacing.md },
   quickAddHeaderRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    alignItems: 'flex-start',
     gap: spacing.sm,
-  },
-  quickAddLeftGroup: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    flex: 1,
-    flexShrink: 1,
   },
   quickAddIconBox: {
     width: 44,
@@ -595,7 +584,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   quickAddEmoji: { fontSize: 22 },
-  quickAddTitleGroup: { flex: 1, flexShrink: 1, gap: 2 },
+  quickAddTitleGroup: { flex: 1, gap: 2 },
+  quickAddTitleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexWrap: 'wrap' },
   quickAddTitle: { ...type.label, color: colors.title, fontWeight: '700' },
   quickAddTimePill: {
     flexDirection: 'row',
@@ -608,7 +598,9 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   quickAddTimeText: { ...type.caption, color: colors.primary, fontWeight: '600' },
-  quickAddBtn: {
+  quickAddDose: { ...type.small, color: colors.body },
+  quickAddNotes: { ...type.caption, color: colors.muted },
+  quickAddFullBtn: {
     backgroundColor: colors.primary,
     borderRadius: radii.field,
     paddingHorizontal: spacing.md,
@@ -618,12 +610,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.xs,
-    flexShrink: 0,
+    alignSelf: 'stretch',
   },
-  quickAddBtnText: { ...type.small, color: colors.surface, fontWeight: '700' },
-  quickAddDetails: { gap: 2 },
-  quickAddDose: { ...type.small, color: colors.body },
-  quickAddNotes: { ...type.caption, color: colors.muted },
+  quickAddFullBtnText: { ...type.small, color: colors.surface, fontWeight: '700', textAlign: 'center' },
   howToCard: {
     backgroundColor: colors.softBlue,
     borderRadius: radii.base,
