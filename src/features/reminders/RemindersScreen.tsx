@@ -190,96 +190,108 @@ export function RemindersScreen({ onOpenEditor }: { onOpenEditor?: (id?: string)
             <View style={styles.bannersContainer}>
               {(permission === 'undetermined' || (permission === 'granted' && !notificationsEnabled)) && (
                 <View style={[styles.bannerCard, styles.amberBanner]}>
-                  <AppIcon name="bellOff" color={colors.warning} size={22} />
-                  <Text style={styles.amberBannerText}>
-                    Ative as notificações para receber alertas no horário do seu remédio.
-                  </Text>
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel="Ativar notificações"
-                    accessibilityState={{ disabled: permissionBusy, busy: permissionBusy }}
-                    disabled={permissionBusy}
-                    onPress={() => { void activateNotifications(); }}
-                    style={({ pressed }) => [
-                      styles.amberButton,
-                      pressed && styles.pressed,
-                      permissionBusy && styles.disabled,
-                    ]}
-                  >
-                    <Text style={styles.amberButtonText}>{permissionBusy ? 'Ativando…' : 'Ativar'}</Text>
-                  </Pressable>
+                  <View style={styles.bannerRow}>
+                    <AppIcon name="bellOff" color={colors.warning} size={22} />
+                    <Text style={styles.amberBannerText}>
+                      Ative as notificações para receber alertas no horário do seu remédio.
+                    </Text>
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel="Ativar notificações"
+                      accessibilityState={{ disabled: permissionBusy, busy: permissionBusy }}
+                      disabled={permissionBusy}
+                      onPress={() => { void activateNotifications(); }}
+                      style={({ pressed }) => [
+                        styles.amberButton,
+                        pressed && styles.pressed,
+                        permissionBusy && styles.disabled,
+                      ]}
+                    >
+                      <Text style={styles.amberButtonText}>{permissionBusy ? 'Ativando…' : 'Ativar'}</Text>
+                    </Pressable>
+                  </View>
                 </View>
               )}
 
               {permission === 'denied' && (
                 <View style={[styles.bannerCard, styles.amberBanner]}>
-                  <AppIcon name="bellOff" color={colors.warning} size={22} />
-                  <Text style={styles.amberBannerText}>
-                    Ative as notificações para receber alertas no horário do seu remédio.
-                  </Text>
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel="Ativar notificações"
-                    onPress={() => { void openNotificationSettings(); }}
-                    style={({ pressed }) => [styles.amberButton, pressed && styles.pressed]}
-                  >
-                    <Text style={styles.amberButtonText}>Ativar</Text>
-                  </Pressable>
+                  <View style={styles.bannerRow}>
+                    <AppIcon name="bellOff" color={colors.warning} size={22} />
+                    <Text style={styles.amberBannerText}>
+                      Ative as notificações para receber alertas no horário do seu remédio.
+                    </Text>
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel="Ativar notificações"
+                      onPress={() => { void openNotificationSettings(); }}
+                      style={({ pressed }) => [styles.amberButton, pressed && styles.pressed]}
+                    >
+                      <Text style={styles.amberButtonText}>Ativar</Text>
+                    </Pressable>
+                  </View>
                 </View>
               )}
 
               {permission === 'unavailable' && (
                 <View style={[styles.bannerCard, styles.amberBanner]}>
-                  <AppIcon name="bellOff" color={colors.warning} size={22} />
-                  <Text style={styles.amberBannerText}>
-                    Alertas do sistema não estão disponíveis neste ambiente. Seus lembretes continuam salvos neste aparelho.
-                  </Text>
+                  <View style={styles.bannerRow}>
+                    <AppIcon name="bellOff" color={colors.warning} size={22} />
+                    <Text style={styles.amberBannerText}>
+                      Alertas do sistema não estão disponíveis neste ambiente. Seus lembretes continuam salvos neste aparelho.
+                    </Text>
+                  </View>
                 </View>
               )}
 
               {permission === 'granted' && notificationsEnabled && (
                 <View style={[styles.bannerCard, styles.greenBanner]}>
-                  <AppIcon name="reminders" color={colors.success} size={20} active />
-                  <Text style={styles.greenBannerText}>
-                    Notificações ativas: alertas 30 minutos antes e no horário de cada lembrete ativo.
-                  </Text>
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel="Pausar todas as notificações"
-                    accessibilityState={{ disabled: permissionBusy }}
-                    disabled={permissionBusy}
-                    onPress={() => { void deactivateNotifications(); }}
-                    style={({ pressed }) => [styles.greenButton, pressed && styles.pressed]}
-                  >
-                    <Text style={styles.greenButtonText}>Pausar</Text>
-                  </Pressable>
+                  <View style={styles.bannerRow}>
+                    <AppIcon name="reminders" color={colors.success} size={20} active />
+                    <Text style={styles.greenBannerText}>
+                      Notificações ativas: alertas 30 minutos antes e no horário de cada lembrete ativo.
+                    </Text>
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel="Pausar todas as notificações"
+                      accessibilityState={{ disabled: permissionBusy }}
+                      disabled={permissionBusy}
+                      onPress={() => { void deactivateNotifications(); }}
+                      style={({ pressed }) => [styles.greenButton, pressed && styles.pressed]}
+                    >
+                      <Text style={styles.greenButtonText}>Pausar</Text>
+                    </Pressable>
+                  </View>
                 </View>
               )}
 
               {permission === 'granted' && notificationsEnabled && unscheduledIds.length > 0 && (
                 <View style={[styles.bannerCard, styles.amberBanner]}>
-                  <AppIcon name="warning" color={colors.warning} size={20} />
-                  <Text style={styles.amberBannerText}>
-                    Salvo neste aparelho; aviso não agendado para {unscheduledIds.length}{' '}
-                    {unscheduledIds.length === 1 ? 'lembrete' : 'lembretes'}.
-                  </Text>
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel="Tentar agendar avisos novamente"
-                    onPress={() => { void retrySchedules(); }}
-                    style={({ pressed }) => [styles.amberButton, pressed && styles.pressed]}
-                  >
-                    <Text style={styles.amberButtonText}>Repetir</Text>
-                  </Pressable>
+                  <View style={styles.bannerRow}>
+                    <AppIcon name="warning" color={colors.warning} size={20} />
+                    <Text style={styles.amberBannerText}>
+                      Salvo neste aparelho; aviso não agendado para {unscheduledIds.length}{' '}
+                      {unscheduledIds.length === 1 ? 'lembrete' : 'lembretes'}.
+                    </Text>
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel="Tentar agendar avisos novamente"
+                      onPress={() => { void retrySchedules(); }}
+                      style={({ pressed }) => [styles.amberButton, pressed && styles.pressed]}
+                    >
+                      <Text style={styles.amberButtonText}>Repetir</Text>
+                    </Pressable>
+                  </View>
                 </View>
               )}
 
               {/* Banner de Ajuste de Permissões e Bateria no Aparelho */}
               <View style={[styles.bannerCard, styles.blueBanner]}>
-                <AppIcon name="info" color={colors.primary} size={20} />
-                <Text style={styles.blueBannerText}>
-                  Para garantir que os alertas toquem pontualmente com a tela bloqueada, verifique as permissões e a economia de bateria do aparelho.
-                </Text>
+                <View style={styles.bannerHeaderRow}>
+                  <AppIcon name="info" color={colors.primary} size={20} />
+                  <Text style={styles.blueBannerText}>
+                    Para garantir que os alertas toquem pontualmente com a tela bloqueada, verifique as permissões e a economia de bateria do aparelho.
+                  </Text>
+                </View>
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel="Configurar permissões e bateria no aparelho"
@@ -483,10 +495,17 @@ const styles = StyleSheet.create({
   bannerCard: {
     borderRadius: radii.base,
     padding: spacing.md,
+    borderWidth: 1,
+  },
+  bannerRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
-    borderWidth: 1,
+  },
+  bannerHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: spacing.sm,
   },
   amberBanner: { backgroundColor: colors.warningSoft, borderColor: 'rgba(146,64,14,0.15)' },
   amberBannerText: { ...type.small, color: colors.warning, flex: 1 },
@@ -498,6 +517,7 @@ const styles = StyleSheet.create({
     minHeight: layout.minTouch,
     justifyContent: 'center',
     alignItems: 'center',
+    alignSelf: 'flex-start',
   },
   amberButtonText: { ...type.small, color: colors.surface, fontWeight: '700' },
   greenBanner: { backgroundColor: colors.successSoft, borderColor: 'rgba(21,128,61,0.15)' },
@@ -510,18 +530,21 @@ const styles = StyleSheet.create({
     minHeight: layout.minTouch,
     justifyContent: 'center',
     alignItems: 'center',
+    alignSelf: 'flex-start',
   },
   greenButtonText: { ...type.small, color: colors.surface, fontWeight: '700' },
-  blueBanner: { backgroundColor: colors.softBlue, borderColor: 'rgba(21,101,192,0.15)' },
+  blueBanner: { backgroundColor: colors.softBlue, borderColor: 'rgba(21,101,192,0.15)', flexDirection: 'column', alignItems: 'flex-start', gap: spacing.xs },
   blueBannerText: { ...type.small, color: colors.primary, flex: 1 },
   blueButton: {
     backgroundColor: colors.primary,
     borderRadius: radii.field,
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
     minHeight: layout.minTouch,
     justifyContent: 'center',
     alignItems: 'center',
+    alignSelf: 'flex-start',
+    marginTop: spacing.xs,
   },
   blueButtonText: { ...type.small, color: colors.surface, fontWeight: '700' },
   errorBannerContainer: { gap: spacing.sm },
@@ -550,8 +573,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   quickAddEmoji: { fontSize: 22 },
-  quickAddInfo: { flex: 1 },
-  quickAddTitleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
+  quickAddInfo: { flex: 1, gap: 2 },
+  quickAddTitleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexWrap: 'wrap' },
   quickAddTitle: { ...type.label, color: colors.title, fontWeight: '700' },
   quickAddTimePill: {
     flexDirection: 'row',
@@ -561,10 +584,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: 2,
     borderRadius: radii.icon,
+    alignSelf: 'flex-start',
   },
   quickAddTimeText: { ...type.caption, color: colors.primary, fontWeight: '600' },
-  quickAddDose: { ...type.small, color: colors.body, marginTop: 2 },
-  quickAddNotes: { ...type.caption, color: colors.muted, marginTop: 2 },
+  quickAddDose: { ...type.small, color: colors.body },
+  quickAddNotes: { ...type.caption, color: colors.muted },
   quickAddBtn: {
     backgroundColor: colors.primary,
     borderRadius: radii.field,
@@ -573,7 +597,9 @@ const styles = StyleSheet.create({
     minHeight: layout.minTouch,
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     gap: spacing.xs,
+    flexShrink: 0,
   },
   quickAddBtnText: { ...type.small, color: colors.surface, fontWeight: '700' },
   howToCard: {
