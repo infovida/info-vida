@@ -148,14 +148,18 @@ function createNativeDriver(storage: KeyValueStorage): NotificationPlatformDrive
 
   const ensureChannel = async (mod: typeof ExpoNotifications) => {
     if (Platform.OS !== 'android' || channelConfigured) return;
-    await mod.setNotificationChannelAsync(ANDROID_CHANNEL_ID, {
-      name: 'Lembretes de medicamentos',
-      importance: mod.AndroidImportance?.HIGH ?? 4,
-      sound: 'default',
-      enableVibrate: true,
-      lockscreenVisibility: mod.AndroidNotificationVisibility?.PRIVATE ?? 0,
-    });
-    channelConfigured = true;
+    try {
+      await mod.setNotificationChannelAsync(ANDROID_CHANNEL_ID, {
+        name: 'Lembretes de medicamentos',
+        importance: mod.AndroidImportance?.HIGH ?? 4,
+        sound: 'default',
+        enableVibrate: true,
+        lockscreenVisibility: mod.AndroidNotificationVisibility?.PRIVATE ?? 0,
+      });
+      channelConfigured = true;
+    } catch {
+      channelConfigured = false;
+    }
   };
 
   const mapStatus = (response: ExpoNotifications.NotificationPermissionsStatus): NotificationPermissionState => {
@@ -197,30 +201,76 @@ function createNativeDriver(storage: KeyValueStorage): NotificationPlatformDrive
       if (!mod) throw new Error('Serviço de notificações indisponível');
       await ensureChannel(mod);
       const ids: string[] = [];
-      if (spec.schedule.days.length === 7) {
-        const id = await mod.scheduleNotificationAsync({
-          content: { title: spec.title, body: spec.body, data: spec.data, sound: 'default' },
-          trigger: {
-            type: mod.SchedulableTriggerInputTypes.DAILY,
-            channelId: ANDROID_CHANNEL_ID,
-            hour: spec.schedule.hour,
-            minute: spec.schedule.minute,
-          },
-        });
-        ids.push(id);
-      } else {
-        for (const day of spec.schedule.days) {
+      const contentInput = {
+        title: spec.title,
+        body: spec.body,
+        data: spec.data,
+        sound: 'default',
+        channelId: ANDROID_CHANNEL_ID,
+      } as ExpoNotifications.NotificationContentInput;
+
+      const isDaily = spec.schedule.days.length === 7;
+      if (isDaily) {
+        try {
           const id = await mod.scheduleNotificationAsync({
-            content: { title: spec.title, body: spec.body, data: spec.data, sound: 'default' },
+            content: contentInput,
             trigger: {
-              type: mod.SchedulableTriggerInputTypes.WEEKLY,
-              channelId: ANDROID_CHANNEL_ID,
-              weekday: day + 1,
+              type: mod.SchedulableTriggerInputTypes.DAILY,
               hour: spec.schedule.hour,
               minute: spec.schedule.minute,
-            },
+            } as ExpoNotifications.NotificationTriggerInput,
           });
           ids.push(id);
+        } catch (primaryErr) {
+          if ((primaryErr as Error)?.message === 'Alarm manager unavailable') {
+            throw primaryErr;
+          }
+          try {
+            const id = await mod.scheduleNotificationAsync({
+              content: contentInput,
+              trigger: {
+                hour: spec.schedule.hour,
+                minute: spec.schedule.minute,
+                repeats: true,
+              } as ExpoNotifications.NotificationTriggerInput,
+            });
+            ids.push(id);
+          } catch {
+            throw primaryErr;
+          }
+        }
+      } else {
+        for (const day of spec.schedule.days) {
+          try {
+            const id = await mod.scheduleNotificationAsync({
+              content: contentInput,
+              trigger: {
+                type: mod.SchedulableTriggerInputTypes.WEEKLY,
+                weekday: day + 1,
+                hour: spec.schedule.hour,
+                minute: spec.schedule.minute,
+              } as ExpoNotifications.NotificationTriggerInput,
+            });
+            ids.push(id);
+          } catch (primaryErr) {
+            if ((primaryErr as Error)?.message === 'Alarm manager unavailable') {
+              throw primaryErr;
+            }
+            try {
+              const id = await mod.scheduleNotificationAsync({
+                content: contentInput,
+                trigger: {
+                  weekday: day + 1,
+                  hour: spec.schedule.hour,
+                  minute: spec.schedule.minute,
+                  repeats: true,
+                } as ExpoNotifications.NotificationTriggerInput,
+              });
+              ids.push(id);
+            } catch {
+              throw primaryErr;
+            }
+          }
         }
       }
       return ids;

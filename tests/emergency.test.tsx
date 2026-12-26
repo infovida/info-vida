@@ -37,7 +37,7 @@ describe('Emergência — contatos e conteúdo editorial pendente', () => {
     await fireEvent.press(button());
     expect(await screen.findByRole('alert')).toBeTruthy();
     expect(screen.getByText('192').props.selectable).toBe(true);
-    expect(button()).not.toBeDisabled();
+    expect(button().props.accessibilityState?.disabled).not.toBe(true);
     await fireEvent.press(button());
     expect(open).toHaveBeenCalledTimes(2);
     expect(screen.queryByRole('alert')).toBeNull();
@@ -52,10 +52,10 @@ describe('Emergência — contatos e conteúdo editorial pendente', () => {
     try {
       await fireEvent.press(button);
       await fireEvent.press(button);
-      expect(button).toBeDisabled();
+      expect(button.props.accessibilityState?.disabled).toBe(true);
       expect(open).toHaveBeenCalledTimes(1);
       await act(async () => resolve());
-      expect(button).not.toBeDisabled();
+      expect(button.props.accessibilityState?.disabled).not.toBe(true);
     } finally { await act(async () => resolve()); }
   });
 
@@ -63,7 +63,7 @@ describe('Emergência — contatos e conteúdo editorial pendente', () => {
     const onCall = jest.fn();
     const screen = await render(<EmergencyContactCard contact={{ ...EMERGENCY_CONTACTS[0], status: 'pending' }} onCall={onCall} />);
     const button = screen.getByRole('button', { name: 'Abrir discador: SAMU, 192' });
-    expect(button).toBeDisabled();
+    expect(button.props.accessibilityState?.disabled).toBe(true);
     await fireEvent.press(button);
     expect(onCall).not.toHaveBeenCalled();
     expect(screen.getByText('Contato em revisão. A abertura do discador ainda não está disponível.')).toBeTruthy();
