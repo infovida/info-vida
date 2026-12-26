@@ -23,6 +23,16 @@
     "web": {
       "bundler": "metro",
       "output": "single"
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "d40eed0c-e35d-4655-9ef2-821355801178"
+      }
     }
   }
 }

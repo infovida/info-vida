@@ -1,18 +1,28 @@
-import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  ActivityIndicator,
+  FlatList,
+  Pressable,
+  RefreshControl,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import { AppIcon } from '../../components/AppIcon';
-import { GradientButton } from '../../components/controls';
-import { ConfirmDialog, EmptyState, ErrorState, InlineNotice, Toast } from '../../components/feedback';
-import { GradientSurface, SurfaceCard } from '../../components/layout';
-import { computeReminderStats, WATER_REMINDER_PRESET, type Reminder } from '../../domain/reminders';
-import { cardShadow, colors, layout, radii, spacing, type } from '../../theme/tokens';
+import { ConfirmDialog, InlineNotice, Toast } from '../../components/feedback';
+import { GradientSurface, Screen, SurfaceCard } from '../../components/layout';
+import {
+  WATER_REMINDER_PRESET,
+  computeReminderStats,
+  validateReminderDraft,
+  type Reminder,
+} from '../../domain/reminders';
+import { colors, layout, radii, spacing, type } from '../../theme/tokens';
 import { ReminderCard } from './ReminderCard';
 import { useReminders } from './RemindersProvider';
 
-export function RemindersScreen() {
+export function RemindersScreen({ onOpenEditor }: { onOpenEditor?: (id?: string) => void }) {
   const {
     status,
     reminders,
@@ -26,97 +36,115 @@ export function RemindersScreen() {
     actionError,
     ensureLoaded,
     reload,
-    refreshClock,
     dismissToast,
+    clearActionError,
     activateNotifications,
     deactivateNotifications,
     openNotificationSettings,
     retrySchedules,
+    saveReminder,
     toggleTakenToday,
     toggleReminderActive,
     removeReminder,
-    createId,
-    saveReminder,
   } = useReminders();
-
-  const navigatingRef = useRef(false);
-  const [deleteTarget, setDeleteTarget] = useState<Reminder | null>(null);
-  const [deleteBusy, setDeleteBusy] = useState(false);
-  const [deleteError, setDeleteError] = useState<string | undefined>(undefined);
-  const [quickAddBusy, setQuickAddBusy] = useState(false);
 
   useEffect(() => {
     void ensureLoaded();
   }, [ensureLoaded]);
 
-  useFocusEffect(
-    useCallback(() => {
-      navigatingRef.current = false;
-      refreshClock();
-    }, [refreshClock]),
-  );
+  const [refreshing, setRefreshing] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<Reminder | null>(null);
+  const [deleteBusy, setDeleteBusy] = useState(false);
+  const [quickAddBusy, setQuickAddBusy] = useState(false);
 
-  const stats = computeReminderStats(reminders, now);
-  const actionsBlocked = status === 'loading' || status === 'idle' || status === 'corrupted' || status === 'error';
+  const stats = useMemo(() => computeReminderStats(reminders, now), [now, reminders]);
 
-  const openCreate = () => {
-    if (navigatingRef.current || actionsBlocked) return;
-    navigatingRef.current = true;
-    router.push('/reminders/editor');
-  };
+  const handleRefresh = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      await reload();
+    } finally {
+      setRefreshing(false);
+    }
+  }, [reload]);
 
-  const openEdit = (reminder: Reminder) => {
-    if (navigatingRef.current || actionsBlocked) return;
-    navigatingRef.current = true;
-    router.push({ pathname: '/reminders/editor', params: { id: reminder.id } });
-  };
-
-  const handleConfirmDelete = async () => {
-    if (!deleteTarget || deleteBusy) return;
+  const confirmDelete = useCallback(async () => {
+    if (!deleteTarget) return;
     setDeleteBusy(true);
-    setDeleteError(undefined);
     try {
       await removeReminder(deleteTarget.id);
       setDeleteTarget(null);
-    } catch {
-      setDeleteError('Não foi possível remover o lembrete neste aparelho. Tente novamente.');
     } finally {
       setDeleteBusy(false);
     }
-  };
+  }, [deleteTarget, removeReminder]);
 
-  const handleQuickAddWater = async () => {
-    if (navigatingRef.current || actionsBlocked || quickAddBusy) return;
+  const handleQuickAddWater = useCallback(async () => {
     setQuickAddBusy(true);
+    clearActionError();
     try {
-      const waterReminder: Reminder = {
-        id: createId(),
+      const validation = validateReminderDraft({
+        id: 'water-preset',
         name: WATER_REMINDER_PRESET.name,
         dose: WATER_REMINDER_PRESET.dose,
         time: WATER_REMINDER_PRESET.time,
-        days: [...WATER_REMINDER_PRESET.days],
-        active: WATER_REMINDER_PRESET.active,
+        days: WATER_REMINDER_PRESET.days,
         notes: WATER_REMINDER_PRESET.notes,
-      };
-      await saveReminder(waterReminder, 'create');
+        active: WATER_REMINDER_PRESET.active,
+      });
+      if (validation.ok) {
+        await saveReminder(validation.reminder, 'create');
+      }
     } finally {
       setQuickAddBusy(false);
     }
-  };
+  }, [clearActionError, saveReminder]);
+
+  const isCorrupted = status === 'corrupted';
+  const isError = status === 'error';
+  const isLoading = status === 'loading' || status === 'idle';
+  const actionsBlocked = isCorrupted || isError || isLoading;
 
   return (
-    <SafeAreaView edges={['top', 'left', 'right']} style={styles.screen}>
+    <Screen
+      scroll={false}
+      footer={
+        <View style={styles.footerStickyContainer}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Adicionar lembrete"
+            accessibilityState={{ disabled: actionsBlocked, busy: isLoading }}
+            disabled={actionsBlocked}
+            onPress={() => onOpenEditor?.()}
+            style={({ pressed }) => [
+              styles.fabButton,
+              pressed && styles.pressed,
+              actionsBlocked && styles.disabled,
+            ]}
+          >
+            <GradientSurface tone="action" style={styles.fabGradient}>
+              <View style={styles.fabContent}>
+                <AppIcon name="plus" color={colors.surface} size={20} active />
+                <Text style={styles.fabText}>Adicionar lembrete</Text>
+              </View>
+            </GradientSurface>
+          </Pressable>
+        </View>
+      }
+    >
       <FlatList
         testID="reminders-list"
-        data={status === 'ready' ? reminders : []}
-        keyExtractor={item => item.id}
-        contentContainerStyle={styles.listContent}
-        keyboardShouldPersistTaps="handled"
+        data={actionsBlocked ? [] : (reminders as Reminder[])}
+        keyExtractor={(item) => item.id}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={() => { void handleRefresh(); }} />
+        }
+        contentContainerStyle={styles.scrollListContent}
         ListHeaderComponent={
-          <View style={styles.headerWrapper}>
-            <GradientSurface tone="reminders" readable style={styles.hero}>
+          <View style={styles.headerSection}>
+            <GradientSurface tone="reminders" readable style={styles.heroCard}>
               <View style={styles.heroInner}>
-                <View style={styles.heroTopRow}>
+                <View style={styles.heroHeaderRow}>
                   <View style={styles.heroIconBox}>
                     <AppIcon name="pill" color={colors.surface} size={24} />
                   </View>
@@ -246,6 +274,22 @@ export function RemindersScreen() {
                 </View>
               )}
 
+              {/* Banner de Ajuste de Permissões e Bateria no Aparelho */}
+              <View style={[styles.bannerCard, styles.blueBanner]}>
+                <AppIcon name="info" color={colors.primary} size={20} />
+                <Text style={styles.blueBannerText}>
+                  Para garantir que os alertas toquem pontualmente com a tela bloqueada, verifique as permissões e a economia de bateria do aparelho.
+                </Text>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Configurar permissões e bateria no aparelho"
+                  onPress={() => { void openNotificationSettings(); }}
+                  style={({ pressed }) => [styles.blueButton, pressed && styles.pressed]}
+                >
+                  <Text style={styles.blueButtonText}>Configurar no aparelho</Text>
+                </Pressable>
+              </View>
+
               <View accessible style={styles.attentionCard}>
                 <AppIcon name="warning" color={colors.dangerText} size={22} />
                 <Text style={styles.attentionText}>
@@ -313,416 +357,246 @@ export function RemindersScreen() {
                 </Text>
                 <Text style={styles.howToItem}>
                   {'• Toque em '}
-                  <Text style={styles.howToAdd}>+ Adicionar lembrete</Text>
+                  <Text style={styles.howToTaken}>+ Adicionar lembrete</Text>
                   {' para criar um novo'}
                 </Text>
               </View>
 
-              {actionError && <InlineNotice tone="error" message={actionError} />}
+              {actionError && (
+                <InlineNotice tone="error" message={actionError} />
+              )}
 
-              {status === 'ready' && reminders.length > 0 && (
-                <Text accessibilityRole="header" style={styles.sectionHeading}>
+              {isCorrupted && (
+                <InlineNotice
+                  tone="error"
+                  message="Dados locais precisam de atenção"
+                />
+              )}
+
+              {isError && (
+                <View style={styles.errorBannerContainer}>
+                  <InlineNotice
+                    tone="error"
+                    message="Não foi possível carregar"
+                  />
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Tentar novamente"
+                    onPress={() => { void reload(); }}
+                    style={({ pressed }) => [styles.amberButton, pressed && styles.pressed]}
+                  >
+                    <Text style={styles.amberButtonText}>Tentar novamente</Text>
+                  </Pressable>
+                </View>
+              )}
+
+              {isLoading && (
+                <View style={styles.loadingBox}>
+                  <ActivityIndicator color={colors.primary} size="large" />
+                  <Text style={styles.loadingText}>Carregando seus lembretes…</Text>
+                </View>
+              )}
+
+              {!actionsBlocked && reminders.length > 0 && (
+                <Text accessibilityRole="header" style={styles.listSectionTitle}>
                   Seus lembretes
                 </Text>
               )}
             </View>
           </View>
         }
-        ItemSeparatorComponent={() => <View style={{ height: spacing.md }} />}
-        renderItem={({ item }) => (
-          <View style={styles.cardWrapper}>
-            <ReminderCard
-              reminder={item}
-              now={now}
-              busy={busyIds.includes(item.id)}
-              scheduleWarning={unscheduledIds.includes(item.id)}
-              onToggleTaken={() => { void toggleTakenToday(item.id); }}
-              onToggleActive={() => { void toggleReminderActive(item.id); }}
-              onEdit={() => openEdit(item)}
-              onDelete={() => {
-                setDeleteError(undefined);
-                setDeleteTarget(item);
-              }}
-            />
-          </View>
-        )}
         ListEmptyComponent={
-          <View style={styles.cardWrapper}>
-            {status === 'loading' || status === 'idle' ? (
-              <View
-                accessible
-                accessibilityRole="progressbar"
-                accessibilityLabel="Carregando lembretes"
-                style={styles.loadingBox}
-              >
-                <Text style={styles.loadingText}>Carregando lembretes…</Text>
-              </View>
-            ) : status === 'error' ? (
-              <ErrorState onRetry={() => { void reload(); }} />
-            ) : status === 'corrupted' ? (
-              <EmptyState
-                title="Dados locais precisam de atenção"
-                message="Os dados salvos de lembretes neste aparelho estão em um formato inválido e foram preservados sem alteração. As ações de edição ficam bloqueadas até a recuperação."
-                action={{ label: 'Tentar novamente', onPress: () => { void reload(); } }}
-              />
-            ) : (
-              <EmptyState
-                title="Nenhum lembrete ainda"
-                message="Toque em + Adicionar lembrete para cadastrar seu medicamento com horário, dias da semana e alertas 30 minutos antes e na hora."
-                action={{ label: 'Criar primeiro lembrete', onPress: openCreate }}
-              />
-            )}
-          </View>
+          !actionsBlocked ? (
+            <SurfaceCard style={styles.emptyCard}>
+              <AppIcon name="pill" color={colors.muted} size={32} />
+              <Text accessibilityRole="header" style={styles.emptyTitle}>
+                Nenhum lembrete ainda
+              </Text>
+              <Text style={styles.emptyMessage}>
+                Cadastre seus horários de medicamentos para acompanhar sua rotina diária no InfoVida.
+              </Text>
+            </SurfaceCard>
+          ) : undefined
         }
-      />
-
-      {toastMessage && <Toast message={toastMessage} onDismiss={dismissToast} />}
-
-      <View style={styles.footerCta}>
-        <View style={styles.footerCtaInner}>
-          <GradientButton
-            label="Adicionar lembrete"
-            icon="plus"
-            size="large"
-            disabled={actionsBlocked}
-            onPress={openCreate}
+        renderItem={({ item }) => (
+          <ReminderCard
+            reminder={item}
+            now={now}
+            busy={busyIds.includes(item.id)}
+            scheduleWarning={unscheduledIds.includes(item.id)}
+            onToggleTaken={() => { void toggleTakenToday(item.id); }}
+            onToggleActive={() => { void toggleReminderActive(item.id); }}
+            onEdit={() => onOpenEditor?.(item.id)}
+            onDelete={() => setDeleteTarget(item)}
           />
-        </View>
-      </View>
-
-      <ConfirmDialog
-        visible={deleteTarget !== null}
-        title="Remover lembrete?"
-        message={
-          deleteTarget
-            ? `Deseja remover "${deleteTarget.name}" deste aparelho? Os alertas agendados para este lembrete serão cancelados.`
-            : ''
-        }
-        confirmLabel="Confirmar remoção"
-        cancelLabel="Cancelar"
-        destructive
-        busy={deleteBusy}
-        error={deleteError}
-        onCancel={() => {
-          if (!deleteBusy) {
-            setDeleteTarget(null);
-            setDeleteError(undefined);
-          }
-        }}
-        onConfirm={() => { void handleConfirmDelete(); }}
+        )}
       />
-    </SafeAreaView>
+
+      {toastMessage && (
+        <Toast message={toastMessage} onDismiss={dismissToast} />
+      )}
+
+      {deleteTarget && (
+        <ConfirmDialog
+          visible={!!deleteTarget}
+          title="Remover lembrete?"
+          message={`Tem certeza que deseja remover o lembrete "${deleteTarget.name}"? Esta ação removerá o registro e cancelará os alertas agendados neste aparelho.`}
+          confirmLabel="Confirmar remoção"
+          cancelLabel="Cancelar"
+          destructive
+          busy={deleteBusy}
+          onCancel={() => setDeleteTarget(null)}
+          onConfirm={() => { void confirmDelete(); }}
+        />
+      )}
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  flex: {
-    flex: 1,
-  },
-  listContent: {
-    paddingBottom: spacing.xxl,
-  },
-  headerWrapper: {
-    marginBottom: spacing.md,
-  },
-  hero: {
-    paddingHorizontal: spacing.xxl,
-    paddingTop: spacing.xxl,
-    paddingBottom: spacing.xxxl + spacing.sm,
-  },
-  heroInner: {
-    width: '100%',
-    maxWidth: layout.maxWidth - 48,
-    alignSelf: 'center',
-    gap: spacing.xl,
-  },
-  heroTopRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-  },
+  flex: { flex: 1 },
+  headerSection: { gap: spacing.lg },
+  heroCard: { borderRadius: radii.card, padding: spacing.xl, overflow: 'hidden' },
+  heroInner: { width: '100%', maxWidth: layout.maxWidth - 48, alignSelf: 'center', gap: spacing.lg },
+  heroHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   heroIconBox: {
     width: 48,
     height: 48,
     borderRadius: radii.field,
     backgroundColor: 'rgba(255,255,255,0.16)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.28)',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  heroTitle: {
-    ...type.section,
-    fontSize: 22,
-    lineHeight: 28,
-    color: colors.surface,
-  },
-  heroSubtitle: {
-    ...type.small,
-    color: colors.surface,
-    marginTop: 2,
-  },
-  statsRow: {
-    flexDirection: 'row',
-    gap: spacing.md,
-  },
+  heroTitle: { ...type.title, color: colors.surface },
+  heroSubtitle: { ...type.small, color: colors.surface, marginTop: spacing.xs, opacity: 0.9 },
+  statsRow: { flexDirection: 'row', gap: spacing.md },
   statCard: {
     flex: 1,
-    borderRadius: radii.base,
     backgroundColor: 'rgba(255,255,255,0.16)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.28)',
-    paddingVertical: spacing.md + 2,
-    paddingHorizontal: spacing.sm,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 2,
-  },
-  statValue: {
-    ...type.title,
-    fontSize: 28,
-    lineHeight: 34,
-    color: colors.surface,
-  },
-  statLabel: {
-    ...type.caption,
-    color: colors.surface,
-    textAlign: 'center',
-  },
-  bannersContainer: {
-    width: '100%',
-    maxWidth: layout.maxWidth,
-    alignSelf: 'center',
-    paddingHorizontal: spacing.lg,
-    marginTop: -spacing.xl,
-    gap: spacing.md,
-  },
-  bannerCard: {
-    ...cardShadow,
     borderRadius: radii.base,
-    padding: spacing.lg,
+    padding: spacing.md,
+    alignItems: 'center',
+  },
+  statValue: { ...type.title, color: colors.surface, fontWeight: '700' },
+  statLabel: { ...type.caption, color: colors.surface, opacity: 0.9, marginTop: 2 },
+  bannersContainer: { gap: spacing.md },
+  bannerCard: {
+    borderRadius: radii.base,
+    padding: spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
-    borderWidth: 1.5,
-  },
-  amberBanner: {
-    backgroundColor: colors.warningSoft,
-    borderColor: '#FDE68A',
-  },
-  amberBannerText: {
-    ...type.small,
-    flex: 1,
-    color: colors.warning,
-    fontWeight: '600',
-  },
-  amberButton: {
-    minHeight: layout.minTouch,
-    paddingHorizontal: spacing.lg,
-    borderRadius: 99,
-    backgroundColor: '#FDE68A',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  amberButtonText: {
-    ...type.small,
-    color: colors.warning,
-    fontWeight: '700',
-  },
-  greenBanner: {
-    backgroundColor: colors.successSoft,
-    borderColor: '#BBF7D0',
-  },
-  greenBannerText: {
-    ...type.small,
-    flex: 1,
-    color: colors.success,
-    fontWeight: '600',
-  },
-  greenButton: {
-    minHeight: layout.minTouch,
-    paddingHorizontal: spacing.lg,
-    borderRadius: 99,
-    backgroundColor: '#DCFCE7',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  greenButtonText: {
-    ...type.small,
-    color: colors.success,
-    fontWeight: '700',
-  },
-  attentionCard: {
-    borderRadius: radii.base,
-    backgroundColor: colors.dangerSoft,
     borderWidth: 1,
-    borderColor: '#FECACA',
-    padding: spacing.lg,
+  },
+  amberBanner: { backgroundColor: colors.warningSoft, borderColor: 'rgba(146,64,14,0.15)' },
+  amberBannerText: { ...type.small, color: colors.warning, flex: 1 },
+  amberButton: {
+    backgroundColor: colors.warning,
+    borderRadius: radii.field,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    minHeight: layout.minTouch,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  amberButtonText: { ...type.small, color: colors.surface, fontWeight: '700' },
+  greenBanner: { backgroundColor: colors.successSoft, borderColor: 'rgba(21,128,61,0.15)' },
+  greenBannerText: { ...type.small, color: colors.success, flex: 1 },
+  greenButton: {
+    backgroundColor: colors.success,
+    borderRadius: radii.field,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    minHeight: layout.minTouch,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  greenButtonText: { ...type.small, color: colors.surface, fontWeight: '700' },
+  blueBanner: { backgroundColor: colors.softBlue, borderColor: 'rgba(21,101,192,0.15)' },
+  blueBannerText: { ...type.small, color: colors.primary, flex: 1 },
+  blueButton: {
+    backgroundColor: colors.primary,
+    borderRadius: radii.field,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    minHeight: layout.minTouch,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  blueButtonText: { ...type.small, color: colors.surface, fontWeight: '700' },
+  errorBannerContainer: { gap: spacing.sm },
+  attentionCard: {
+    backgroundColor: colors.dangerSoft,
+    borderColor: 'rgba(239,68,68,0.2)',
+    borderWidth: 1,
+    borderRadius: radii.base,
+    padding: spacing.md,
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: spacing.md,
   },
-  attentionText: {
-    ...type.small,
-    flex: 1,
-    color: colors.dangerText,
-  },
-  bold: {
-    fontWeight: '700',
-  },
-  quickAddSection: {
-    gap: spacing.sm,
-  },
-  quickAddHeading: {
-    ...type.subtitle,
-    fontSize: 16,
-    fontWeight: '700',
-    color: colors.title,
-    marginTop: spacing.xs,
-  },
-  quickAddCard: {
-    padding: spacing.md + 2,
-    gap: 0,
-    backgroundColor: '#F0F9FF',
-    borderColor: '#BAE6FD',
-    borderWidth: 1,
-  },
-  quickAddRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-  },
+  attentionText: { ...type.small, color: colors.dangerText, flex: 1 },
+  bold: { fontWeight: '700' },
+  quickAddSection: { gap: spacing.sm },
+  quickAddHeading: { ...type.label, color: colors.title },
+  quickAddCard: { padding: spacing.md },
+  quickAddRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   quickAddIconBox: {
-    width: 48,
-    height: 48,
+    width: 44,
+    height: 44,
     borderRadius: radii.field,
-    backgroundColor: '#E0F2FE',
-    borderWidth: 1,
-    borderColor: '#7DD3FC',
+    backgroundColor: colors.softBlue,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  quickAddEmoji: {
-    fontSize: 24,
-  },
-  quickAddInfo: {
-    flex: 1,
-    gap: 2,
-  },
-  quickAddTitleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: spacing.sm,
-  },
-  quickAddTitle: {
-    ...type.label,
-    fontWeight: '700',
-    color: colors.title,
-  },
+  quickAddEmoji: { fontSize: 22 },
+  quickAddInfo: { flex: 1 },
+  quickAddTitleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
+  quickAddTitle: { ...type.label, color: colors.title, fontWeight: '700' },
   quickAddTimePill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 3,
-    backgroundColor: '#E0F2FE',
-    paddingHorizontal: 8,
+    gap: 4,
+    backgroundColor: colors.softBlue,
+    paddingHorizontal: spacing.sm,
     paddingVertical: 2,
-    borderRadius: 99,
+    borderRadius: radii.icon,
   },
-  quickAddTimeText: {
-    ...type.caption,
-    fontWeight: '600',
-    color: colors.primary,
-  },
-  quickAddDose: {
-    ...type.small,
-    color: colors.body,
-    fontWeight: '500',
-  },
-  quickAddNotes: {
-    ...type.caption,
-    color: colors.muted,
-    fontStyle: 'italic',
-  },
+  quickAddTimeText: { ...type.caption, color: colors.primary, fontWeight: '600' },
+  quickAddDose: { ...type.small, color: colors.body, marginTop: 2 },
+  quickAddNotes: { ...type.caption, color: colors.muted, marginTop: 2 },
   quickAddBtn: {
-    minHeight: layout.minTouch,
-    paddingHorizontal: spacing.md,
-    borderRadius: 99,
     backgroundColor: colors.primary,
+    borderRadius: radii.field,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    minHeight: layout.minTouch,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: 4,
+    gap: spacing.xs,
   },
-  quickAddBtnText: {
-    ...type.small,
-    color: colors.surface,
-    fontWeight: '700',
-  },
+  quickAddBtnText: { ...type.small, color: colors.surface, fontWeight: '700' },
   howToCard: {
+    backgroundColor: colors.softBlue,
     borderRadius: radii.base,
-    backgroundColor: '#EFF6FF',
-    borderWidth: 1,
-    borderColor: '#DBEAFE',
-    padding: spacing.lg,
-    gap: 6,
+    padding: spacing.md,
+    gap: spacing.xs,
   },
-  howToTitle: {
-    ...type.small,
-    fontSize: 15,
-    fontWeight: '700',
-    color: colors.primary,
-    marginBottom: 2,
-  },
-  howToItem: {
-    ...type.small,
-    color: colors.body,
-  },
-  howToTaken: {
-    color: colors.success,
-    fontWeight: '700',
-  },
-  howToAdd: {
-    color: colors.primary,
-    fontWeight: '700',
-  },
-  sectionHeading: {
-    ...type.subtitle,
-    fontWeight: '700',
-    color: colors.title,
-    marginTop: spacing.xs,
-  },
-  cardWrapper: {
-    width: '100%',
-    maxWidth: layout.maxWidth,
-    alignSelf: 'center',
-    paddingHorizontal: spacing.lg,
-  },
-  loadingBox: {
-    paddingVertical: spacing.xxl,
-    alignItems: 'center',
-  },
-  loadingText: {
-    ...type.body,
-    color: colors.muted,
-  },
-  footerCta: {
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-  },
-  footerCtaInner: {
-    width: '100%',
-    maxWidth: layout.maxWidth,
-    alignSelf: 'center',
-  },
-  pressed: {
-    opacity: 0.8,
-  },
-  disabled: {
-    opacity: 0.55,
-  },
+  howToTitle: { ...type.label, color: colors.primary, fontWeight: '700' },
+  howToItem: { ...type.small, color: colors.body },
+  howToTaken: { fontWeight: '700', color: colors.primary },
+  loadingBox: { padding: spacing.xxl, alignItems: 'center', gap: spacing.md },
+  loadingText: { ...type.body, color: colors.muted },
+  listSectionTitle: { ...type.section, color: colors.title, marginTop: spacing.md },
+  emptyCard: { padding: spacing.xxl, alignItems: 'center', gap: spacing.md, marginTop: spacing.md },
+  emptyTitle: { ...type.title, color: colors.title, textAlign: 'center' },
+  emptyMessage: { ...type.body, color: colors.body, textAlign: 'center' },
+  scrollListContent: { padding: spacing.lg, paddingBottom: 110, gap: spacing.md },
+  footerStickyContainer: { paddingHorizontal: spacing.lg, paddingBottom: spacing.md },
+  fabButton: { minHeight: 56, borderRadius: radii.button, overflow: 'hidden' },
+  fabGradient: { borderRadius: radii.button, paddingVertical: spacing.md, alignItems: 'center' },
+  fabContent: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  fabText: { ...type.label, color: colors.surface, fontWeight: '700' },
+  pressed: { opacity: 0.8 },
+  disabled: { opacity: 0.5 },
 });
