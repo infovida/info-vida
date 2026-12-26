@@ -45,6 +45,7 @@ export interface RemindersContextValue {
   activateNotifications: () => Promise<void>;
   deactivateNotifications: () => Promise<void>;
   openNotificationSettings: () => Promise<void>;
+  openBatterySettings: () => Promise<void>;
   retrySchedules: () => Promise<void>;
   saveReminder: (reminder: Reminder, mode: 'create' | 'edit') => Promise<void>;
   toggleTakenToday: (id: string) => Promise<void>;
@@ -224,6 +225,13 @@ export function RemindersProvider({
     }
   }, [notifications]);
 
+  const openBatterySettings = useCallback(async () => {
+    const opened = await notifications.openBatterySettings();
+    if (!opened) {
+      setActionError('Abra as configurações de bateria do seu aparelho.');
+    }
+  }, [notifications]);
+
   const retrySchedules = useCallback(async () => {
     const allow = permission === 'granted' && notificationsEnabled;
     if (!allow) return;
@@ -352,6 +360,7 @@ export function RemindersProvider({
     activateNotifications,
     deactivateNotifications,
     openNotificationSettings,
+    openBatterySettings,
     retrySchedules,
     saveReminder,
     toggleTakenToday,
@@ -366,6 +375,7 @@ export function RemindersProvider({
     ensureLoaded,
     notificationsEnabled,
     now,
+    openBatterySettings,
     openNotificationSettings,
     permission,
     permissionBusy,

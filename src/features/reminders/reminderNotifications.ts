@@ -33,6 +33,7 @@ export interface NotificationPlatformDriver {
   getPermission(): Promise<NotificationPermissionState>;
   requestPermission(): Promise<NotificationPermissionState>;
   openSettings?(): Promise<void>;
+  openBatterySettings?(): Promise<void>;
   scheduleAlert(spec: ScheduledAlertSpec): Promise<readonly string[]>;
   cancelAlerts(notificationIds: readonly string[]): Promise<void>;
   notifyImmediate?(title: string, body: string): void;
@@ -44,6 +45,7 @@ export interface ReminderNotificationService {
   isEnabled(): Promise<boolean>;
   setEnabled(enabled: boolean): Promise<void>;
   openSettings(): Promise<boolean>;
+  openBatterySettings(): Promise<boolean>;
   syncReminder(reminder: Reminder, allowSchedule: boolean): Promise<{ scheduled: boolean }>;
   cancelReminder(reminderId: string): Promise<void>;
   syncAll(reminders: readonly Reminder[], allowSchedule: boolean): Promise<{ failedIds: string[] }>;
@@ -194,6 +196,9 @@ function createNativeDriver(storage: KeyValueStorage): NotificationPlatformDrive
       }
     },
     async openSettings() {
+      await Linking.openSettings();
+    },
+    async openBatterySettings() {
       if (Platform.OS === 'android') {
         try {
           // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -418,6 +423,24 @@ export function createReminderNotificationService(options?: {
     },
 
     async openSettings() {
+      if (!driver.openSettings) return false;
+      try {
+        await driver.openSettings();
+        return true;
+      } catch {
+        return false;
+      }
+    },
+
+    async openBatterySettings() {
+      if (driver.openBatterySettings) {
+        try {
+          await driver.openBatterySettings();
+          return true;
+        } catch {
+          // fallback
+        }
+      }
       if (!driver.openSettings) return false;
       try {
         await driver.openSettings();
