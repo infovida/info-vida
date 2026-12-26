@@ -286,7 +286,7 @@ export function RemindersScreen({ onOpenEditor }: { onOpenEditor?: (id?: string)
 
               {/* Banner de Ajuste de Permissões e Bateria no Aparelho */}
               <View style={[styles.bannerCard, styles.blueBanner]}>
-                <View style={styles.bannerHeaderRow}>
+                <View style={styles.blueBannerTopRow}>
                   <AppIcon name="info" color={colors.primary} size={20} />
                   <Text style={styles.blueBannerText}>
                     Para garantir que os alertas toquem pontualmente com a tela bloqueada, verifique as permissões e a economia de bateria do aparelho.
@@ -314,23 +314,20 @@ export function RemindersScreen({ onOpenEditor }: { onOpenEditor?: (id?: string)
                   Adicionar rápido
                 </Text>
                 <SurfaceCard style={styles.quickAddCard}>
-                  <View style={styles.quickAddRow}>
-                    <View style={styles.quickAddIconBox}>
-                      <Text style={styles.quickAddEmoji}>💧</Text>
-                    </View>
-                    <View style={styles.quickAddInfo}>
-                      <View style={styles.quickAddTitleRow}>
+                  <View style={styles.quickAddHeaderRow}>
+                    <View style={styles.quickAddLeftGroup}>
+                      <View style={styles.quickAddIconBox}>
+                        <Text style={styles.quickAddEmoji}>💧</Text>
+                      </View>
+                      <View style={styles.quickAddTitleGroup}>
                         <Text style={styles.quickAddTitle}>Água 💧</Text>
                         <View style={styles.quickAddTimePill}>
                           <AppIcon name="clock" color={colors.primary} size={12} active />
                           <Text style={styles.quickAddTimeText}>08:00 • Todos os dias</Text>
                         </View>
                       </View>
-                      <Text style={styles.quickAddDose}>1 a 2 copos de água</Text>
-                      <Text style={styles.quickAddNotes} numberOfLines={1}>
-                        Beber pelo menos 2 litros de água por dia
-                      </Text>
                     </View>
+
                     <Pressable
                       accessibilityRole="button"
                       accessibilityLabel="Adicionar lembrete de água"
@@ -348,6 +345,13 @@ export function RemindersScreen({ onOpenEditor }: { onOpenEditor?: (id?: string)
                         {quickAddBusy ? '…' : 'Adicionar'}
                       </Text>
                     </Pressable>
+                  </View>
+
+                  <View style={styles.quickAddDetails}>
+                    <Text style={styles.quickAddDose}>1 a 2 copos de água</Text>
+                    <Text style={styles.quickAddNotes} numberOfLines={1}>
+                      Beber pelo menos 2 litros de água por dia
+                    </Text>
                   </View>
                 </SurfaceCard>
               </View>
@@ -502,11 +506,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.md,
   },
-  bannerHeaderRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: spacing.sm,
-  },
   amberBanner: { backgroundColor: colors.warningSoft, borderColor: 'rgba(146,64,14,0.15)' },
   amberBannerText: { ...type.small, color: colors.warning, flex: 1 },
   amberButton: {
@@ -533,8 +532,19 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   greenButtonText: { ...type.small, color: colors.surface, fontWeight: '700' },
-  blueBanner: { backgroundColor: colors.softBlue, borderColor: 'rgba(21,101,192,0.15)', flexDirection: 'column', alignItems: 'flex-start', gap: spacing.xs },
-  blueBannerText: { ...type.small, color: colors.primary, flex: 1 },
+  blueBanner: {
+    backgroundColor: colors.softBlue,
+    borderColor: 'rgba(21,101,192,0.15)',
+    flexDirection: 'column',
+    alignItems: 'stretch',
+    gap: spacing.sm,
+  },
+  blueBannerTopRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: spacing.sm,
+  },
+  blueBannerText: { ...type.small, color: colors.primary, flex: 1, flexShrink: 1 },
   blueButton: {
     backgroundColor: colors.primary,
     borderRadius: radii.field,
@@ -543,10 +553,10 @@ const styles = StyleSheet.create({
     minHeight: layout.minTouch,
     justifyContent: 'center',
     alignItems: 'center',
-    alignSelf: 'flex-start',
+    alignSelf: 'stretch',
     marginTop: spacing.xs,
   },
-  blueButtonText: { ...type.small, color: colors.surface, fontWeight: '700' },
+  blueButtonText: { ...type.small, color: colors.surface, fontWeight: '700', textAlign: 'center' },
   errorBannerContainer: { gap: spacing.sm },
   attentionCard: {
     backgroundColor: colors.dangerSoft,
@@ -562,8 +572,20 @@ const styles = StyleSheet.create({
   bold: { fontWeight: '700' },
   quickAddSection: { gap: spacing.sm },
   quickAddHeading: { ...type.label, color: colors.title },
-  quickAddCard: { padding: spacing.md },
-  quickAddRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  quickAddCard: { padding: spacing.md, gap: spacing.sm },
+  quickAddHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
+  },
+  quickAddLeftGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    flex: 1,
+    flexShrink: 1,
+  },
   quickAddIconBox: {
     width: 44,
     height: 44,
@@ -573,8 +595,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   quickAddEmoji: { fontSize: 22 },
-  quickAddInfo: { flex: 1, gap: 2 },
-  quickAddTitleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexWrap: 'wrap' },
+  quickAddTitleGroup: { flex: 1, flexShrink: 1, gap: 2 },
   quickAddTitle: { ...type.label, color: colors.title, fontWeight: '700' },
   quickAddTimePill: {
     flexDirection: 'row',
@@ -587,8 +608,6 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   quickAddTimeText: { ...type.caption, color: colors.primary, fontWeight: '600' },
-  quickAddDose: { ...type.small, color: colors.body },
-  quickAddNotes: { ...type.caption, color: colors.muted },
   quickAddBtn: {
     backgroundColor: colors.primary,
     borderRadius: radii.field,
@@ -602,6 +621,9 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   quickAddBtnText: { ...type.small, color: colors.surface, fontWeight: '700' },
+  quickAddDetails: { gap: 2 },
+  quickAddDose: { ...type.small, color: colors.body },
+  quickAddNotes: { ...type.caption, color: colors.muted },
   howToCard: {
     backgroundColor: colors.softBlue,
     borderRadius: radii.base,
