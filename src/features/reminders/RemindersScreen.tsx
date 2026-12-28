@@ -41,7 +41,6 @@ export function RemindersScreen({ onOpenEditor }: { onOpenEditor?: (id?: string)
     activateNotifications,
     deactivateNotifications,
     openNotificationSettings,
-    openBatterySettings,
     retrySchedules,
     saveReminder,
     toggleTakenToday,
@@ -219,15 +218,15 @@ export function RemindersScreen({ onOpenEditor }: { onOpenEditor?: (id?: string)
                   <View style={styles.bannerRow}>
                     <AppIcon name="bellOff" color={colors.warning} size={22} />
                     <Text style={styles.amberBannerText}>
-                      Ative as notificações nas informações do aplicativo para receber alertas no horário.
+                      Ative as notificações para receber alertas no horário do seu remédio.
                     </Text>
                     <Pressable
                       accessibilityRole="button"
-                      accessibilityLabel="Abrir informações do aplicativo"
+                      accessibilityLabel="Ativar notificações"
                       onPress={() => { void openNotificationSettings(); }}
                       style={({ pressed }) => [styles.amberButton, pressed && styles.pressed]}
                     >
-                      <Text style={styles.amberButtonText}>Abrir ajustes</Text>
+                      <Text style={styles.amberButtonText}>Ativar</Text>
                     </Pressable>
                   </View>
                 </View>
@@ -285,21 +284,21 @@ export function RemindersScreen({ onOpenEditor }: { onOpenEditor?: (id?: string)
                 </View>
               )}
 
-              {/* Banner de Ajuste de Bateria Direto */}
+              {/* Banner de Ajuste de Permissões e Bateria no Aparelho */}
               <View style={[styles.bannerCard, styles.blueBanner]}>
                 <View style={styles.blueBannerTopRow}>
                   <AppIcon name="info" color={colors.primary} size={20} />
                   <Text style={styles.blueBannerText}>
-                    Para garantir que os alertas toquem pontualmente com a tela bloqueada, remova as restrições de bateria do aplicativo.
+                    Para garantir que os alertas toquem pontualmente com a tela bloqueada, verifique as permissões e a economia de bateria do aparelho.
                   </Text>
                 </View>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Configurar bateria no aparelho"
-                  onPress={() => { void openBatterySettings(); }}
+                  accessibilityLabel="Configurar permissões e bateria no aparelho"
+                  onPress={() => { void openNotificationSettings(); }}
                   style={({ pressed }) => [styles.blueButton, pressed && styles.pressed]}
                 >
-                  <Text style={styles.blueButtonText}>Configurar bateria</Text>
+                  <Text style={styles.blueButtonText}>Configurar no aparelho</Text>
                 </Pressable>
               </View>
 

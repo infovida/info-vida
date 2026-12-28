@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { describe, it, jest } from '@jest/globals';
 import * as Notifications from 'expo-notifications';
-import { fireEvent, renderRouter, screen, testRouter } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen, testRouter } from 'expo-router/testing-library';
 
 import { STORAGE_KEY, encodeReminders } from '../src/domain/reminders';
 import { appRoutes } from './helpers/appRoutes';
@@ -141,7 +141,15 @@ describe('fluxo completo da tela de lembretes (CRUD e notificações)', () => {
       canAskAgain: false,
       expires: 'never',
     });
-    await fireEvent.press(screen.getByRole('button', { name: 'Ativar notificações' }));
+    jest.mocked(Notifications.requestPermissionsAsync).mockResolvedValueOnce({
+      status: 'denied' as Notifications.PermissionStatus,
+      granted: false,
+      canAskAgain: false,
+      expires: 'never',
+    });
+    await act(async () => {
+      await fireEvent.press(screen.getByRole('button', { name: 'Ativar notificações' }));
+    });
     await screen.findByRole('button', { name: 'Ativar notificações' });
     expect(screen.getByText('Ative as notificações para receber alertas no horário do seu remédio.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Adicionar lembrete' })).toBeEnabled();
