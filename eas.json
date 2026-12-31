@@ -12,7 +12,11 @@
       "distribution": "internal"
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "environment": "production",
+      "env": {
+        "INFOVIDA_RELEASE_CHECK": "1"
+      }
     }
   },
   "submit": {

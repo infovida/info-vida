@@ -22,7 +22,9 @@
     "news:validate": "node --experimental-strip-types scripts/validate-news-catalogue.mjs",
     "news:collect": "python3 scripts/news/collect.py",
     "news:test-importer": "python3 -m unittest discover -s tests/news_importer -p 'test_*.py'",
-    "ci:test": "python3 -m unittest discover -s tests/ci -p \"test_*.py\""
+    "ci:test": "python3 -m unittest discover -s tests/ci -p \"test_*.py\"",
+    "release:check": "INFOVIDA_RELEASE_CHECK=1 expo config --type public",
+    "privacy:export": "node --env-file-if-exists=.env scripts/export-privacy-policy.mjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",

@@ -10,6 +10,13 @@
 
 # InfoVida
 
+Preparação para Play Store — 31/12/2026: correções de notificações, política de
+privacidade offline e configuração de produção com campos obrigatórios.
+Consulte o [guia de publicação Android](docs/PUBLICACAO-ANDROID.md) e a
+[validação desta entrega](docs/validation/PRD-017-publicacao-2026-12-31.md).
+Identificador definitivo, responsável, contato, hospedagem e aceite físico ainda
+dependem da equipe; esta entrega não representa publicação concluída.
+
 Consulte o [fluxo e contexto da equipe](fluxo.md) e o registro de ajustes de 06/12/2026.
 
 

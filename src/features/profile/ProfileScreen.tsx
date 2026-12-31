@@ -75,6 +75,7 @@ function AboutInfoVidaCard() {
 
       <Text style={styles.bodyText}>{aboutInfoVida.description}</Text>
       <InlineNotice message={aboutInfoVida.privacyNote} />
+      <GradientButton label="Política de privacidade" variant="secondary" onPress={() => router.push('/privacy')} />
       <Text style={styles.captionText}>{aboutInfoVida.disclaimer}</Text>
 
       <View style={styles.institutionList}>

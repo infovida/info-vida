@@ -1,0 +1,57 @@
+{
+  "title": "Política de Privacidade do InfoVida",
+  "updatedAt": "31/12/2026",
+  "sections": [
+    {
+      "title": "Sobre esta política",
+      "paragraphs": [
+        "Esta política descreve como o aplicativo InfoVida trata informações na versão atual. O InfoVida oferece conteúdo educativo, notícias, quizzes e organização de lembretes pessoais. Não exige criação de conta, senha ou e-mail para uso.",
+        "O conteúdo é informativo e educativo e não substitui atendimento profissional. Os lembretes são um apoio à organização pessoal e não garantem a administração de medicamentos nem a entrega de alertas em todas as condições do aparelho."
+      ]
+    },
+    {
+      "title": "Informações mantidas no aparelho",
+      "paragraphs": [
+        "Se você optar por identificar seu perfil, o app guarda o nome ou apelido informado e o avatar escolhido entre as opções do aplicativo. Não solicita foto, acesso à câmera ou lista de contatos.",
+        "Lembretes podem conter nome de medicamento, dosagem informada por você, horários, dias, observações e marcação de tomada. Essas informações podem revelar dados de saúde. Informe somente o necessário; o aplicativo não prescreve nem define tratamentos.",
+        "Também são mantidos resultados e histórico de quizzes, pontuação, datas de atividades, conquistas, notícias marcadas como lidas, estado de leitura da central interna e preferências de notificações. O modo visitante não apaga os registros já existentes neste aparelho."
+      ]
+    },
+    {
+      "title": "Finalidades e notificações",
+      "paragraphs": [
+        "Os registros são usados para exibir seu perfil, organizar lembretes, apresentar seu progresso educativo e manter as funcionalidades entre sessões. O aplicativo não usa esses registros para publicidade, venda de dados ou diagnóstico médico.",
+        "Com sua permissão, o sistema operacional agenda notificações locais. As mensagens externas são genéricas, sem nome de medicamento, dose ou observações. Horários e identificadores técnicos são entregues ao agendador do aparelho. Você pode pausar os avisos no app e revogar a permissão nas configurações do sistema. A central interna de resultados do Quiz é um recurso separado."
+      ]
+    },
+    {
+      "title": "Conexões de rede e serviços externos",
+      "paragraphs": [
+        "O aplicativo consulta um catálogo público de notícias hospedado no GitHub. Essa conexão pode disponibilizar ao provedor o endereço IP e metadados técnicos da requisição, conforme as políticas desse serviço. O app não inclui seu perfil, lembretes ou histórico de quizzes nessas requisições.",
+        "Ao escolher ler uma notícia na fonte ou abrir uma página externa, você sai do conteúdo local do app e utiliza o navegador e as práticas de privacidade do site visitado. Ao escolher um contato de emergência, o app abre o discador; a chamada depende de sua confirmação e dos serviços de telefonia.",
+        "A versão atual não implementa envio dos seus registros pessoais a um backend próprio, sincronização entre aparelhos, anúncios, rastreamento publicitário ou ferramentas de análise de comportamento. Se você entrar em contato por e-mail, o provedor de e-mail tratará a mensagem enviada voluntariamente. Não envie dados clínicos ou documentos pessoais para solicitar suporte técnico."
+      ]
+    },
+    {
+      "title": "Armazenamento, proteção e retenção",
+      "paragraphs": [
+        "Os registros são mantidos no armazenamento privado do aplicativo, com AsyncStorage, sem criptografia adicional implementada pelo InfoVida. A proteção depende também do bloqueio de tela, das configurações e da segurança do aparelho. Não é um prontuário ou cofre de informações médicas.",
+        "Os registros permanecem até sua remoção ou limpeza dos dados do aplicativo. Não há recuperação ou backup em servidor próprio. O backup automático do aplicativo no Android está desabilitado na configuração desta versão; mecanismos de migração e backup de outras plataformas dependem do sistema operacional."
+      ]
+    },
+    {
+      "title": "Como consultar e apagar seus registros",
+      "paragraphs": [
+        "Você pode consultar e editar seu perfil e lembretes no próprio aplicativo. Remover um lembrete cancela seus avisos associados. No Perfil, a limpeza do histórico do Quiz remove as tentativas e os progressos derivados dos quizzes, mas preserva outros registros, como leituras de notícias.",
+        "Para remover todos os registros locais no Android, utilize Configurações do aparelho → Aplicativos → InfoVida → Armazenamento → Limpar dados (os nomes podem variar). Isso inclui perfil, lembretes e progresso. Antes da limpeza, pause as notificações no app. Desinstalar também remove os dados locais conforme o comportamento do sistema operacional. Não existe uma conta remota a ser excluída.",
+        "Para dúvidas sobre privacidade e solicitações relacionadas a seus dados, utilize o contato indicado nesta política. Como os registros ficam no aparelho, a equipe não tem acesso remoto a eles."
+      ]
+    },
+    {
+      "title": "Atualizações desta política",
+      "paragraphs": [
+        "Mudanças nas funcionalidades ou no tratamento de dados deverão ser refletidas nesta política e nas informações da loja. A data de atualização identifica a versão deste texto."
+      ]
+    }
+  ]
+}

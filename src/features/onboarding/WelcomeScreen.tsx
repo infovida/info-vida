@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useRef, useState } from 'react';
 import {
   Image,
@@ -178,6 +179,10 @@ export function WelcomeScreen({ onStart }: { onStart: () => void }) {
               )}
 
               <Text style={styles.guestMessage}>Acesse os conteúdos sem criar conta</Text>
+              <Pressable accessibilityRole="button" accessibilityLabel="Política de privacidade"
+                onPress={() => router.push('/privacy')} style={styles.ghostAction}>
+                <Text style={styles.ghostActionText}>Política de privacidade</Text>
+              </Pressable>
               {error && <InlineNotice tone="error" message={error} />}
               <View style={styles.institutions}>
                 <View style={[styles.institution, fontScale >= 1.5 && styles.stackedInstitution]}>

@@ -59,6 +59,7 @@ descrevem os limites; a existência de uma aba provisória não significa que se
 | [PRD-014 — Recompensas, nível e conquistas](parcialmente-implementados/PRD-014-recompensas.md) — parcialmente-implementados | Rota, sete medalhas educativas, XP/nível/sequência e detalhes reais; resumo compartilhado com Perfil. | Aceite visual/Android pendente. |
 | [PRD-015 — Central de notificações dentro do app](parcialmente-implementados/PRD-015-notificacoes.md) — parcialmente-implementados | Central modal, sino, avisos de Quiz e recibos locais implementados; alertas de lembretes são um recurso separado. | Consulte os limites do documento. |
 | [PRD-016 — Notícias reais gratuitas](parcialmente-implementados/PRD-016-noticias-reais-curadoria.md) — parcialmente-implementados | Feed, detalhe, leitura externa, 12 referências, catálogo remoto, cache e processo de atualização implementados. | Revisão editorial humana e validação Android/TalkBack pendentes. |
+| [PRD-017 — Preparação para publicação](parcialmente-implementados/PRD-017-preparacao-publicacao.md) — parcialmente-implementados | Gatilhos de notificação corrigidos, política offline e HTML exportável, configuração de produção e bloqueio de campos ausentes. | Definição dos dados institucionais/identificador, hospedagem, Play Console e validação nativa física. |
 
 ## Índice e rastreabilidade
 
