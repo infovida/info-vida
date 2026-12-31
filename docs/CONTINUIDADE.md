@@ -14,6 +14,12 @@
 
 # Guia de continuidade — InfoVida
 
+Atualização de 31/12/2026: o [PRD-017](prd/parcialmente-implementados/PRD-017-preparacao-publicacao.md)
+prepara a publicação Android. Gatilhos do SDK corrigidos, política acessível na
+Entrada/Perfil, exportador HTML e bloqueio de produção com dados ausentes.
+[Validação e limites](validation/PRD-017-publicacao-2026-12-31.md);
+[passos para o responsável pela loja](PUBLICACAO-ANDROID.md).
+
 Consulte o [fluxo e contexto da equipe](../fluxo.md) e o registro de ajustes de 06/12/2026.
 
 

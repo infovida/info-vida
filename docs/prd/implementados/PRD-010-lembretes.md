@@ -2,6 +2,11 @@
 
 **Estado atual:** Implementado.
 
+Revisão de 31/12/2026: canal Android no gatilho, remoção do fallback inválido,
+criação do canal antes da solicitação de permissão e limpeza de agendamentos
+parciais. Contrato conferido com o parser real do SDK instalado; entrega em
+aparelho continua pendente. [Evidências](../../validation/PRD-017-publicacao-2026-12-31.md).
+
 CRUD local, contadores, mensagens iniciais, persistência versionada e agendamento de alertas nativos (30 min antes e no horário) entregues e validados com resiliência a falhas de SO, cancelamentos por pausa/edição/exclusão, ressincronização automática pós-reinício/reabertura do app (`AppState: active`) e política de privacidade LE07 (mensagens genéricas na tela de bloqueio).
 
 Lista funcional em `app/(tabs)/reminders.tsx`, cards com marcação/desfazer do dia, ativar/pausar, editar e excluir com confirmação, repositório local serializado (`AsyncStorage` não criptografado) e serviço de notificações locais (`expo-notifications` no nativo e fallback em primeiro plano na web) conectados. Consulte [a validação local](../../validation/PRD-010-011-validacao.md).

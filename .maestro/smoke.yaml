@@ -65,6 +65,13 @@ appId: com.example.infovida
       text: "Sobre o InfoVida"
     direction: DOWN
 - assertVisible: "Sobre o InfoVida"
+- scrollUntilVisible:
+    element:
+      text: "Política de privacidade"
+    direction: DOWN
+- tapOn: "Política de privacidade"
+- assertVisible: "Política de Privacidade do InfoVida"
+- tapOn: "Voltar"
 - tapOn: "Quiz"
 - tapOn: "Quiz de Vacinação"
 - tapOn: "Nos canais oficiais do Ministério da Saúde e das secretarias de saúde"

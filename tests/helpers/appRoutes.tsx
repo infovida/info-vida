@@ -1,3 +1,4 @@
+import PrivacyRoute from '../../app/privacy';
 import RewardsRoute from '../../app/rewards';
 import TabsLayout from '../../app/(tabs)/_layout';
 import Emergency from '../../app/(tabs)/emergency';
@@ -18,7 +19,7 @@ export const appRoutes = {
   _layout: RootLayout, rewards: RewardsRoute, index: Index, '+not-found': NotFound,
   'articles/[id]': ArticleRoute, 'quiz/session': QuizSessionRoute, 'quiz/result/[attemptId]': QuizResultRoute,
   'reminders/editor': ReminderEditorRoute,
-  notifications: NotificationsRoute,
+  notifications: NotificationsRoute, privacy: PrivacyRoute,
   '(tabs)/_layout': TabsLayout, '(tabs)/home': Home, '(tabs)/quiz': Quiz,
   '(tabs)/reminders': Reminders, '(tabs)/emergency': Emergency, '(tabs)/profile': Profile,
 };
